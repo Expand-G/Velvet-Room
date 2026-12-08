@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#091235" />
-  <title>Velvet OS — Full Arcana & Compendium</title>
+  <title>Velvet OS — Hub, Stats, Velvet Room & Tag Chat</title>
   <style>
     :root {
       --bg-primary: #0b0e17;
@@ -96,7 +96,7 @@
       display: none;
       background: linear-gradient(90deg, rgba(9, 18, 53, 0.95), rgba(20, 52, 164, 0.95), rgba(9, 18, 53, 0.95));
       border: 2px solid var(--accent-gold);
-      padding: 15px;
+      padding: 14px;
       margin-bottom: 14px;
       text-align: center;
       animation: pulseGold 2s infinite;
@@ -109,7 +109,7 @@
       color: var(--accent-gold);
       font-weight: 900;
     }
-    .ritual-banner .r-title { font-size: 1.25rem; font-weight: 900; margin: 4px 0; }
+    .ritual-banner .r-title { font-size: 1.22rem; font-weight: 900; margin: 4px 0; }
     .ritual-banner .r-sub { font-size: 0.84rem; color: #cbd5e1; }
 
     /* --- MODALS --- */
@@ -234,7 +234,7 @@
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 16px;
       display: flex;
@@ -304,6 +304,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .help-circle-btn {
@@ -320,13 +321,8 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.15s ease, background 0.15s ease;
     }
-    .help-circle-btn:hover {
-      background: var(--accent-gold);
-      color: #070d24;
-      transform: scale(1.06);
-    }
+    .help-circle-btn:hover { background: var(--accent-gold); color: #070d24; }
 
     .status-pill {
       background: rgba(9, 11, 16, 0.88);
@@ -336,18 +332,18 @@
       text-align: right;
       backdrop-filter: blur(6px);
     }
-    .status-pill .player-name { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+    .status-pill .player-name { font-size: 0.72rem; color: var(--accent-gold); font-weight: 800; }
     .status-pill .arcana-title {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--accent-gold);
-      font-weight: 800;
+      letter-spacing: 1px;
+      color: #e2e8f0;
+      font-weight: 700;
     }
-    .status-pill .lv-num { font-size: 1.22rem; font-weight: 900; }
+    .status-pill .lv-num { font-size: 1.2rem; font-weight: 900; }
     .xp-meta { font-size: 0.7rem; color: var(--text-muted); }
     .xp-bar-wrap {
-      width: 155px;
+      width: 160px;
       height: 6px;
       background: rgba(255, 255, 255, 0.15);
       margin-top: 4px;
@@ -384,64 +380,43 @@
     }
     .igor-quote { font-size: 0.88rem; line-height: 1.45; color: #e2e8f0; font-style: italic; }
 
-    /* --- REALM & SUB-SCREEN NAVIGATION --- */
-    .realm-toggle { display: flex; gap: 10px; margin-bottom: 14px; }
-    .realm-btn {
-      flex: 1;
-      padding: 11px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      background: rgba(10, 14, 24, 0.75);
+    /* --- TOP SCREEN BAR --- */
+    .top-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .top-nav-btn {
+      padding: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 14, 24, 0.8);
       color: var(--text-muted);
       font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 1.1px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
       text-transform: uppercase;
       cursor: pointer;
       transform: skewX(var(--border-skew));
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
-    .realm-btn.active-real {
+    .top-nav-btn.active {
       background: #fff;
       color: #090b10;
       border-color: #fff;
-      box-shadow: 4px 4px 0px var(--accent-crimson);
+      box-shadow: 3px 3px 0px var(--accent-crimson);
     }
-    .realm-btn.active-velvet {
+    body.in-velvet .top-nav-btn.active {
       background: var(--velvet-blue);
       color: var(--accent-gold);
       border-color: var(--accent-gold);
-      box-shadow: 4px 4px 0px #060b19, 0 0 15px rgba(59, 130, 246, 0.5);
+      box-shadow: 3px 3px 0px #060b19;
     }
 
-    .subnav-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .subnav-btn {
-      background: rgba(10, 18, 46, 0.85);
-      border: 1px solid rgba(229, 193, 88, 0.35);
-      color: #cbd5e1;
-      padding: 7px 11px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-    }
-    .subnav-btn.active {
-      background: var(--accent-gold);
-      color: #070d24;
-      border-color: var(--accent-gold);
-    }
+    /* --- SCREENS --- */
+    .screen-panel { display: none; flex: 1; }
+    .screen-panel.active { display: flex; flex-direction: column; gap: 14px; }
 
-    .velvet-screen { display: none; }
-    .velvet-screen.active { display: flex; flex-direction: column; gap: 14px; }
-
-    /* --- PANELS & CARDS --- */
-    .view-panel { display: none; flex: 1; }
-    .view-panel.active { display: flex; flex-direction: column; gap: 14px; }
     .card-box {
       background: var(--card-bg);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -467,6 +442,60 @@
     }
     body.in-velvet .section-title { color: var(--accent-gold); }
 
+    /* --- MAIN STARTING HUB --- */
+    .hub-clock-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 4px solid var(--accent-gold);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .hub-digital-time { font-size: 2rem; font-weight: 900; letter-spacing: 1px; }
+    .hub-digital-sub { font-size: 0.86rem; color: var(--text-muted); font-weight: 700; }
+
+    .hub-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .hub-launch-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      padding: 16px;
+      text-align: left;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .hub-launch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+    .hub-launch-card h3 { font-size: 1.05rem; color: var(--accent-gold); margin-bottom: 4px; }
+    .hub-launch-card p { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* --- HORIZONTAL BAR GRAPH FOR STATS SCREEN --- */
+    .hbar-list { display: flex; flex-direction: column; gap: 10px; }
+    .hbar-item { display: flex; flex-direction: column; gap: 4px; }
+    .hbar-header { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; }
+    .hbar-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+    .hbar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-gold));
+      transition: width 0.35s ease;
+    }
+
+    /* --- TASKS & VELVET SUBNAV --- */
     .slot-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -491,31 +520,26 @@
       color: var(--accent-gold);
     }
 
-    /* --- RADAR & STATS --- */
-    .stats-layout {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      align-items: center;
+    .subnav-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .subnav-btn {
+      background: rgba(10, 18, 46, 0.85);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      color: #cbd5e1;
+      padding: 7px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
     }
-    .radar-wrap { display: flex; justify-content: center; align-items: center; padding: 6px; }
-    canvas#radar-canvas { max-width: 100%; height: auto; }
-    .stat-list { display: flex; flex-direction: column; gap: 8px; }
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 8px 12px;
-      border-left: 3px solid var(--accent-gold);
-      font-size: 0.83rem;
-    }
-    .stat-row strong { color: var(--accent-gold); }
+    .subnav-btn.active { background: var(--accent-gold); color: #070d24; border-color: var(--accent-gold); }
+    .velvet-screen { display: none; }
+    .velvet-screen.active { display: flex; flex-direction: column; gap: 14px; }
 
-    /* --- PERSONA CARD GRID --- */
+    /* --- PERSONA CARD GRID & IMAGE SOURCE NOTE --- */
     .persona-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 10px;
     }
     .persona-card {
@@ -526,33 +550,25 @@
       flex-direction: column;
       gap: 6px;
     }
-    .persona-card.owned {
-      border-color: var(--accent-gold);
-      background: rgba(229, 193, 88, 0.12);
-    }
-    .persona-card.locked {
-      border-style: dashed;
-      opacity: 0.75;
-    }
-    .persona-card-top {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
+    .persona-card.owned { border-color: var(--accent-gold); background: rgba(229, 193, 88, 0.12); }
+    .persona-card.locked { border-style: dashed; opacity: 0.78; }
+    .persona-card-top { display: flex; gap: 10px; align-items: center; }
     .persona-art {
-      width: 44px;
-      height: 58px;
+      width: 52px;
+      height: 68px;
       flex-shrink: 0;
-      border: 1.5px solid rgba(229, 193, 88, 0.7);
+      border: 1.5px solid rgba(229, 193, 88, 0.75);
       background: #07102a;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
-    .persona-card.locked .persona-art {
-      border-color: rgba(255, 255, 255, 0.25);
-      background: #0b0f1c;
+    .persona-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .persona-info { min-width: 0; }
     .persona-card .arcana-tag {
@@ -573,6 +589,46 @@
       text-overflow: ellipsis;
     }
     .persona-card .p-meta { font-size: 0.72rem; color: var(--accent-gold); }
+    .img-source-note {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 4px;
+    }
+
+    /* --- DISCORD-STYLE TAG CHAT SYSTEM --- */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .chat-log {
+      height: 220px;
+      overflow-y: auto;
+      background: rgba(4, 8, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chat-msg {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--accent-gold);
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+    .chat-msg .sender-tag { font-weight: 800; color: var(--accent-gold); font-size: 0.76rem; }
+    .peer-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+    .peer-card strong { color: var(--accent-gold); }
 
     .multi-checkbox-list {
       display: grid;
@@ -625,24 +681,35 @@
   <div id="particles"></div>
   <div class="toast" id="toast"></div>
 
-  <!-- FIRST-TIME AWAKENING QUIZ MODAL -->
+  <!-- FIRST-TIME AWAKENING / LOGIN MODAL -->
   <div class="modal-overlay" id="awakening-modal">
     <div class="modal-box" id="quiz-step-container"></div>
+  </div>
+
+  <!-- LOGIN / ACCOUNT SWITCH MODAL -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box">
+      <h2>Velvet Account Login</h2>
+      <p>Sign in with a Username and 4-digit Tag (e.g. <code>Ren#1042</code>) to save and switch profiles in browser storage on GitHub Pages.</p>
+      <input class="input-field" id="login-user-input" type="text" maxlength="18" placeholder="Username" />
+      <input class="input-field" id="login-tag-input" type="text" maxlength="4" placeholder="4-digit Tag (e.g. 1042)" />
+      <button class="btn-primary" onclick="loginOrCreateAccount()">Login / Save Profile</button>
+      <button class="btn-secondary" onclick="closeLoginModal()">Cancel</button>
+      <div style="margin-top:16px;" id="saved-accounts-list"></div>
+    </div>
   </div>
 
   <!-- HELP GUIDE MODAL (? BUTTON) -->
   <div class="modal-overlay" id="help-modal">
     <div class="modal-box">
       <h2>Velvet OS Field Guide</h2>
-      <p>Quick reference for every mechanic in the Real World and Velvet Room:</p>
+      <p>Quick reference for every screen and mechanic:</p>
       <ul>
-        <li><strong>Calendar &amp; Time Cycle:</strong> Synced automatically to your device clock across 6 daily phases.</li>
-        <li><strong>Daily &amp; Weekly Cooldowns:</strong> EXP tasks reset once every 24 hours; Persona trials reset once every 7 days.</li>
-        <li><strong>Hold Limit:</strong> You can hold up to 4 Personas at Lv. 1–2, 6 at Lv. 3–5, and 8 at Lv. 6+ (including Lv. 10).</li>
-        <li><strong>Compendium Register &amp; Summon:</strong> Register held Personas to save them in the Compendium, then summon them back with Shards anytime.</li>
-        <li><strong>Dyad &amp; Multiple Fusion:</strong> Fuse 2 or 3+ held Personas to create a result whose base level does not exceed your current player level. Used Personas leave your held list.</li>
-        <li><strong>Gallows &amp; Delete:</strong> Sacrifice one held Persona at the Gallows to grant +1 Power to another, or delete a held Persona to free up a slot.</li>
-        <li><strong>Unclaimed Personas:</strong> Personas you have not claimed yet hide their Name and Arcana as <strong>?</strong>.</li>
+        <li><strong>Main Hub:</strong> Displays the digital clock, date, and day along with direct buttons to Real World, Velvet Room, Stats, and Tag Chat.</li>
+        <li><strong>Stats Screen:</strong> Shows your 5 Social Stats (1–10) as a horizontal bar graph, your currently held Personas, and a digital clock/date/day display.</li>
+        <li><strong>Daily &amp; Weekly Cooldowns:</strong> EXP tasks reset every 24 hours; Persona trials reset every 7 days.</li>
+        <li><strong>Compendium &amp; Fusion:</strong> Register held Personas, summon with Shards, and fuse 2 or 3+ held Personas at or below your level.</li>
+        <li><strong>Tag Chat:</strong> Add players by <code>Username#Tag</code> and share/view only Username, Level, Held Personas, and Social Stats.</li>
       </ul>
       <button class="btn-primary" onclick="closeHelpModal()">Close Guide</button>
     </div>
@@ -663,15 +730,16 @@
       </div>
 
       <div class="hud-right">
-        <button class="help-circle-btn" onclick="openHelpModal()" title="How to Play" aria-label="Open Help Guide">?</button>
+        <button class="help-circle-btn" onclick="openHelpModal()" title="Guide" aria-label="Open Help Guide">?</button>
         <div class="status-pill">
-          <div class="player-name" id="hud-username">GUEST</div>
+          <div class="player-name" id="hud-username">GUEST#0000</div>
           <div class="arcana-title" id="hud-arcana">0 • THE FOOL</div>
           <div class="lv-num">LV. <span id="player-lv">1</span> • HOLD <span id="hud-hold">1/4</span></div>
           <div class="xp-meta"><span id="hud-shards">25</span> SHARDS • <span id="player-xp">0</span>/<span id="player-xp-next">150</span> EXP</div>
           <div class="xp-bar-wrap">
             <div class="xp-bar-fill" id="xp-bar"></div>
           </div>
+          <button class="btn-secondary" style="margin-top:6px;" onclick="openLoginModal()">Login / Account</button>
         </div>
       </div>
     </header>
@@ -688,21 +756,60 @@
     <section class="ritual-banner" id="ritual-banner">
       <div class="r-type" id="ritual-type">RITUAL</div>
       <div class="r-title" id="ritual-title">PERSONA AWAKENED</div>
-      <div class="r-sub" id="ritual-sub">Added to your roster</div>
+      <div class="r-sub" id="ritual-sub">Updated</div>
     </section>
 
-    <!-- REALM SWITCHER -->
-    <nav class="realm-toggle">
-      <button class="realm-btn active-real" id="btn-real" onclick="switchRealm('real')">
-        Real World (Daily EXP &amp; Stats)
-      </button>
-      <button class="realm-btn" id="btn-velvet" onclick="switchRealm('velvet')">
-        Velvet Room (Screens &amp; Roster)
-      </button>
+    <!-- MAIN TOP NAVIGATION -->
+    <nav class="top-nav" id="top-nav">
+      <button class="top-nav-btn active" data-screen="hub" onclick="switchScreen('hub')">Main Hub</button>
+      <button class="top-nav-btn" data-screen="real" onclick="switchScreen('real')">Real World</button>
+      <button class="top-nav-btn" data-screen="velvet" onclick="switchScreen('velvet')">Velvet Room</button>
+      <button class="top-nav-btn" data-screen="stats" onclick="switchScreen('stats')">Stats</button>
+      <button class="top-nav-btn" data-screen="chat" onclick="switchScreen('chat')">Tag Chat</button>
     </nav>
 
-    <!-- REAL WORLD VIEW -->
-    <main class="view-panel active" id="panel-real">
+    <!-- 1. MAIN STARTING SCREEN (HUB) -->
+    <main class="screen-panel active" id="screen-hub">
+      <div class="card-box">
+        <div class="section-title">
+          <span>Main Starting Screen</span>
+          <span id="hub-account-tag">GUEST#0000</span>
+        </div>
+
+        <div class="hub-clock-banner">
+          <div>
+            <div class="hub-digital-time" id="hub-digital-clock">--:--:-- --</div>
+            <div class="hub-digital-sub" id="hub-digital-date">--- • --/--/----</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800; color:var(--accent-gold);" id="hub-arcana-label">0 • THE FOOL</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">LV. <span id="hub-lv-label">1</span> • Held: <span id="hub-hold-label">1/4</span></div>
+          </div>
+        </div>
+
+        <div class="hub-buttons-grid">
+          <button class="hub-launch-card" onclick="switchScreen('real')">
+            <h3>Real World</h3>
+            <p>Complete daily tasks for EXP, Shards, and Social Stat progress.</p>
+          </button>
+          <button class="hub-launch-card" onclick="switchScreen('velvet')">
+            <h3>Velvet Room</h3>
+            <p>Weekly trials, Compendium summon/register, fusions, and Gallows.</p>
+          </button>
+          <button class="hub-launch-card" onclick="switchScreen('stats')">
+            <h3>Stats</h3>
+            <p>View horizontal Social Stat bars, held Personas, and digital clock.</p>
+          </button>
+          <button class="hub-launch-card" onclick="switchScreen('chat')">
+            <h3>Tag Chat</h3>
+            <p>Add players by Username#Tag and view Level, Personas &amp; Stats.</p>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 2. REAL WORLD SCREEN -->
+    <main class="screen-panel" id="screen-real">
       <div class="card-box">
         <div class="section-title">
           <span>Daily EXP Tasks</span>
@@ -710,34 +817,20 @@
         </div>
         <div class="slot-grid" id="daily-exp-grid"></div>
       </div>
-
-      <div class="card-box">
-        <div class="section-title">
-          <span>5-Star Social Radar Chart</span>
-          <span>LV. 1–10</span>
-        </div>
-        <div class="stats-layout">
-          <div class="radar-wrap">
-            <canvas id="radar-canvas" width="260" height="260"></canvas>
-          </div>
-          <div class="stat-list" id="stat-breakdown"></div>
-        </div>
-      </div>
     </main>
 
-    <!-- VELVET ROOM VIEW -->
-    <main class="view-panel" id="panel-velvet">
+    <!-- 3. VELVET ROOM SCREEN -->
+    <main class="screen-panel" id="screen-velvet">
       <nav class="subnav-bar" id="velvet-subnav">
-        <button class="subnav-btn active" data-screen="tasks" onclick="switchVelvetScreen('tasks')">Tasks (Weekly)</button>
-        <button class="subnav-btn" data-screen="summon" onclick="switchVelvetScreen('summon')">Compendium Summon</button>
-        <button class="subnav-btn" data-screen="register" onclick="switchVelvetScreen('register')">Compendium Register</button>
-        <button class="subnav-btn" data-screen="dyad" onclick="switchVelvetScreen('dyad')">Dyad Fusion</button>
-        <button class="subnav-btn" data-screen="multi" onclick="switchVelvetScreen('multi')">Multiple Fusion</button>
-        <button class="subnav-btn" data-screen="gallows" onclick="switchVelvetScreen('gallows')">Gallows</button>
+        <button class="subnav-btn active" data-vscreen="tasks" onclick="switchVelvetScreen('tasks')">Tasks (Weekly)</button>
+        <button class="subnav-btn" data-vscreen="summon" onclick="switchVelvetScreen('summon')">Compendium Summon</button>
+        <button class="subnav-btn" data-vscreen="register" onclick="switchVelvetScreen('register')">Compendium Register</button>
+        <button class="subnav-btn" data-vscreen="dyad" onclick="switchVelvetScreen('dyad')">Dyad Fusion</button>
+        <button class="subnav-btn" data-vscreen="multi" onclick="switchVelvetScreen('multi')">Multiple Fusion</button>
+        <button class="subnav-btn" data-vscreen="gallows" onclick="switchVelvetScreen('gallows')">Gallows</button>
       </nav>
 
-      <!-- SCREEN 1: WEEKLY PERSONA TASKS -->
-      <section class="velvet-screen active" id="screen-tasks">
+      <section class="velvet-screen active" id="vscreen-tasks">
         <div class="card-box">
           <div class="section-title">
             <span>Weekly Persona Tasks</span>
@@ -747,8 +840,7 @@
         </div>
       </section>
 
-      <!-- SCREEN 2: COMPENDIUM SUMMON -->
-      <section class="velvet-screen" id="screen-summon">
+      <section class="velvet-screen" id="vscreen-summon">
         <div class="card-box">
           <div class="section-title">
             <span>Compendium Summon</span>
@@ -758,8 +850,7 @@
         </div>
       </section>
 
-      <!-- SCREEN 3: COMPENDIUM REGISTER -->
-      <section class="velvet-screen" id="screen-register">
+      <section class="velvet-screen" id="vscreen-register">
         <div class="card-box">
           <div class="section-title">
             <span>Compendium Register</span>
@@ -769,8 +860,7 @@
         </div>
       </section>
 
-      <!-- SCREEN 4: DYAD FUSION -->
-      <section class="velvet-screen" id="screen-dyad">
+      <section class="velvet-screen" id="vscreen-dyad">
         <div class="card-box">
           <div class="section-title">
             <span>Dyad Fusion (2 Held Personas)</span>
@@ -790,8 +880,7 @@
         </div>
       </section>
 
-      <!-- SCREEN 5: MULTIPLE FUSION -->
-      <section class="velvet-screen" id="screen-multi">
+      <section class="velvet-screen" id="vscreen-multi">
         <div class="card-box">
           <div class="section-title">
             <span>Multiple Fusion (3+ Held Personas)</span>
@@ -802,8 +891,7 @@
         </div>
       </section>
 
-      <!-- SCREEN 6: GALLOWS -->
-      <section class="velvet-screen" id="screen-gallows">
+      <section class="velvet-screen" id="vscreen-gallows">
         <div class="card-box">
           <div class="section-title">
             <span>Velvet Gallows</span>
@@ -823,7 +911,7 @@
         </div>
       </section>
 
-      <!-- GAINED PERSONAS -->
+      <!-- GAINED & UNCLAIMED PERSONAS -->
       <div class="card-box">
         <div class="section-title">
           <span>Gained Personas</span>
@@ -832,7 +920,6 @@
         <div class="persona-grid" id="gained-personas-grid"></div>
       </div>
 
-      <!-- UNCLAIMED PERSONAS -->
       <div class="card-box">
         <div class="section-title">
           <span>Unclaimed Personas</span>
@@ -842,14 +929,78 @@
       </div>
     </main>
 
+    <!-- 4. STATS SCREEN (HORIZONTAL BAR GRAPH + HELD PERSONAS + DIGITAL CLOCK) -->
+    <main class="screen-panel" id="screen-stats">
+      <div class="card-box">
+        <div class="section-title">
+          <span>Digital Clock &amp; Calendar</span>
+          <span id="stats-clock-period">LOADING</span>
+        </div>
+        <div class="hub-digital-time" id="stats-digital-clock">--:--:-- --</div>
+        <div class="hub-digital-sub" id="stats-digital-date">--- • --/--/----</div>
+      </div>
+
+      <div class="card-box">
+        <div class="section-title">
+          <span>Social Stats (Horizontal Bar Graph)</span>
+          <span>LV. 1–10</span>
+        </div>
+        <div class="hbar-list" id="stats-hbar-list"></div>
+      </div>
+
+      <div class="card-box">
+        <div class="section-title">
+          <span>Personas Currently Held</span>
+          <span id="stats-held-count">0 / 4</span>
+        </div>
+        <div class="persona-grid" id="stats-held-grid"></div>
+      </div>
+    </main>
+
+    <!-- 5. DISCORD-STYLE TAG CHAT SYSTEM -->
+    <main class="screen-panel" id="screen-chat">
+      <div class="card-box">
+        <div class="section-title">
+          <span>Tag Chat &amp; Player Cards</span>
+          <span id="my-full-tag">GUEST#0000</span>
+        </div>
+
+        <div class="chat-layout">
+          <div>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
+              Channel: <strong>#velvet-lounge</strong> (shows Username#Tag, Level, Held Personas &amp; Stats)
+            </p>
+            <div class="chat-log" id="chat-log"></div>
+            <div style="display:flex; gap:8px;">
+              <input class="input-field" style="margin-bottom:0;" id="chat-input" type="text" maxlength="160" placeholder="Send a message with your Tag..." />
+              <button class="btn-primary" onclick="sendChatMessage()">Send</button>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
+              Add Player by Tag (e.g. <code>Akira#1001</code>)
+            </p>
+            <div style="display:flex; gap:8px;">
+              <input class="input-field" style="margin-bottom:0;" id="add-tag-input" type="text" maxlength="24" placeholder="Username#1234" />
+              <button class="btn-action" style="margin-top:0;" onclick="addPlayerByTag()">Add Tag</button>
+            </div>
+            <div style="margin-top:12px;" id="peer-profiles-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
     <footer class="hud-footer">
       <span>REAL-TIME CLOCK LOCKED</span>
-      <span id="pwa-status">OFFLINE STORAGE READY</span>
+      <span id="storage-mode-label">GITHUB PAGES LOCAL STORAGE</span>
     </footer>
   </div>
 
   <script>
-    const STORAGE_KEY = 'velvet_os_save_v5';
+    const ACCOUNTS_KEY = 'velvet_os_accounts_v6';
+    const ACTIVE_ACCOUNT_KEY = 'velvet_os_active_tag_v6';
+    const CHAT_KEY = 'velvet_os_chat_v6';
     const DAY_MS = 24 * 60 * 60 * 1000;
     const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -861,7 +1012,7 @@
         display: 'standalone',
         background_color: '#091235',
         theme_color: '#091235',
-        description: 'Velvet Room progression, cooldowns, fusions, gallows & compendium.'
+        description: 'Velvet Room progression, stats, fusions & tag chat.'
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
       const link = document.createElement('link');
@@ -932,245 +1083,34 @@
       }
     ];
 
-    // Cross-game Persona roster (P1, P2, P3, P4, P5R, Strikers, Tactica) without edition tags
+    // Cross-game Personas with web/wiki artwork URL + source caption + fallback SVG
     const PERSONAS = [
-      // Fool
-      { id: 'arsene',          name: 'Arsène',           arcana: '0 • THE FOOL',       level: 1,  color: '#e62e4d', glyph: '♠' },
-      { id: 'seimen_kongou',   name: 'Seimen Kongou',    arcana: '0 • THE FOOL',       level: 1,  color: '#f59e0b', glyph: '◈' },
-      { id: 'orpheus',         name: 'Orpheus',          arcana: '0 • THE FOOL',       level: 1,  color: '#38bdf8', glyph: '♪' },
-      { id: 'izanagi',         name: 'Izanagi',          arcana: '0 • THE FOOL',       level: 1,  color: '#facc15', glyph: '⚡' },
-      { id: 'obariyon',        name: 'Obariyon',         arcana: '0 • THE FOOL',       level: 8,  color: '#fb7185', glyph: '◎' },
-      { id: 'high_pixie',      name: 'High Pixie',       arcana: '0 • THE FOOL',       level: 16, color: '#86efac', glyph: '✦' },
-      { id: 'legion',          name: 'Legion',           arcana: '0 • THE FOOL',       level: 38, color: '#ef4444', glyph: '▲' },
-      { id: 'ose',              name: 'Ose',              arcana: '0 • THE FOOL',       level: 42, color: '#fb7185', glyph: '✦' },
-      { id: 'crystal_skull',   name: 'Crystal Skull',    arcana: '0 • THE FOOL',       level: 50, color: '#e2e8f0', glyph: '❖' },
-      { id: 'dionysus',        name: 'Dionysus',         arcana: '0 • THE FOOL',       level: 61, color: '#c084fc', glyph: '🍷' },
-      { id: 'black_frost',     name: 'Black Frost',      arcana: '0 • THE FOOL',       level: 67, color: '#818cf8', glyph: '❄' },
-      { id: 'raoul',           name: 'Raoul',            arcana: '0 • THE FOOL',       level: 76, color: '#f43f5e', glyph: '🎩' },
-      { id: 'vishnu',          name: 'Vishnu',           arcana: '0 • THE FOOL',       level: 83, color: '#38bdf8', glyph: '☸' },
-      { id: 'satanael',        name: 'Satanael',         arcana: '0 • THE FOOL',       level: 95, color: '#e62e4d', glyph: '♠' },
-
-      // Magician
-      { id: 'jack_o_lantern',  name: 'Jack-o\'-Lantern',  arcana: 'I • THE MAGICIAN',   level: 2,  color: '#fb923c', glyph: '✦' },
-      { id: 'cait_sith',       name: 'Cait Sith',        arcana: 'I • THE MAGICIAN',   level: 5,  color: '#fbbf24', glyph: '❖' },
-      { id: 'jack_frost',      name: 'Jack Frost',       arcana: 'I • THE MAGICIAN',   level: 11, color: '#38bdf8', glyph: '❄' },
-      { id: 'nekomata',        name: 'Nekomata',         arcana: 'I • THE MAGICIAN',   level: 17, color: '#fdba74', glyph: '☽' },
-      { id: 'sandman',         name: 'Sandman',          arcana: 'I • THE MAGICIAN',   level: 23, color: '#a5b4fc', glyph: '✧' },
-      { id: 'choronzon',       name: 'Choronzon',        arcana: 'I • THE MAGICIAN',   level: 28, color: '#f87171', glyph: '▼' },
-      { id: 'queen_mab',       name: 'Queen Mab',        arcana: 'I • THE MAGICIAN',   level: 43, color: '#e879f9', glyph: '♛' },
-      { id: 'rangda',          name: 'Rangda',           arcana: 'I • THE MAGICIAN',   level: 48, color: '#e11d48', glyph: '❖' },
-      { id: 'forneus',         name: 'Forneus',          arcana: 'I • THE MAGICIAN',   level: 63, color: '#2dd4bf', glyph: '◈' },
-      { id: 'futsunushi',      name: 'Futsunushi',       arcana: 'I • THE MAGICIAN',   level: 86, color: '#facc15', glyph: '⚔' },
-
-      // Priestess
-      { id: 'silky',           name: 'Silky',            arcana: 'II • THE PRIESTESS', level: 6,  color: '#93c5fd', glyph: '❀' },
-      { id: 'apsaras',         name: 'Apsaras',          arcana: 'II • THE PRIESTESS', level: 11, color: '#67e8f9', glyph: '✧' },
-      { id: 'isis',            name: 'Isis',             arcana: 'II • THE PRIESTESS', level: 26, color: '#fde047', glyph: '☽' },
-      { id: 'kikuri_hime',     name: 'Kikuri-Hime',      arcana: 'II • THE PRIESTESS', level: 40, color: '#c4b5fd', glyph: '❀' },
-      { id: 'scathach',        name: 'Scathach',         arcana: 'II • THE PRIESTESS', level: 45, color: '#f472b6', glyph: '⚔' },
-      { id: 'sarasvati',       name: 'Sarasvati',        arcana: 'II • THE PRIESTESS', level: 50, color: '#67e8f9', glyph: '♪' },
-      { id: 'skadi',           name: 'Skadi',            arcana: 'II • THE PRIESTESS', level: 53, color: '#bae6fd', glyph: '❄' },
-      { id: 'cybele',          name: 'Cybele',           arcana: 'II • THE PRIESTESS', level: 73, color: '#f5d0fe', glyph: '☀' },
-
-      // Empress
-      { id: 'queens_necklace', name: 'Queen\'s Necklace', arcana: 'III • THE EMPRESS',  level: 15, color: '#f5d0fe', glyph: '♦' },
-      { id: 'yaksini',         name: 'Yaksini',          arcana: 'III • THE EMPRESS',  level: 20, color: '#f43f5e', glyph: '▲' },
-      { id: 'lamia',           name: 'Lamia',            arcana: 'III • THE EMPRESS',  level: 26, color: '#fb7185', glyph: '▼' },
-      { id: 'hariti',          name: 'Hariti',           arcana: 'III • THE EMPRESS',  level: 40, color: '#a78bfa', glyph: '❀' },
-      { id: 'dakini',          name: 'Dakini',           arcana: 'III • THE EMPRESS',  level: 50, color: '#e879f9', glyph: '⚔' },
-      { id: 'titania',         name: 'Titania',          arcana: 'III • THE EMPRESS',  level: 56, color: '#f9a8d4', glyph: '♛' },
-      { id: 'kali',            name: 'Kali',             arcana: 'III • THE EMPRESS',  level: 63, color: '#ef4444', glyph: '❖' },
-      { id: 'alilat',          name: 'Alilat',           arcana: 'III • THE EMPRESS',  level: 81, color: '#fef08a', glyph: '◈' },
-      { id: 'mother_harlot',   name: 'Mother Harlot',    arcana: 'III • THE EMPRESS',  level: 85, color: '#be123c', glyph: '☾' },
-
-      // Emperor
-      { id: 'berith',          name: 'Berith',           arcana: 'IV • THE EMPEROR',   level: 9,  color: '#f87171', glyph: '⚔' },
-      { id: 'regent',          name: 'Regent',           arcana: 'IV • THE EMPEROR',   level: 10, color: '#fde047', glyph: '♦' },
-      { id: 'eligor',          name: 'Eligor',           arcana: 'IV • THE EMPEROR',   level: 16, color: '#fb923c', glyph: '⚔' },
-      { id: 'setanta',         name: 'Setanta',          arcana: 'IV • THE EMPEROR',   level: 25, color: '#f87171', glyph: '✦' },
-      { id: 'thoth',           name: 'Thoth',            arcana: 'IV • THE EMPEROR',   level: 36, color: '#22d3ee', glyph: '☾' },
-      { id: 'barong',          name: 'Barong',           arcana: 'IV • THE EMPEROR',   level: 52, color: '#facc15', glyph: '◈' },
-      { id: 'king_frost',      name: 'King Frost',       arcana: 'IV • THE EMPEROR',   level: 61, color: '#38bdf8', glyph: '♛' },
-      { id: 'oberon',          name: 'Oberon',           arcana: 'IV • THE EMPEROR',   level: 66, color: '#4ade80', glyph: '★' },
-      { id: 'baal',            name: 'Baal',             arcana: 'IV • THE EMPEROR',   level: 82, color: '#fbbf24', glyph: '⚡' },
-      { id: 'odin',            name: 'Odin',             arcana: 'IV • THE EMPEROR',   level: 84, color: '#38bdf8', glyph: '⚔' },
-
-      // Hierophant
-      { id: 'orobas',          name: 'Orobas',           arcana: 'V • THE HIEROPHANT', level: 17, color: '#fb923c', glyph: '◈' },
-      { id: 'anzu',            name: 'Anzu',             arcana: 'V • THE HIEROPHANT', level: 25, color: '#a3e635', glyph: '▲' },
-      { id: 'daisoujou',       name: 'Daisoujou',        arcana: 'V • THE HIEROPHANT', level: 40, color: '#fde047', glyph: '◎' },
-      { id: 'mishaguji',       name: 'Mishaguji',        arcana: 'V • THE HIEROPHANT', level: 52, color: '#94a3b8', glyph: '❖' },
-      { id: 'bishamonten',     name: 'Bishamonten',      arcana: 'V • THE HIEROPHANT', level: 67, color: '#f97316', glyph: '⚔' },
-      { id: 'kohryu',          name: 'Kohryu',           arcana: 'V • THE HIEROPHANT', level: 76, color: '#facc15', glyph: '★' },
-
-      // Lovers
-      { id: 'pixie',           name: 'Pixie',            arcana: 'VI • THE LOVERS',    level: 2,  color: '#4ade80', glyph: '♥' },
-      { id: 'saki_mitama',     name: 'Saki Mitama',      arcana: 'VI • THE LOVERS',    level: 6,  color: '#86efac', glyph: '❀' },
-      { id: 'ame_no_uzume',    name: 'Ame-no-Uzume',     arcana: 'VI • THE LOVERS',    level: 13, color: '#fda4af', glyph: '☀' },
-      { id: 'leanan_sidhe',    name: 'Leanan Sidhe',     arcana: 'VI • THE LOVERS',    level: 19, color: '#f472b6', glyph: '♥' },
-      { id: 'kushinada',       name: 'Kushinada',        arcana: 'VI • THE LOVERS',    level: 42, color: '#fecdd3', glyph: '✧' },
-      { id: 'narcissus',       name: 'Narcissus',        arcana: 'VI • THE LOVERS',    level: 48, color: '#c4b5fd', glyph: '❖' },
-      { id: 'parvati',         name: 'Parvati',          arcana: 'VI • THE LOVERS',    level: 56, color: '#f9a8d4', glyph: '❀' },
-      { id: 'raphael',         name: 'Raphael',          arcana: 'VI • THE LOVERS',    level: 78, color: '#67e8f9', glyph: '✦' },
-      { id: 'ishtar',          name: 'Ishtar',           arcana: 'VI • THE LOVERS',    level: 85, color: '#fde047', glyph: '★' },
-
-      // Chariot
-      { id: 'agathion',        name: 'Agathion',         arcana: 'VII • THE CHARIOT',  level: 3,  color: '#60a5fa', glyph: '⚔' },
-      { id: 'slime',           name: 'Slime',            arcana: 'VII • THE CHARIOT',  level: 10, color: '#34d399', glyph: '◎' },
-      { id: 'shiki_ouji',      name: 'Shiki-Ouji',       arcana: 'VII • THE CHARIOT',  level: 18, color: '#cbd5e1', glyph: '⚔' },
-      { id: 'kin_ki',          name: 'Kin-Ki',           arcana: 'VII • THE CHARIOT',  level: 25, color: '#f87171', glyph: '▼' },
-      { id: 'ara_mitama',      name: 'Ara Mitama',       arcana: 'VII • THE CHARIOT',  level: 30, color: '#ef4444', glyph: '▲' },
-      { id: 'white_rider',     name: 'White Rider',      arcana: 'VII • THE CHARIOT',  level: 38, color: '#f8fafc', glyph: '✦' },
-      { id: 'athena',          name: 'Athena',           arcana: 'VII • THE CHARIOT',  level: 46, color: '#fbbf24', glyph: '⚔' },
-      { id: 'cerberus',        name: 'Cerberus',         arcana: 'VII • THE CHARIOT',  level: 55, color: '#fb7185', glyph: '❖' },
-      { id: 'thor',            name: 'Thor',             arcana: 'VII • THE CHARIOT',  level: 64, color: '#60a5fa', glyph: '⚡' },
-      { id: 'chi_you',         name: 'Chi You',          arcana: 'VII • THE CHARIOT',  level: 88, color: '#e62e4d', glyph: '◈' },
-
-      // Justice
-      { id: 'angel',           name: 'Angel',            arcana: 'VIII • JUSTICE',     level: 9,  color: '#fef08a', glyph: '✦' },
-      { id: 'archangel',       name: 'Archangel',        arcana: 'VIII • JUSTICE',     level: 14, color: '#fde047', glyph: '⚖' },
-      { id: 'principality',    name: 'Principality',     arcana: 'VIII • JUSTICE',     level: 29, color: '#facc15', glyph: '✧' },
-      { id: 'power',           name: 'Power',            arcana: 'VIII • JUSTICE',     level: 41, color: '#eab308', glyph: '⚔' },
-      { id: 'melchizedek',     name: 'Melchizedek',      arcana: 'VIII • JUSTICE',     level: 58, color: '#fef9c3', glyph: '◈' },
-      { id: 'dominion',        name: 'Dominion',         arcana: 'VIII • JUSTICE',     level: 68, color: '#fde047', glyph: '★' },
-      { id: 'throne',          name: 'Throne',           arcana: 'VIII • JUSTICE',     level: 72, color: '#facc15', glyph: '❖' },
-      { id: 'uriel',           name: 'Uriel',            arcana: 'VIII • JUSTICE',     level: 81, color: '#fb923c', glyph: '☀' },
-      { id: 'metatron',        name: 'Metatron',         arcana: 'VIII • JUSTICE',     level: 89, color: '#fef08a', glyph: '✧' },
-
-      // Hermit
-      { id: 'bicorn',          name: 'Bicorn',           arcana: 'IX • THE HERMIT',    level: 4,  color: '#c084fc', glyph: '☽' },
-      { id: 'koropokkuru',     name: 'Koropokkuru',      arcana: 'IX • THE HERMIT',    level: 9,  color: '#a3e635', glyph: '❀' },
-      { id: 'ippon_datara',    name: 'Ippon-Datara',     arcana: 'IX • THE HERMIT',    level: 13, color: '#fb923c', glyph: '▲' },
-      { id: 'sudama',          name: 'Sudama',           arcana: 'IX • THE HERMIT',    level: 17, color: '#86efac', glyph: '◎' },
-      { id: 'naga',            name: 'Naga',             arcana: 'IX • THE HERMIT',    level: 24, color: '#38bdf8', glyph: '◈' },
-      { id: 'kurama_tengu',    name: 'Kurama Tengu',     arcana: 'IX • THE HERMIT',    level: 31, color: '#ef4444', glyph: '❖' },
-      { id: 'arahabaki',       name: 'Arahabaki',        arcana: 'IX • THE HERMIT',    level: 35, color: '#a78bfa', glyph: '◈' },
-      { id: 'kumbhanda',       name: 'Kumbhanda',        arcana: 'IX • THE HERMIT',    level: 42, color: '#c084fc', glyph: '▼' },
-      { id: 'fafnir',          name: 'Fafnir',           arcana: 'IX • THE HERMIT',    level: 86, color: '#ef4444', glyph: '✦' },
-      { id: 'ongyo_ki',        name: 'Ongyo-Ki',         arcana: 'IX • THE HERMIT',    level: 89, color: '#fde047', glyph: '⚔' },
-
-      // Fortune
-      { id: 'stone_of_scone',  name: 'Stone of Scone',   arcana: 'X • FORTUNE',        level: 20, color: '#cbd5e1', glyph: '♦' },
-      { id: 'clotho',          name: 'Clotho',           arcana: 'X • FORTUNE',        level: 27, color: '#f472b6', glyph: '✦' },
-      { id: 'ariadne',         name: 'Ariadne',          arcana: 'X • FORTUNE',        level: 30, color: '#c084fc', glyph: '❖' },
-      { id: 'lachesis',        name: 'Lachesis',         arcana: 'X • FORTUNE',        level: 35, color: '#60a5fa', glyph: '✧' },
-      { id: 'atropos',         name: 'Atropos',          arcana: 'X • FORTUNE',        level: 39, color: '#f87171', glyph: '☾' },
-      { id: 'fortuna',         name: 'Fortuna',          arcana: 'X • FORTUNE',        level: 46, color: '#fde047', glyph: '★' },
-      { id: 'norn',            name: 'Norn',             arcana: 'X • FORTUNE',        level: 52, color: '#67e8f9', glyph: '◈' },
-      { id: 'asterius',        name: 'Asterius',         arcana: 'X • FORTUNE',        level: 56, color: '#fb923c', glyph: '⚔' },
-      { id: 'lakshmi',         name: 'Lakshmi',          arcana: 'X • FORTUNE',        level: 69, color: '#f9a8d4', glyph: '❀' },
-
-      // Strength
-      { id: 'kelpie',          name: 'Kelpie',           arcana: 'XI • STRENGTH',      level: 6,  color: '#2dd4bf', glyph: '▲' },
-      { id: 'shiisaa',         name: 'Shiisaa',          arcana: 'XI • STRENGTH',      level: 15, color: '#fbbf24', glyph: '❖' },
-      { id: 'oni',             name: 'Oni',              arcana: 'XI • STRENGTH',      level: 20, color: '#ef4444', glyph: '⚔' },
-      { id: 'rakshasa',        name: 'Rakshasa',         arcana: 'XI • STRENGTH',      level: 24, color: '#f43f5e', glyph: '▼' },
-      { id: 'zouchouten',      name: 'Zouchouten',       arcana: 'XI • STRENGTH',      level: 31, color: '#60a5fa', glyph: '◈' },
-      { id: 'valkyrie',        name: 'Valkyrie',         arcana: 'XI • STRENGTH',      level: 44, color: '#fde047', glyph: '✦' },
-      { id: 'hanuman',         name: 'Hanuman',          arcana: 'XI • STRENGTH',      level: 64, color: '#fb923c', glyph: '★' },
-      { id: 'chimera',         name: 'Chimera',          arcana: 'XI • STRENGTH',      level: 74, color: '#c084fc', glyph: '❖' },
-      { id: 'zaou_gongen',     name: 'Zaou-Gongen',      arcana: 'XI • STRENGTH',      level: 80, color: '#e62e4d', glyph: '⚔' },
-
-      // Hanged Man
-      { id: 'hua_po',          name: 'Hua Po',           arcana: 'XII • HANGED MAN',   level: 9,  color: '#fb7185', glyph: '❀' },
-      { id: 'inugami',         name: 'Inugami',          arcana: 'XII • HANGED MAN',   level: 14, color: '#fb923c', glyph: '▲' },
-      { id: 'orthrus',         name: 'Orthrus',          arcana: 'XII • HANGED MAN',   level: 21, color: '#ef4444', glyph: '❖' },
-      { id: 'take_minakata',   name: 'Take-Minakata',    arcana: 'XII • HANGED MAN',   level: 26, color: '#38bdf8', glyph: '⚡' },
-      { id: 'hecatoncheires',  name: 'Hecatoncheires',   arcana: 'XII • HANGED MAN',   level: 42, color: '#f87171', glyph: '⚔' },
-      { id: 'jatayu',          name: 'Jatayu',           arcana: 'XII • HANGED MAN',   level: 51, color: '#fbbf24', glyph: '✧' },
-      { id: 'moloch',          name: 'Moloch',           arcana: 'XII • HANGED MAN',   level: 60, color: '#e11d48', glyph: '▼' },
-      { id: 'attis',           name: 'Attis',            arcana: 'XII • HANGED MAN',   level: 82, color: '#c084fc', glyph: '◈' },
-
-      // Death
-      { id: 'mandrake',        name: 'Mandrake',         arcana: 'XIII • DEATH',       level: 3,  color: '#a855f7', glyph: '☠' },
-      { id: 'mokoi',           name: 'Mokoi',            arcana: 'XIII • DEATH',       level: 9,  color: '#9333ea', glyph: '☽' },
-      { id: 'matador',         name: 'Matador',          arcana: 'XIII • DEATH',       level: 17, color: '#f87171', glyph: '❖' },
-      { id: 'pisaca',          name: 'Pisaca',           arcana: 'XIII • DEATH',       level: 28, color: '#a855f7', glyph: '▼' },
-      { id: 'hell_biker',      name: 'Hell Biker',       arcana: 'XIII • DEATH',       level: 37, color: '#fb923c', glyph: '⚡' },
-      { id: 'pale_rider',      name: 'Pale Rider',       arcana: 'XIII • DEATH',       level: 54, color: '#cbd5e1', glyph: '☠' },
-      { id: 'chernobog',       name: 'Chernobog',        arcana: 'XIII • DEATH',       level: 62, color: '#7e22ce', glyph: '◈' },
-      { id: 'thanatos',        name: 'Thanatos',         arcana: 'XIII • DEATH',       level: 65, color: '#c084fc', glyph: '☠' },
-      { id: 'mot',             name: 'Mot',              arcana: 'XIII • DEATH',       level: 72, color: '#a855f7', glyph: '❖' },
-      { id: 'alice',           name: 'Alice',            arcana: 'XIII • DEATH',       level: 79, color: '#f472b6', glyph: '☠' },
-
-      // Temperance
-      { id: 'genbu',           name: 'Genbu',            arcana: 'XIV • TEMPERANCE',   level: 7,  color: '#34d399', glyph: '◈' },
-      { id: 'koppa_tengu',     name: 'Koppa Tengu',      arcana: 'XIV • TEMPERANCE',   level: 11, color: '#86efac', glyph: '✧' },
-      { id: 'makami',          name: 'Makami',           arcana: 'XIV • TEMPERANCE',   level: 15, color: '#bae6fd', glyph: '❖' },
-      { id: 'jikokuten',       name: 'Jikokuten',        arcana: 'XIV • TEMPERANCE',   level: 22, color: '#4ade80', glyph: '⚔' },
-      { id: 'mithra',          name: 'Mithra',           arcana: 'XIV • TEMPERANCE',   level: 33, color: '#fde047', glyph: '☀' },
-      { id: 'byakko',          name: 'Byakko',           arcana: 'XIV • TEMPERANCE',   level: 45, color: '#f8fafc', glyph: '★' },
-      { id: 'raja_naga',       name: 'Raja Naga',        arcana: 'XIV • TEMPERANCE',   level: 55, color: '#2dd4bf', glyph: '◈' },
-      { id: 'gabriel',         name: 'Gabriel',          arcana: 'XIV • TEMPERANCE',   level: 77, color: '#93c5fd', glyph: '♪' },
-      { id: 'ardha',           name: 'Ardha',            arcana: 'XIV • TEMPERANCE',   level: 84, color: '#e879f9', glyph: '✦' },
-
-      // Devil
-      { id: 'incubus',         name: 'Incubus',          arcana: 'XV • THE DEVIL',     level: 5,  color: '#f43f5e', glyph: '▼' },
-      { id: 'flauros',         name: 'Flauros',          arcana: 'XV • THE DEVIL',     level: 19, color: '#fb923c', glyph: '❖' },
-      { id: 'andras',          name: 'Andras',           arcana: 'XV • THE DEVIL',     level: 27, color: '#e11d48', glyph: '▲' },
-      { id: 'lilim',           name: 'Lilim',            arcana: 'XV • THE DEVIL',     level: 32, color: '#f472b6', glyph: '☾' },
-      { id: 'pazuzu',          name: 'Pazuzu',           arcana: 'XV • THE DEVIL',     level: 45, color: '#a855f7', glyph: '▼' },
-      { id: 'baphomet',        name: 'Baphomet',         arcana: 'XV • THE DEVIL',     level: 58, color: '#ef4444', glyph: '◈' },
-      { id: 'nebiros',         name: 'Nebiros',          arcana: 'XV • THE DEVIL',     level: 74, color: '#9333ea', glyph: '❖' },
-      { id: 'belial',          name: 'Belial',           arcana: 'XV • THE DEVIL',     level: 82, color: '#dc2626', glyph: '★' },
-      { id: 'beelzebub',       name: 'Beelzebub',        arcana: 'XV • THE DEVIL',     level: 87, color: '#be123c', glyph: '▼' },
-
-      // Tower
-      { id: 'belphegor',       name: 'Belphegor',        arcana: 'XVI • THE TOWER',    level: 37, color: '#94a3b8', glyph: '▲' },
-      { id: 'red_rider',       name: 'Red Rider',        arcana: 'XVI • THE TOWER',    level: 41, color: '#ef4444', glyph: '⚔' },
-      { id: 'magatsu_izanagi', name: 'Magatsu-Izanagi',  arcana: 'XVI • THE TOWER',    level: 44, color: '#e11d48', glyph: '⚡' },
-      { id: 'seth',            name: 'Seth',             arcana: 'XVI • THE TOWER',    level: 51, color: '#fb923c', glyph: '◈' },
-      { id: 'black_rider',     name: 'Black Rider',      arcana: 'XVI • THE TOWER',    level: 59, color: '#64748b', glyph: '❖' },
-      { id: 'mara',            name: 'Mara',             arcana: 'XVI • THE TOWER',    level: 73, color: '#10b981', glyph: '▲' },
-      { id: 'yoshitsune',      name: 'Yoshitsune',       arcana: 'XVI • THE TOWER',    level: 87, color: '#fbbf24', glyph: '⚔' },
-      { id: 'mada',            name: 'Mada',             arcana: 'XVI • THE TOWER',    level: 90, color: '#f97316', glyph: '◎' },
-
-      // Star
-      { id: 'kodama',          name: 'Kodama',           arcana: 'XVII • THE STAR',    level: 11, color: '#86efac', glyph: '★' },
-      { id: 'fuu_ki',          name: 'Fuu-Ki',           arcana: 'XVII • THE STAR',    level: 23, color: '#4ade80', glyph: '✧' },
-      { id: 'neko_shogun',     name: 'Neko Shogun',      arcana: 'XVII • THE STAR',    level: 30, color: '#fde047', glyph: '★' },
-      { id: 'kaiwan',          name: 'Kaiwan',           arcana: 'XVII • THE STAR',    level: 36, color: '#38bdf8', glyph: '◈' },
-      { id: 'garuda',          name: 'Garuda',           arcana: 'XVII • THE STAR',    level: 52, color: '#60a5fa', glyph: '▲' },
-      { id: 'vasuki',          name: 'Vasuki',           arcana: 'XVII • THE STAR',    level: 68, color: '#2dd4bf', glyph: '❖' },
-      { id: 'sraosha',         name: 'Sraosha',          arcana: 'XVII • THE STAR',    level: 80, color: '#fef08a', glyph: '☀' },
-      { id: 'hastur',          name: 'Hastur',           arcana: 'XVII • THE STAR',    level: 84, color: '#818cf8', glyph: '☾' },
-      { id: 'lucifer',         name: 'Lucifer',          arcana: 'XVII • THE STAR',    level: 93, color: '#f43f5e', glyph: '★' },
-
-      // Moon
-      { id: 'succubus',        name: 'Succubus',         arcana: 'XVIII • THE MOON',   level: 7,  color: '#e879f9', glyph: '☾' },
-      { id: 'black_ooze',      name: 'Black Ooze',       arcana: 'XVIII • THE MOON',   level: 18, color: '#64748b', glyph: '◎' },
-      { id: 'sui_ki',          name: 'Sui-Ki',           arcana: 'XVIII • THE MOON',   level: 24, color: '#38bdf8', glyph: '☽' },
-      { id: 'kaguya',          name: 'Kaguya',           arcana: 'XVIII • THE MOON',   level: 16, color: '#f8fafc', glyph: '☾' },
-      { id: 'girimehkala',     name: 'Girimehkala',      arcana: 'XVIII • THE MOON',   level: 43, color: '#c084fc', glyph: '◈' },
-      { id: 'tsukiyomi',       name: 'Tsukiyomi',        arcana: 'XVIII • THE MOON',   level: 50, color: '#a855f7', glyph: '☾' },
-      { id: 'sandalphon',      name: 'Sandalphon',       arcana: 'XVIII • THE MOON',   level: 75, color: '#93c5fd', glyph: '✧' },
-
-      // Sun
-      { id: 'suzaku',          name: 'Suzaku',           arcana: 'XIX • THE SUN',      level: 16, color: '#fb923c', glyph: '☀' },
-      { id: 'mithras_sun',     name: 'Mithras',          arcana: 'XIX • THE SUN',      level: 39, color: '#fde047', glyph: '☀' },
-      { id: 'yurlungur',       name: 'Yurlungur',        arcana: 'XIX • THE SUN',      level: 43, color: '#facc15', glyph: '◈' },
-      { id: 'horus',           name: 'Horus',            arcana: 'XIX • THE SUN',      level: 47, color: '#fbbf24', glyph: '☀' },
-      { id: 'quetzalcoatl',    name: 'Quetzalcoatl',     arcana: 'XIX • THE SUN',      level: 66, color: '#4ade80', glyph: '★' },
-      { id: 'asura',           name: 'Asura',            arcana: 'XIX • THE SUN',      level: 76, color: '#ef4444', glyph: '⚔' },
-
-      // Judgement
-      { id: 'anubis',          name: 'Anubis',           arcana: 'XX • JUDGEMENT',     level: 34, color: '#fbbf24', glyph: '⚖' },
-      { id: 'yamata_no_orochi',name: 'Yamata-no-Orochi', arcana: 'XX • JUDGEMENT',     level: 64, color: '#a855f7', glyph: '◈' },
-      { id: 'abaddon',         name: 'Abaddon',          arcana: 'XX • JUDGEMENT',     level: 75, color: '#dc2626', glyph: '▼' },
-      { id: 'messiah',         name: 'Messiah',          arcana: 'XX • JUDGEMENT',     level: 81, color: '#fde047', glyph: '✦' },
-      { id: 'satan',           name: 'Satan',            arcana: 'XX • JUDGEMENT',     level: 92, color: '#f43f5e', glyph: '❖' },
-
-      // Faith / Councillor / World
-      { id: 'phoenix',         name: 'Phoenix',          arcana: 'FAITH',              level: 21, color: '#fb923c', glyph: '☀' },
-      { id: 'okuninushi',      name: 'Okuninushi',       arcana: 'FAITH',              level: 54, color: '#facc15', glyph: '◈' },
-      { id: 'cu_chulainn',     name: 'Cu Chulainn',      arcana: 'FAITH',              level: 76, color: '#60a5fa', glyph: '⚔' },
-      { id: 'siegfried',       name: 'Siegfried',        arcana: 'FAITH',              level: 84, color: '#cbd5e1', glyph: '⚔' },
-      { id: 'maria',           name: 'Maria',            arcana: 'FAITH',              level: 93, color: '#f9a8d4', glyph: '❀' },
-      { id: 'nigi_mitama',     name: 'Nigi Mitama',      arcana: 'COUNCILLOR',         level: 22, color: '#67e8f9', glyph: '◎' },
-      { id: 'decarabia',       name: 'Decarabia',        arcana: 'COUNCILLOR',         level: 32, color: '#c084fc', glyph: '★' },
-      { id: 'seiryu',          name: 'Seiryu',           arcana: 'COUNCILLOR',         level: 62, color: '#34d399', glyph: '◈' },
-      { id: 'vohu_manah',      name: 'Vohu Manah',       arcana: 'COUNCILLOR',         level: 80, color: '#fef08a', glyph: '✧' },
-      { id: 'izanagi_no_okami',name: 'Izanagi-no-Okami', arcana: 'XXI • THE WORLD',    level: 90, color: '#fde047', glyph: '⚡' }
+      { id: 'arsene',         name: 'Arsène',         arcana: '0 • THE FOOL',      level: 1,  color: '#e62e4d', glyph: '♠', img: 'https://static.wikia.nocookie.net/megamitensei/images/2/26/Arsene_P5_render.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'seimen_kongou',  name: 'Seimen Kongou',  arcana: '0 • THE FOOL',      level: 1,  color: '#f59e0b', glyph: '◈', img: 'https://static.wikia.nocookie.net/megamitensei/images/8/8b/Seimen_Kongou.jpg', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'orpheus',        name: 'Orpheus',        arcana: '0 • THE FOOL',      level: 1,  color: '#38bdf8', glyph: '♪', img: 'https://static.wikia.nocookie.net/megamitensei/images/6/6d/Orpheus_P3R_render.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'izanagi',        name: 'Izanagi',        arcana: '0 • THE FOOL',      level: 1,  color: '#facc15', glyph: '⚡', img: 'https://static.wikia.nocookie.net/megamitensei/images/0/0a/Izanagi_P4_render.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'jack_o_lantern', name: 'Jack-o\'-Lantern',arcana: 'I • THE MAGICIAN',  level: 2,  color: '#fb923c', glyph: '✦', img: 'https://static.wikia.nocookie.net/megamitensei/images/5/59/Jack-o%27-Lantern_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'pixie',          name: 'Pixie',          arcana: 'VI • THE LOVERS',   level: 2,  color: '#4ade80', glyph: '♥', img: 'https://static.wikia.nocookie.net/megamitensei/images/1/19/Pixie_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'agathion',       name: 'Agathion',       arcana: 'VII • THE CHARIOT', level: 3,  color: '#60a5fa', glyph: '⚔', img: 'https://static.wikia.nocookie.net/megamitensei/images/4/45/Agathion_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'mandrake',       name: 'Mandrake',       arcana: 'XIII • DEATH',      level: 3,  color: '#a855f7', glyph: '☠', img: 'https://static.wikia.nocookie.net/megamitensei/images/7/7e/Mandrake_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'bicorn',         name: 'Bicorn',         arcana: 'IX • THE HERMIT',   level: 4,  color: '#c084fc', glyph: '☽', img: 'https://static.wikia.nocookie.net/megamitensei/images/3/3c/Bicorn_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'cait_sith',      name: 'Cait Sith',      arcana: 'I • THE MAGICIAN',  level: 5,  color: '#fbbf24', glyph: '❖', img: 'https://static.wikia.nocookie.net/megamitensei/images/9/95/Cait_Sith_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'incubus',        name: 'Incubus',        arcana: 'XV • THE DEVIL',    level: 5,  color: '#f43f5e', glyph: '▼', img: 'https://static.wikia.nocookie.net/megamitensei/images/b/b7/Incubus_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'kelpie',         name: 'Kelpie',         arcana: 'VIII • JUSTICE',    level: 6,  color: '#2dd4bf', glyph: '▲', img: 'https://static.wikia.nocookie.net/megamitensei/images/2/22/Kelpie_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'silky',          name: 'Silky',          arcana: 'II • THE PRIESTESS',level: 6,  color: '#93c5fd', glyph: '❀', img: 'https://static.wikia.nocookie.net/megamitensei/images/8/80/Silky_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'succubus',       name: 'Succubus',       arcana: 'XVIII • THE MOON',  level: 7,  color: '#e879f9', glyph: '☾', img: 'https://static.wikia.nocookie.net/megamitensei/images/0/02/Succubus_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'obariyon',       name: 'Obariyon',       arcana: '0 • THE FOOL',      level: 8,  color: '#fb7185', glyph: '◎', img: 'https://static.wikia.nocookie.net/megamitensei/images/5/50/Obariyon_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'berith',         name: 'Berith',         arcana: 'IV • THE EMPEROR',  level: 9,  color: '#f87171', glyph: '⚔', img: 'https://static.wikia.nocookie.net/megamitensei/images/1/14/Berith_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'jack_frost',     name: 'Jack Frost',     arcana: 'I • THE MAGICIAN',  level: 11, color: '#38bdf8', glyph: '❄', img: 'https://static.wikia.nocookie.net/megamitensei/images/7/73/Jack_Frost_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'apsaras',        name: 'Apsaras',        arcana: 'II • THE PRIESTESS',level: 11, color: '#67e8f9', glyph: '✧', img: 'https://static.wikia.nocookie.net/megamitensei/images/3/3e/Apsaras_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'ame_no_uzume',   name: 'Ame-no-Uzume',   arcana: 'VI • THE LOVERS',   level: 13, color: '#fda4af', glyph: '☀', img: 'https://static.wikia.nocookie.net/megamitensei/images/6/64/Ame-no-Uzume_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'shiki_ouji',     name: 'Shiki-Ouji',     arcana: 'VII • THE CHARIOT', level: 18, color: '#cbd5e1', glyph: '⚔', img: 'https://static.wikia.nocookie.net/megamitensei/images/4/49/Shiki-Ouji_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'orthrus',        name: 'Orthrus',        arcana: 'XII • HANGED MAN',  level: 21, color: '#fb923c', glyph: '❖', img: 'https://static.wikia.nocookie.net/megamitensei/images/1/12/Orthrus_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'neko_shogun',    name: 'Neko Shogun',    arcana: 'XVII • THE STAR',   level: 30, color: '#fde047', glyph: '★', img: 'https://static.wikia.nocookie.net/megamitensei/images/a/a2/Neko_Shogun_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'thanatos',       name: 'Thanatos',       arcana: 'XIII • DEATH',      level: 65, color: '#c084fc', glyph: '☠', img: 'https://static.wikia.nocookie.net/megamitensei/images/0/0f/Thanatos_P3R_render.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'black_frost',    name: 'Black Frost',    arcana: '0 • THE FOOL',      level: 67, color: '#818cf8', glyph: '❄', img: 'https://static.wikia.nocookie.net/megamitensei/images/9/91/Black_Frost_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'yoshitsune',     name: 'Yoshitsune',     arcana: 'XVI • THE TOWER',   level: 87, color: '#fbbf24', glyph: '⚔', img: 'https://static.wikia.nocookie.net/megamitensei/images/2/2b/Yoshitsune_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
+      { id: 'satanael',       name: 'Satanael',       arcana: '0 • THE FOOL',      level: 95, color: '#e62e4d', glyph: '♠', img: 'https://static.wikia.nocookie.net/megamitensei/images/8/87/Satanael_P5_render.png', source: 'Megami Tensei Wiki (Fandom)' }
     ];
 
     const STAT_KEYS = ['guts', 'charm', 'knowledge', 'kindness', 'proficiency'];
@@ -1182,60 +1122,99 @@
       proficiency: 'Proficiency'
     };
 
-    const defaultState = {
-      initialized: false,
-      username: 'GUEST',
-      assignedArcana: '0 • THE FOOL',
-      level: 1,
-      xp: 0,
-      shards: 25,
-      stats: { guts: 1, charm: 1, knowledge: 1, kindness: 1, proficiency: 1 },
-      statPoints: { guts: 0, charm: 0, knowledge: 0, kindness: 0, proficiency: 0 },
-      ownedIds: ['arsene'],
-      compendiumIds: ['arsene'],
-      personaPower: { arsene: 0 },
-      dailyLastDone: {},
-      weeklyLastDone: {}
+    const SAMPLE_PEERS = {
+      'Akira#1001': {
+        fullTag: 'Akira#1001',
+        username: 'Akira',
+        tag: '1001',
+        level: 4,
+        ownedIds: ['arsene', 'pixie', 'jack_frost'],
+        stats: { guts: 3, charm: 3, knowledge: 2, kindness: 2, proficiency: 3 }
+      },
+      'Yu#2004': {
+        fullTag: 'Yu#2004',
+        username: 'Yu',
+        tag: '2004',
+        level: 6,
+        ownedIds: ['izanagi', 'shiki_ouji'],
+        stats: { guts: 4, charm: 3, knowledge: 4, kindness: 3, proficiency: 3 }
+      }
     };
 
-    let state = loadState();
+    function createDefaultAccount(username = 'GUEST', tag = '0000', arcana = '0 • THE FOOL', starterId = 'arsene') {
+      return {
+        initialized: true,
+        username,
+        tag,
+        fullTag: `${username}#${tag}`,
+        assignedArcana: arcana,
+        level: 1,
+        xp: 0,
+        shards: 25,
+        stats: { guts: 1, charm: 1, knowledge: 1, kindness: 1, proficiency: 1 },
+        statPoints: { guts: 0, charm: 0, knowledge: 0, kindness: 0, proficiency: 0 },
+        ownedIds: [starterId],
+        compendiumIds: [starterId],
+        personaPower: { [starterId]: 0 },
+        dailyLastDone: {},
+        weeklyLastDone: {},
+        addedPeers: ['Akira#1001']
+      };
+    }
+
+    let accounts = loadAccounts();
+    let activeTag = localStorage.getItem(ACTIVE_ACCOUNT_KEY) || null;
+    let state = activeTag && accounts[activeTag] ? accounts[activeTag] : createDefaultAccount();
+
     let quizIndex = 0;
     let quizScores = {};
     let draftUsername = '';
+    let draftTag = '';
 
     let breathInterval = null;
     let breathElapsed = 0;
     let breathRunning = false;
     let activeBreathTrialId = null;
 
-    function loadState() {
+    const chatChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('velvet_os_tag_chat') : null;
+    if (chatChannel) {
+      chatChannel.onmessage = () => renderChat();
+    }
+
+    function loadAccounts() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(defaultState));
-        const p = JSON.parse(raw);
-        const validIds = new Set(PERSONAS.map(x => x.id));
-        return {
-          ...JSON.parse(JSON.stringify(defaultState)),
-          ...p,
-          ownedIds: (p.ownedIds || ['arsene']).filter(id => validIds.has(id)),
-          compendiumIds: (p.compendiumIds || ['arsene']).filter(id => validIds.has(id)),
-          stats: { ...defaultState.stats, ...(p.stats || {}) },
-          statPoints: { ...defaultState.statPoints, ...(p.statPoints || {}) },
-          personaPower: { ...defaultState.personaPower, ...(p.personaPower || {}) },
-          dailyLastDone: { ...(p.dailyLastDone || {}) },
-          weeklyLastDone: { ...(p.weeklyLastDone || {}) }
-        };
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        return raw ? JSON.parse(raw) : {};
       } catch {
-        return JSON.parse(JSON.stringify(defaultState));
+        return {};
       }
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (state.fullTag) {
+        accounts[state.fullTag] = state;
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+        localStorage.setItem(ACTIVE_ACCOUNT_KEY, state.fullTag);
+      }
       renderAll();
     }
 
-    // Lowest-tier (lowest level) Persona of the assigned Arcana
+    function loadChatMessages() {
+      try {
+        const raw = localStorage.getItem(CHAT_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return [
+        { sender: 'Akira#1001', text: 'Velvet lounge open. Check our levels, held Personas, and stats.' }
+      ];
+    }
+
+    function saveChatMessages(msgs) {
+      localStorage.setItem(CHAT_KEY, JSON.stringify(msgs.slice(-60)));
+      if (chatChannel) chatChannel.postMessage({ type: 'chat_update' });
+      renderChat();
+    }
+
     function getLowestTierStarterForArcana(arcanaName) {
       const matching = PERSONAS
         .filter(p => p.arcana === arcanaName)
@@ -1250,32 +1229,74 @@
       return 8;
     }
 
-    function personaCardSvg(persona, unlocked) {
+    function fallbackSvg(persona, unlocked) {
       if (!unlocked) {
-        return `
-          <svg width="44" height="58" viewBox="0 0 44 58" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="40" height="54" rx="3" fill="#0d1324" stroke="#334155" stroke-width="1.5"/>
-            <text x="22" y="34" text-anchor="middle" fill="#64748b" font-size="20" font-weight="900">?</text>
-          </svg>
-        `;
+        return `<svg width="52" height="68" viewBox="0 0 52 68" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="48" height="64" rx="3" fill="#0d1324" stroke="#334155" stroke-width="1.5"/><text x="26" y="40" text-anchor="middle" fill="#64748b" font-size="22" font-weight="900">?</text></svg>`;
       }
       const c = persona.color || '#e5c158';
-      return `
-        <svg width="44" height="58" viewBox="0 0 44 58" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="40" height="54" rx="3" fill="#081336" stroke="${c}" stroke-width="1.8"/>
-          <polygon points="22,9 35,29 22,49 9,29" fill="none" stroke="${c}" stroke-width="1.2" opacity="0.75"/>
-          <text x="22" y="34" text-anchor="middle" fill="${c}" font-size="18" font-weight="900">${persona.glyph || '✦'}</text>
-        </svg>
-      `;
+      return `<svg width="52" height="68" viewBox="0 0 52 68" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="48" height="64" rx="3" fill="#081336" stroke="${c}" stroke-width="1.8"/><text x="26" y="40" text-anchor="middle" fill="${c}" font-size="20" font-weight="900">${persona.glyph || '✦'}</text></svg>`;
     }
 
-    function openHelpModal() {
-      document.getElementById('help-modal').classList.add('open');
+    function renderPersonaArtwork(persona, unlocked) {
+      if (!unlocked || !persona.img) {
+        return fallbackSvg(persona, unlocked);
+      }
+      const safeFallback = fallbackSvg(persona, true).replace(/"/g, '&quot;');
+      return `<img src="${persona.img}" alt="${persona.name}" loading="lazy" onerror="this.outerHTML='${safeFallback}'" />`;
     }
 
-    function closeHelpModal() {
-      document.getElementById('help-modal').classList.remove('open');
+    // --- ACCOUNT LOGIN MODAL ---
+    function openLoginModal() {
+      document.getElementById('login-user-input').value = state.username || '';
+      document.getElementById('login-tag-input').value = state.tag || '';
+      const listEl = document.getElementById('saved-accounts-list');
+      const allTags = Object.keys(accounts);
+      listEl.innerHTML = allTags.length
+        ? `<p style="font-size:0.8rem; color:var(--accent-gold); margin-bottom:6px;">Saved Browser Profiles:</p>` +
+          allTags.map(t => `
+            <button class="btn-secondary" onclick="switchAccount('${t}')">${t} (LV. ${accounts[t].level})</button>
+          `).join('')
+        : '';
+      document.getElementById('login-modal').classList.add('open');
     }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.remove('open');
+    }
+
+    function sanitizeTag(rawTag) {
+      const digits = (rawTag || '').replace(/\D/g, '').slice(0, 4);
+      if (digits.length === 4) return digits;
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function loginOrCreateAccount() {
+      const uname = (document.getElementById('login-user-input').value.trim() || 'GUEST').slice(0, 18);
+      const tag = sanitizeTag(document.getElementById('login-tag-input').value);
+      const fullTag = `${uname}#${tag}`;
+
+      if (accounts[fullTag]) {
+        state = { ...createDefaultAccount(uname, tag), ...accounts[fullTag] };
+      } else {
+        state = createDefaultAccount(uname, tag, state.assignedArcana, state.ownedIds[0] || 'arsene');
+      }
+      saveState();
+      closeLoginModal();
+      showToast(`Logged in as ${fullTag}`);
+      setIgorDialogue(`Welcome back, ${fullTag}. Your progress is saved under this tag.`);
+    }
+
+    function switchAccount(fullTag) {
+      if (!accounts[fullTag]) return;
+      state = { ...createDefaultAccount(), ...accounts[fullTag] };
+      localStorage.setItem(ACTIVE_ACCOUNT_KEY, fullTag);
+      saveState();
+      closeLoginModal();
+      showToast(`Switched profile to ${fullTag}`);
+    }
+
+    function openHelpModal() { document.getElementById('help-modal').classList.add('open'); }
+    function closeHelpModal() { document.getElementById('help-modal').classList.remove('open'); }
 
     function formatRemaining(msLeft) {
       const totalSec = Math.max(0, Math.ceil(msLeft / 1000));
@@ -1287,13 +1308,8 @@
       return `${mins}m left`;
     }
 
-    function getDailyRemaining(taskId) {
-      return ((state.dailyLastDone[taskId] || 0) + DAY_MS) - Date.now();
-    }
-
-    function getWeeklyRemaining(trialId) {
-      return ((state.weeklyLastDone[trialId] || 0) + WEEK_MS) - Date.now();
-    }
+    function getDailyRemaining(taskId) { return ((state.dailyLastDone[taskId] || 0) + DAY_MS) - Date.now(); }
+    function getWeeklyRemaining(trialId) { return ((state.weeklyLastDone[trialId] || 0) + WEEK_MS) - Date.now(); }
 
     function triggerRitualBanner(type, title, sub, animClass = 'anim-reveal') {
       const banner = document.getElementById('ritual-banner');
@@ -1330,33 +1346,39 @@
       const now = new Date();
       const month = now.getMonth() + 1;
       const date = now.getDate();
+      const year = now.getFullYear();
       const dayIndex = now.getDay();
+      const dayName = DAYS[dayIndex];
 
       document.getElementById('hud-date').textContent = `${month}/${date}`;
       const dayEl = document.getElementById('hud-day');
-      dayEl.textContent = DAYS[dayIndex];
+      dayEl.textContent = dayName;
       dayEl.classList.toggle('weekend', dayIndex === 0 || dayIndex === 6);
 
       const hours = now.getHours();
       const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
       const ampm = hours >= 12 ? 'PM' : 'AM';
       const displayHour = hours % 12 || 12;
-      document.getElementById('hud-clock').textContent = `${displayHour}:${minutes} ${ampm}`;
 
+      document.getElementById('hud-clock').textContent = `${displayHour}:${minutes} ${ampm}`;
       const activeSlot = getSlotForHour(hours);
       document.getElementById('hud-period').textContent = activeSlot.label;
+
+      const fullDigital = `${displayHour}:${minutes}:${seconds} ${ampm}`;
+      const fullDateStr = `${dayName} • ${month}/${date}/${year}`;
+      document.getElementById('hub-digital-clock').textContent = fullDigital;
+      document.getElementById('hub-digital-date').textContent = fullDateStr;
+      document.getElementById('stats-digital-clock').textContent = fullDigital;
+      document.getElementById('stats-digital-date').textContent = fullDateStr;
+      document.getElementById('stats-clock-period').textContent = activeSlot.label;
 
       TIME_SLOTS.forEach(s => document.body.classList.remove(s.id));
       document.body.classList.add(activeSlot.id);
     }
 
-    function xpNeededForLevel(lv) {
-      return Math.round(150 * lv * (1 + (lv - 1) * 0.25));
-    }
-
-    function statPointsNeeded(currentLv) {
-      return currentLv * 4;
-    }
+    function xpNeededForLevel(lv) { return Math.round(150 * lv * (1 + (lv - 1) * 0.25)); }
+    function statPointsNeeded(currentLv) { return currentLv * 4; }
 
     function applyStatProgress(gains) {
       if (!gains) return;
@@ -1396,11 +1418,9 @@
       const leveledUp = addPlayerExp(task.exp);
 
       saveState();
-      if (leveledUp) {
-        setIgorDialogue(`You have reached LV. ${state.level}. Your potential expands.`);
-      } else {
-        setIgorDialogue(`Daily discipline recorded. Even modest efforts compound over time.`);
-      }
+      setIgorDialogue(leveledUp
+        ? `You have reached LV. ${state.level}. Your potential expands.`
+        : `Daily discipline recorded. Even modest efforts compound over time.`);
       showToast(`${task.title}: +${task.exp} EXP, +${task.shards} Shards`);
     }
 
@@ -1436,12 +1456,8 @@
       activeBreathTrialId = null;
 
       if (hitSafetyCap) showToast('60s safety cap reached — breathing resumed.');
-
-      if (breathElapsed >= 15.0) {
-        completeWeeklyTrial(trialId);
-      } else {
-        showToast('Hold for at least 15.0s to complete this weekly trial.');
-      }
+      if (breathElapsed >= 15.0) completeWeeklyTrial(trialId);
+      else showToast('Hold for at least 15.0s to complete this weekly trial.');
       breathElapsed = 0;
       renderWeeklyTrials();
     }
@@ -1455,7 +1471,6 @@
       const cap = getHoldCap();
       if (state.ownedIds.length >= cap) {
         showToast(`Roster full (${state.ownedIds.length}/${cap}). Delete or fuse a Persona first.`);
-        setIgorDialogue(`Your roster is full (${state.ownedIds.length}/${cap}). Release or fuse a Persona before claiming another.`);
         return;
       }
 
@@ -1479,20 +1494,17 @@
         state.shards += 25;
         triggerRitualBanner('WEEKLY TRIAL COMPLETE', 'SHARDS GRANTED', 'Received +25 Bonus Velvet Shards', 'anim-reveal');
       }
-
       saveState();
     }
 
     function deleteHeldPersona(id) {
-      if (!state.ownedIds.includes(id)) return;
-      if (state.ownedIds.length <= 1) {
-        showToast('You must keep at least 1 held Persona.');
+      if (!state.ownedIds.includes(id) || state.ownedIds.length <= 1) {
+        showToast('Must keep at least 1 held Persona.');
         return;
       }
       const p = PERSONAS.find(x => x.id === id);
       state.ownedIds = state.ownedIds.filter(x => x !== id);
       saveState();
-      setIgorDialogue(`${p?.name || 'Persona'} has been released from your roster.`);
       showToast(`Deleted ${p?.name || 'Persona'}`);
     }
 
@@ -1503,28 +1515,21 @@
       state.compendiumIds.push(id);
       saveState();
       triggerRitualBanner('COMPENDIUM REGISTRATION', `${p.name} INSCRIBED`, `Registered in ${p.arcana}`, 'anim-reveal');
-      setIgorDialogue(`${p.name} is now recorded in the Compendium and can be summoned with Shards.`);
     }
 
-    function getSummonCost(persona) {
-      return Math.max(15, persona.level * 5);
-    }
+    function getSummonCost(persona) { return Math.max(15, persona.level * 5); }
 
     function summonPersona(id) {
       const p = PERSONAS.find(x => x.id === id);
-      if (!p || !state.compendiumIds.includes(id)) return;
-      if (state.ownedIds.includes(id)) {
-        showToast(`${p.name} is already in your held roster.`);
-        return;
-      }
+      if (!p || !state.compendiumIds.includes(id) || state.ownedIds.includes(id)) return;
       const cap = getHoldCap();
       if (state.ownedIds.length >= cap) {
-        showToast(`Roster full (${state.ownedIds.length}/${cap}). Delete or fuse a Persona first.`);
+        showToast(`Roster full (${state.ownedIds.length}/${cap}).`);
         return;
       }
       const cost = getSummonCost(p);
       if (state.shards < cost) {
-        showToast(`Need ${cost} Shards to summon ${p.name}.`);
+        showToast(`Need ${cost} Shards.`);
         return;
       }
       state.shards -= cost;
@@ -1532,16 +1537,11 @@
       state.personaPower[id] = state.personaPower[id] || 0;
       saveState();
       triggerRitualBanner('COMPENDIUM SUMMON', `${p.name} SUMMONED`, `Spent ${cost} Shards • ${p.arcana}`, 'anim-reveal');
-      setIgorDialogue(`Offering ${cost} Shards, you summon ${p.name} back into your roster.`);
     }
 
     function pickFusionResult(consumedIds) {
-      const maxAllowedLv = state.level;
-      const eligible = PERSONAS.filter(
-        p => !consumedIds.includes(p.id) && p.level <= maxAllowedLv
-      );
+      const eligible = PERSONAS.filter(p => !consumedIds.includes(p.id) && p.level <= state.level);
       if (eligible.length === 0) return null;
-
       const unclaimedEligible = eligible.filter(p => !state.ownedIds.includes(p.id));
       const pool = unclaimedEligible.length > 0 ? unclaimedEligible : eligible;
       return pool[Math.floor(Math.random() * pool.length)];
@@ -1551,86 +1551,146 @@
       const id1 = document.getElementById('dyad-1').value;
       const id2 = document.getElementById('dyad-2').value;
       if (!id1 || !id2 || id1 === id2) {
-        showToast('Select two distinct held Personas for Dyad Fusion.');
+        showToast('Select two distinct held Personas.');
         return;
       }
       const consumed = [id1, id2];
       const result = pickFusionResult(consumed);
       if (!result) {
-        showToast(`No fuse result available at or below Player Lv. ${state.level}.`);
-        setIgorDialogue(`Your current level (LV. ${state.level}) is not yet high enough to fuse a stronger form.`);
+        showToast(`No fuse result at or below Player Lv. ${state.level}.`);
         return;
       }
-
       const p1 = PERSONAS.find(x => x.id === id1);
       const p2 = PERSONAS.find(x => x.id === id2);
-
       state.ownedIds = state.ownedIds.filter(id => !consumed.includes(id));
-
-      const cap = getHoldCap();
-      if (!state.ownedIds.includes(result.id) && state.ownedIds.length < cap) {
-        state.ownedIds.push(result.id);
-      }
-      if (!state.compendiumIds.includes(result.id)) {
-        state.compendiumIds.push(result.id);
-      }
+      if (!state.ownedIds.includes(result.id) && state.ownedIds.length < getHoldCap()) state.ownedIds.push(result.id);
+      if (!state.compendiumIds.includes(result.id)) state.compendiumIds.push(result.id);
       state.personaPower[result.id] = state.personaPower[result.id] || 0;
-
       saveState();
-      triggerRitualBanner('DYAD FUSION', `${result.name} FUSED`, `${p1.name} + ${p2.name} fused (Lv.${result.level})`, 'anim-reveal');
-      setIgorDialogue(`${p1.name} and ${p2.name} have been fused into ${result.name}.`);
+      triggerRitualBanner('DYAD FUSION', `${result.name} FUSED`, `${p1.name} + ${p2.name} fused`, 'anim-reveal');
     }
 
     function executeMultiFusion() {
       const checked = Array.from(document.querySelectorAll('#multi-select-list input[type="checkbox"]:checked')).map(cb => cb.value);
       if (checked.length < 3) {
-        showToast('Select at least 3 held Personas for Multiple Fusion.');
+        showToast('Select at least 3 held Personas.');
         return;
       }
       const result = pickFusionResult(checked);
       if (!result) {
-        showToast(`No fuse result available at or below Player Lv. ${state.level}.`);
-        setIgorDialogue(`A higher level is required before multiple fusion can yield a Persona within your grasp.`);
+        showToast(`No fuse result at or below Player Lv. ${state.level}.`);
         return;
       }
-
       state.ownedIds = state.ownedIds.filter(id => !checked.includes(id));
-      const cap = getHoldCap();
-      if (!state.ownedIds.includes(result.id) && state.ownedIds.length < cap) {
-        state.ownedIds.push(result.id);
-      }
-      if (!state.compendiumIds.includes(result.id)) {
-        state.compendiumIds.push(result.id);
-      }
+      if (!state.ownedIds.includes(result.id) && state.ownedIds.length < getHoldCap()) state.ownedIds.push(result.id);
+      if (!state.compendiumIds.includes(result.id)) state.compendiumIds.push(result.id);
       state.personaPower[result.id] = state.personaPower[result.id] || 0;
-
       saveState();
-      triggerRitualBanner('MULTIPLE FUSION', `${result.name} FUSED`, `${checked.length} Personas fused • Lv.${result.level}`, 'anim-reveal');
-      setIgorDialogue(`From ${checked.length} fused Personas rises ${result.name}!`);
+      triggerRitualBanner('MULTIPLE FUSION', `${result.name} FUSED`, `${checked.length} Personas fused`, 'anim-reveal');
     }
 
     function executeGallows() {
       const targetId = document.getElementById('gallows-target').value;
       const sacId = document.getElementById('gallows-sacrifice').value;
       if (!targetId || !sacId || targetId === sacId) {
-        showToast('Select a recipient and a different held Persona to sacrifice.');
+        showToast('Select a recipient and a different sacrifice Persona.');
         return;
       }
       const target = PERSONAS.find(p => p.id === targetId);
       const sac = PERSONAS.find(p => p.id === sacId);
-
       state.ownedIds = state.ownedIds.filter(id => id !== sacId);
       state.personaPower[targetId] = (state.personaPower[targetId] || 0) + 1;
       addPlayerExp(30);
       saveState();
-
       triggerRitualBanner('VELVET GALLOWS', `${target.name} EMPOWERED`, `${sac.name} sacrificed • Power +1`, 'anim-gallows');
-      setIgorDialogue(`The gallows claims ${sac.name}, pouring its power into ${target.name}.`);
+    }
+
+    // --- TAG CHAT FUNCTIONS ---
+    function sendChatMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const msgs = loadChatMessages();
+      msgs.push({ sender: state.fullTag, text });
+      input.value = '';
+      saveChatMessages(msgs);
+    }
+
+    function addPlayerByTag() {
+      const raw = document.getElementById('add-tag-input').value.trim();
+      if (!raw.includes('#')) {
+        showToast('Enter tag as Username#1234');
+        return;
+      }
+      if (!state.addedPeers.includes(raw)) {
+        state.addedPeers.push(raw);
+        saveState();
+        showToast(`Added ${raw}`);
+      }
+      document.getElementById('add-tag-input').value = '';
+      renderChat();
+    }
+
+    function renderChat() {
+      document.getElementById('my-full-tag').textContent = state.fullTag;
+      const msgs = loadChatMessages();
+      document.getElementById('chat-log').innerHTML = msgs.map(m => `
+        <div class="chat-msg">
+          <div class="sender-tag">${m.sender}</div>
+          <div>${m.text}</div>
+        </div>
+      `).join('');
+
+      const peerEntries = [
+        {
+          fullTag: state.fullTag,
+          username: state.username,
+          level: state.level,
+          ownedIds: state.ownedIds,
+          stats: state.stats
+        },
+        ...(state.addedPeers || []).map(tag => {
+          if (accounts[tag]) {
+            return {
+              fullTag: tag,
+              username: accounts[tag].username,
+              level: accounts[tag].level,
+              ownedIds: accounts[tag].ownedIds,
+              stats: accounts[tag].stats
+            };
+          }
+          if (SAMPLE_PEERS[tag]) return SAMPLE_PEERS[tag];
+          const [uName] = tag.split('#');
+          return {
+            fullTag: tag,
+            username: uName || 'Player',
+            level: 1,
+            ownedIds: ['arsene'],
+            stats: { guts: 1, charm: 1, knowledge: 1, kindness: 1, proficiency: 1 }
+          };
+        })
+      ];
+
+      document.getElementById('peer-profiles-list').innerHTML = peerEntries.map(p => {
+        const personaNames = (p.ownedIds || [])
+          .map(id => PERSONAS.find(x => x.id === id)?.name)
+          .filter(Boolean)
+          .join(', ') || 'None';
+        const st = p.stats || {};
+        return `
+          <div class="peer-card">
+            <div><strong>${p.username}</strong> (${p.fullTag}) • <strong>LV. ${p.level}</strong></div>
+            <div style="margin-top:4px; color:#cbd5e1;">Held Personas: ${personaNames}</div>
+            <div style="margin-top:3px; color:var(--text-muted);">
+              Stats: Guts ${st.guts || 1} • Charm ${st.charm || 1} • Knowledge ${st.knowledge || 1} • Kindness ${st.kindness || 1} • Proficiency ${st.proficiency || 1}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderDailyExpTasks() {
-      const grid = document.getElementById('daily-exp-grid');
-      grid.innerHTML = DAILY_EXP_TASKS.map(t => {
+      document.getElementById('daily-exp-grid').innerHTML = DAILY_EXP_TASKS.map(t => {
         const rem = getDailyRemaining(t.id);
         const onCd = rem > 0;
         return `
@@ -1647,8 +1707,7 @@
     }
 
     function renderWeeklyTrials() {
-      const grid = document.getElementById('weekly-trials-grid');
-      grid.innerHTML = WEEKLY_TRIALS.map(tr => {
+      document.getElementById('weekly-trials-grid').innerHTML = WEEKLY_TRIALS.map(tr => {
         const rem = getWeeklyRemaining(tr.id);
         const onCd = rem > 0;
         if (tr.type === 'breath') {
@@ -1677,80 +1736,40 @@
       }).join('');
     }
 
-    function renderRadarChart() {
-      const canvas = document.getElementById('radar-canvas');
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-      const maxR = 88;
-      const sides = STAT_KEYS.length;
+    function renderStatsScreen() {
+      const cap = getHoldCap();
+      const held = PERSONAS.filter(p => state.ownedIds.includes(p.id));
+      document.getElementById('stats-held-count').textContent = `${held.length} / ${cap}`;
 
-      ctx.clearRect(0, 0, w, h);
-
-      for (let ring = 2; ring <= 10; ring += 2) {
-        const r = (ring / 10) * maxR;
-        ctx.beginPath();
-        for (let i = 0; i < sides; i++) {
-          const angle = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
-          const x = cx + r * Math.cos(angle);
-          const y = cy + r * Math.sin(angle);
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-
-      ctx.font = 'bold 11px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      for (let i = 0; i < sides; i++) {
-        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + maxR * Math.cos(angle), cy + maxR * Math.sin(angle));
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-        ctx.stroke();
-
-        const lx = cx + (maxR + 22) * Math.cos(angle);
-        const ly = cy + (maxR + 22) * Math.sin(angle);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillText(STAT_LABELS[STAT_KEYS[i]], lx, ly);
-      }
-
-      ctx.beginPath();
-      for (let i = 0; i < sides; i++) {
-        const val = Math.min(10, Math.max(1, state.stats[STAT_KEYS[i]] || 1));
-        const r = (val / 10) * maxR;
-        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
-        const x = cx + r * Math.cos(angle);
-        const y = cy + r * Math.sin(angle);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(229, 193, 88, 0.32)';
-      ctx.fill();
-      ctx.strokeStyle = '#e5c158';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      document.getElementById('stat-breakdown').innerHTML = STAT_KEYS.map(k => {
-        const lv = state.stats[k];
+      document.getElementById('stats-hbar-list').innerHTML = STAT_KEYS.map(k => {
+        const lv = state.stats[k] || 1;
         const pts = state.statPoints[k] || 0;
         const req = statPointsNeeded(lv);
-        const progressText = lv >= 10 ? 'MAX' : `${pts}/${req} pts`;
+        const pct = Math.min(100, Math.round((lv / 10) * 100));
         return `
-          <div class="stat-row">
-            <span>${STAT_LABELS[k]} (${progressText})</span>
-            <strong>LV. ${lv} / 10</strong>
+          <div class="hbar-item">
+            <div class="hbar-header">
+              <span>${STAT_LABELS[k]} (${lv >= 10 ? 'MAX' : `${pts}/${req} pts`})</span>
+              <span style="color:var(--accent-gold);">LV. ${lv} / 10</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;"></div></div>
           </div>
         `;
       }).join('');
+
+      document.getElementById('stats-held-grid').innerHTML = held.map(p => `
+        <div class="persona-card owned">
+          <div class="persona-card-top">
+            <div class="persona-art">${renderPersonaArtwork(p, true)}</div>
+            <div class="persona-info">
+              <div class="arcana-tag">${p.arcana}</div>
+              <div class="p-name">${p.name}</div>
+              <div class="p-meta">Lv.${p.level} • Pwr +${state.personaPower[p.id] || 0}</div>
+            </div>
+          </div>
+          <div class="img-source-note">Source: ${p.source}</div>
+        </div>
+      `).join('');
     }
 
     function renderVelvetScreensAndLists() {
@@ -1770,13 +1789,14 @@
             return `
               <div class="persona-card ${isHeld ? 'owned' : ''}">
                 <div class="persona-card-top">
-                  <div class="persona-art">${personaCardSvg(p, true)}</div>
+                  <div class="persona-art">${renderPersonaArtwork(p, true)}</div>
                   <div class="persona-info">
                     <div class="arcana-tag">${p.arcana}</div>
                     <div class="p-name">${p.name}</div>
                     <div class="p-meta">Lv.${p.level} • ${cost} Shards</div>
                   </div>
                 </div>
+                <div class="img-source-note">Source: ${p.source}</div>
                 <button class="btn-action" ${isHeld || held.length >= cap || state.shards < cost ? 'disabled' : ''} onclick="summonPersona('${p.id}')">
                   ${isHeld ? 'Held' : 'Summon'}
                 </button>
@@ -1792,13 +1812,14 @@
             return `
               <div class="persona-card owned">
                 <div class="persona-card-top">
-                  <div class="persona-art">${personaCardSvg(p, true)}</div>
+                  <div class="persona-art">${renderPersonaArtwork(p, true)}</div>
                   <div class="persona-info">
                     <div class="arcana-tag">${p.arcana}</div>
                     <div class="p-name">${p.name}</div>
                     <div class="p-meta">Lv.${p.level} • ${isReg ? 'REGISTERED' : 'UNREGISTERED'}</div>
                   </div>
                 </div>
+                <div class="img-source-note">Source: ${p.source}</div>
                 <button class="btn-secondary" ${isReg ? 'disabled' : ''} onclick="registerPersona('${p.id}')">
                   ${isReg ? 'Registered' : 'Register'}
                 </button>
@@ -1807,9 +1828,9 @@
           }).join('')
         : '<p style="font-size:0.85rem; color:var(--text-muted);">No held Personas.</p>';
 
+      const heldOpts = held.map(p => `<option value="${p.id}">${p.name} (Lv.${p.level})</option>`).join('');
       const d1 = document.getElementById('dyad-1');
       const d2 = document.getElementById('dyad-2');
-      const heldOpts = held.map(p => `<option value="${p.id}">${p.name} (Lv.${p.level})</option>`).join('');
       d1.innerHTML = heldOpts;
       d2.innerHTML = heldOpts;
       if (held.length > 1) d2.selectedIndex = 1;
@@ -1829,42 +1850,41 @@
 
       document.getElementById('gained-count-label').textContent = `${held.length} / ${cap}`;
       document.getElementById('gained-personas-grid').innerHTML = held.length
-        ? held.map(p => {
-            const pwr = state.personaPower[p.id] || 0;
-            return `
-              <div class="persona-card owned">
-                <div class="persona-card-top">
-                  <div class="persona-art">${personaCardSvg(p, true)}</div>
-                  <div class="persona-info">
-                    <div class="arcana-tag">${p.arcana}</div>
-                    <div class="p-name">${p.name}</div>
-                    <div class="p-meta">Lv.${p.level} • Pwr +${pwr}</div>
-                  </div>
+        ? held.map(p => `
+            <div class="persona-card owned">
+              <div class="persona-card-top">
+                <div class="persona-art">${renderPersonaArtwork(p, true)}</div>
+                <div class="persona-info">
+                  <div class="arcana-tag">${p.arcana}</div>
+                  <div class="p-name">${p.name}</div>
+                  <div class="p-meta">Lv.${p.level} • Pwr +${state.personaPower[p.id] || 0}</div>
                 </div>
-                <button class="btn-danger" onclick="deleteHeldPersona('${p.id}')">Delete</button>
               </div>
-            `;
-          }).join('')
+              <div class="img-source-note">Source: ${p.source}</div>
+              <button class="btn-danger" onclick="deleteHeldPersona('${p.id}')">Delete</button>
+            </div>
+          `).join('')
         : '<p style="font-size:0.85rem; color:var(--text-muted);">No Personas currently held.</p>';
 
       document.getElementById('unclaimed-count-label').textContent = `${unclaimed.length} UNCLAIMED`;
       document.getElementById('unclaimed-personas-grid').innerHTML = unclaimed.map(p => `
         <div class="persona-card locked">
           <div class="persona-card-top">
-            <div class="persona-art">${personaCardSvg(p, false)}</div>
+            <div class="persona-art">${renderPersonaArtwork(p, false)}</div>
             <div class="persona-info">
               <div class="arcana-tag">Arcana: ?</div>
               <div class="p-name">?</div>
               <div class="p-meta">Unclaimed • Lv.${p.level}</div>
             </div>
           </div>
+          <div class="img-source-note">Source: Hidden until claimed</div>
         </div>
       `).join('');
     }
 
     function renderHud() {
       const cap = getHoldCap();
-      document.getElementById('hud-username').textContent = state.username;
+      document.getElementById('hud-username').textContent = state.fullTag;
       document.getElementById('hud-arcana').textContent = state.assignedArcana;
       document.getElementById('player-lv').textContent = state.level;
       document.getElementById('hud-hold').textContent = `${state.ownedIds.length}/${cap}`;
@@ -1874,52 +1894,55 @@
       document.getElementById('player-xp-next').textContent = needed;
       const pct = Math.min(100, Math.round((state.xp / needed) * 100));
       document.getElementById('xp-bar').style.width = `${pct}%`;
+
+      document.getElementById('hub-account-tag').textContent = state.fullTag;
+      document.getElementById('hub-arcana-label').textContent = state.assignedArcana;
+      document.getElementById('hub-lv-label').textContent = state.level;
+      document.getElementById('hub-hold-label').textContent = `${state.ownedIds.length}/${cap}`;
     }
 
     function renderAll() {
       renderHud();
       renderDailyExpTasks();
       renderWeeklyTrials();
-      renderRadarChart();
+      renderStatsScreen();
       renderVelvetScreensAndLists();
+      renderChat();
     }
 
-    function switchRealm(realm) {
-      const isVelvet = realm === 'velvet';
+    function switchScreen(screenName) {
+      const isVelvet = screenName === 'velvet';
       document.body.classList.toggle('in-velvet', isVelvet);
-      document.getElementById('btn-real').className = isVelvet ? 'realm-btn' : 'realm-btn active-real';
-      document.getElementById('btn-velvet').className = isVelvet ? 'realm-btn active-velvet' : 'realm-btn';
-      document.getElementById('panel-real').classList.toggle('active', !isVelvet);
-      document.getElementById('panel-velvet').classList.toggle('active', isVelvet);
 
-      if (isVelvet) {
-        setIgorDialogue(`Welcome to the Velvet Room, ${state.username}. Select a ritual screen to begin.`);
-      } else {
-        setIgorDialogue('Step back into daily life—every habit shapes your Arcana.');
-      }
-    }
-
-    function switchVelvetScreen(screenName) {
-      document.querySelectorAll('#velvet-subnav .subnav-btn').forEach(btn => {
+      document.querySelectorAll('#top-nav .top-nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.screen === screenName);
       });
-      document.querySelectorAll('.velvet-screen').forEach(sec => {
-        sec.classList.toggle('active', sec.id === `screen-${screenName}`);
+      document.querySelectorAll('.screen-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `screen-${screenName}`);
       });
 
       const quotes = {
-        tasks: 'Weekly trials test your resolve and awaken new Personas.',
-        summon: 'Use Velvet Shards to summon registered Personas back into your hold.',
-        register: 'Record held Personas into the Compendium before fusing or releasing them.',
-        dyad: 'Fusing two Personas yields one at or below your level.',
-        multi: 'Fuse three or more Personas within your current level cap.',
-        gallows: 'Sacrifice one held Persona to grant +1 Power to another.'
+        hub: `Welcome to the Velvet Room, ${state.fullTag}. Choose your next destination.`,
+        real: 'Step into the waking world and build your stats day by day.',
+        velvet: 'Trials, fusions, the gallows, and the compendium await.',
+        stats: 'Observe your growth across all five Social Stats and your held Personas.',
+        chat: 'Connect with other players by Tag and compare your progress.'
       };
       if (quotes[screenName]) setIgorDialogue(quotes[screenName]);
     }
 
+    function switchVelvetScreen(vscreenName) {
+      document.querySelectorAll('#velvet-subnav .subnav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.vscreen === vscreenName);
+      });
+      document.querySelectorAll('.velvet-screen').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `vscreen-${vscreenName}`);
+      });
+    }
+
+    // --- FIRST-TIME QUIZ FLOW ---
     function openAwakeningIfNeeded() {
-      if (state.initialized) return;
+      if (activeTag && accounts[activeTag]) return;
       quizIndex = 0;
       quizScores = {};
       renderNameStep();
@@ -1930,15 +1953,16 @@
       const box = document.getElementById('quiz-step-container');
       box.innerHTML = `
         <h2>Welcome to the Velvet Room</h2>
-        <p>Enter your username and answer 4 questions to receive your Arcana and starter Persona.</p>
-        <input class="input-field" id="username-input" type="text" maxlength="18" placeholder="Enter your username..." value="${draftUsername}" />
+        <p>Create your login Tag and answer 4 questions to receive your Arcana and lowest-tier starter Persona.</p>
+        <input class="input-field" id="username-input" type="text" maxlength="18" placeholder="Username (e.g. Joker)" value="${draftUsername}" />
+        <input class="input-field" id="tag-input" type="text" maxlength="4" placeholder="4-digit Tag (e.g. 1001)" value="${draftTag}" />
         <button class="btn-primary" onclick="submitUsername()">Begin Arcana Reading</button>
       `;
     }
 
     function submitUsername() {
-      const val = document.getElementById('username-input').value.trim();
-      draftUsername = val || 'GUEST';
+      draftUsername = (document.getElementById('username-input').value.trim() || 'GUEST').slice(0, 18);
+      draftTag = sanitizeTag(document.getElementById('tag-input').value);
       renderQuizQuestion();
     }
 
@@ -1959,11 +1983,8 @@
       quizScores[chosen] = (quizScores[chosen] || 0) + 1;
       quizIndex += 1;
 
-      if (quizIndex < QUIZ_QUESTIONS.length) {
-        renderQuizQuestion();
-      } else {
-        finalizeArcana();
-      }
+      if (quizIndex < QUIZ_QUESTIONS.length) renderQuizQuestion();
+      else finalizeArcana();
     }
 
     function finalizeArcana() {
@@ -1977,18 +1998,12 @@
       }
 
       const starterPersona = getLowestTierStarterForArcana(bestArcana);
-
-      state.initialized = true;
-      state.username = draftUsername;
-      state.assignedArcana = bestArcana;
-      state.ownedIds = [starterPersona.id];
-      state.compendiumIds = [starterPersona.id];
-      state.personaPower = { [starterPersona.id]: 0 };
+      state = createDefaultAccount(draftUsername, draftTag, bestArcana, starterPersona.id);
       saveState();
 
       document.getElementById('awakening-modal').classList.remove('open');
-      triggerRitualBanner('INITIAL AWAKENING', `${starterPersona.name} ANSWERS`, `${bestArcana} • Lv.${starterPersona.level}`, 'anim-reveal');
-      setIgorDialogue(`Welcome to the Velvet Room, ${state.username}. Your Arcana is ${bestArcana}, and ${starterPersona.name} (Lv.${starterPersona.level}) answers your call.`);
+      triggerRitualBanner('INITIAL AWAKENING', `${starterPersona.name} ANSWERS`, `${state.fullTag} • ${bestArcana} • Lv.${starterPersona.level}`, 'anim-reveal');
+      setIgorDialogue(`Welcome to the Velvet Room, ${state.fullTag}. Your starter is ${starterPersona.name} (Lv.${starterPersona.level}).`);
     }
 
     function initParticles() {
