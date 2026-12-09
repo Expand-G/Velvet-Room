@@ -1,9 +1,9 @@
-const SUPABASE_URL = 'https://YOUR-PROJECT-REF.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR-SUPABASE-ANON-KEY';
+const SUPABASE_URL = 'https://hgujjhrnlofmshqbojfb.supabase.co/rest/v1/';
+const SUPABASE_ANON_KEY = 'sb_secret_RRLMOM-bw6wkSRl2nJmIgQ_ZRjuQI8u';
 const CLOUD_ENABLED = (
   SUPABASE_URL.startsWith('https://') &&
-  !SUPABASE_URL.includes('YOUR-PROJECT-REF') &&
-  SUPABASE_ANON_KEY !== 'YOUR-SUPABASE-ANON-KEY'
+  !SUPABASE_URL.includes('hgujjhrnlofmshqbojfb') &&
+  SUPABASE_ANON_KEY !== 'sb_secret_RRLMOM-bw6wkSRl2nJmIgQ_ZRjuQI8u'
 );
 
 const sbClient = (CLOUD_ENABLED && window.supabase && typeof window.supabase.createClient === 'function')
