@@ -1,9 +1,9 @@
 const SUPABASE_URL = 'https://hgujjhrnlofmshqbojfb.supabase.co/rest/v1/';
-const SUPABASE_ANON_KEY = 'sb_secret_1jkzI-n-VUGQaEfwQoAYuQ_5Vrym8Ff';
+const SUPABASE_ANON_KEY = 'sb_secret_yL0aPXmF8AtgqXTuV3mx-Q_9zbTVUbr';
 const CLOUD_ENABLED = (
   SUPABASE_URL.startsWith('https://') &&
   !SUPABASE_URL.includes('hgujjhrnlofmshqbojfb') &&
-  SUPABASE_ANON_KEY !== 'sb_secret_1jkzI-n-VUGQaEfwQoAYuQ_5Vrym8Ff'
+  SUPABASE_ANON_KEY !== 'sb_secret_yL0aPXmF8AtgqXTuV3mx-Q_9zbTVUbr'
 );
 
 const sbClient = (CLOUD_ENABLED && window.supabase && typeof window.supabase.createClient === 'function')
