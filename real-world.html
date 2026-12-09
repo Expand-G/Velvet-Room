@@ -5,43 +5,232 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Velvet OS — Real World</title>
   <style>
-    :root { --card-bg: rgba(14,19,34,0.9); --text-main: #f4f6fb; --text-muted: #94a3b8; --accent-gold: #e5c158; --accent-crimson: #e62e4d; --skew: -10deg; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background: #0b0e17; color: var(--text-main); min-height: 100vh; position: relative; }
+    :root {
+      --card-bg: rgba(14, 19, 34, 0.9);
+      --text-main: #f4f6fb;
+      --text-muted: #94a3b8;
+      --accent-gold: #e5c158;
+      --accent-crimson: #e62e4d;
+      --skew: -10deg;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #0b0e17;
+      color: var(--text-main);
+      min-height: 100vh;
+      position: relative;
+    }
+
     body.time-early { background: linear-gradient(135deg, #1b2845, #3a506b 60%, #e09f7d); }
     body.time-morning { background: linear-gradient(135deg, #162238, #274060 65%, #4a7c9b); }
     body.time-lunch { background: linear-gradient(135deg, #1b263b, #415a77 70%, #778da9); }
     body.time-afternoon { background: linear-gradient(135deg, #2b192e, #6b2d47 60%, #d97254); }
     body.time-evening { background: linear-gradient(135deg, #141226, #2b1e4a 65%, #73386b); }
     body.time-night { background: linear-gradient(135deg, #070913, #0f172a 70%, #1e1b4b); }
-    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .particle { position: absolute; width: 4px; height: 4px; background: rgba(147,197,253,0.5); border-radius: 50%; animation: floatUp linear infinite; }
-    @keyframes floatUp { 0% { transform: translateY(105vh); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.8; } 100% { transform: translateY(-10vh); opacity: 0; } }
-    .app-shell { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .hud-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .date-box { background: #090b10; border: 2px solid #fff; padding: 6px 16px; transform: skewX(var(--skew)); box-shadow: 5px 5px 0 var(--accent-crimson); display: flex; align-items: baseline; gap: 10px; }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(147, 197, 253, 0.5);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.8; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .date-box {
+      background: #090b10;
+      border: 2px solid #fff;
+      padding: 6px 16px;
+      transform: skewX(var(--skew));
+      box-shadow: 5px 5px 0 var(--accent-crimson);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
     .date-num { font-size: 1.7rem; font-weight: 900; }
     .day-badge { font-size: 0.85rem; font-weight: 800; padding: 2px 8px; background: #fff; color: #090b10; }
     .day-badge.weekend { background: var(--accent-crimson); color: #fff; }
-    .time-slot-bar { margin-top: 8px; margin-left: 8px; background: #fff; color: #090b10; padding: 4px 14px; transform: skewX(var(--skew)); font-weight: 900; font-size: 0.9rem; letter-spacing: 1.2px; }
-    .status-pill { background: rgba(9,11,16,0.9); border: 1.5px solid rgba(255,255,255,0.25); padding: 8px 14px; transform: skewX(var(--skew)); text-align: right; }
+
+    .time-slot-bar {
+      margin-top: 8px;
+      margin-left: 8px;
+      background: #fff;
+      color: #090b10;
+      padding: 4px 14px;
+      transform: skewX(var(--skew));
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 1.2px;
+    }
+
+    .status-pill {
+      background: rgba(9, 11, 16, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      transform: skewX(var(--skew));
+      text-align: right;
+    }
+
     .status-pill .player-name { font-size: 0.75rem; color: var(--accent-gold); font-weight: 800; }
     .status-pill .arcana-title { font-size: 0.72rem; color: #e2e8f0; font-weight: 700; }
     .status-pill .lv-num { font-size: 1.15rem; font-weight: 900; }
     .xp-meta { font-size: 0.7rem; color: var(--text-muted); }
-    .xp-bar-wrap { width: 165px; height: 6px; background: rgba(255,255,255,0.15); margin-top: 4px; }
+    .xp-bar-wrap { width: 165px; height: 6px; background: rgba(255, 255, 255, 0.15); margin-top: 4px; }
     .xp-bar-fill { height: 100%; width: 0%; background: var(--accent-gold); }
-    .top-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
-    .nav-link { display: block; text-align: center; text-decoration: none; padding: 10px; border: 2px solid rgba(255,255,255,0.22); background: rgba(10,14,24,0.82); color: var(--text-muted); font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; transform: skewX(var(--skew)); }
-    .nav-link.active { background: #fff; color: #090b10; border-color: #fff; box-shadow: 3px 3px 0 var(--accent-crimson); }
-    .card-box { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.14); padding: 16px; }
-    .slot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .action-tile { background: rgba(255,255,255,0.05); border-left: 4px solid var(--accent-crimson); padding: 13px; }
-    .action-tile p { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
-    .cd-tag { margin-top: 6px; font-size: 0.72rem; font-weight: 800; color: var(--accent-gold); }
-    .btn-action { background: var(--accent-crimson); color: #fff; border: none; padding: 7px 11px; font-weight: 800; font-size: 0.74rem; text-transform: uppercase; cursor: pointer; margin-top: 8px; }
+
+    .top-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 14, 24, 0.82);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transform: skewX(var(--skew));
+    }
+
+    .nav-link.active {
+      background: #fff;
+      color: #090b10;
+      border-color: #fff;
+      box-shadow: 3px 3px 0 var(--accent-crimson);
+    }
+
+    .card-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .action-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid var(--accent-crimson);
+      padding: 13px;
+    }
+
+    .action-tile p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .cd-tag {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .btn-action {
+      background: var(--accent-crimson);
+      color: #fff;
+      border: none;
+      padding: 7px 11px;
+      font-weight: 800;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
     .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #090b10; border: 1.5px solid var(--accent-gold); color: #fff; padding: 10px 18px; font-size: 0.84rem; font-weight: 700; z-index: 200; display: none; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 10px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #090b10;
+      border: 1.5px solid var(--accent-gold);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="velvet-core.js"></script>
@@ -49,12 +238,19 @@
 <body class="time-night">
   <div id="particles"></div>
   <div class="toast" id="toast"></div>
+
   <div class="app-shell">
     <header class="hud-header">
       <div>
-        <div class="date-box"><span class="date-num" id="hud-date">--/--</span><span class="day-badge" id="hud-day">---</span></div>
-        <div class="time-slot-bar"><span id="hud-period">LOADING</span> • <span id="hud-clock">--:--</span></div>
+        <div class="date-box">
+          <span class="date-num" id="hud-date">--/--</span>
+          <span class="day-badge" id="hud-day">---</span>
+        </div>
+        <div class="time-slot-bar">
+          <span id="hud-period">LOADING</span> • <span id="hud-clock">--:--</span>
+        </div>
       </div>
+
       <div class="status-pill">
         <div class="player-name" id="hud-username">LOGGED OUT</div>
         <div class="arcana-title" id="hud-arcana">0 • THE FOOL</div>
@@ -63,6 +259,7 @@
         <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-bar"></div></div>
       </div>
     </header>
+
     <nav class="top-nav">
       <a class="nav-link" href="index.html">Main Hub</a>
       <a class="nav-link active" href="real-world.html">Real World</a>
@@ -70,16 +267,27 @@
       <a class="nav-link" href="stats.html">Stats</a>
       <a class="nav-link" href="friends-dms.html">Friends &amp; DMs</a>
     </nav>
+
     <main class="card-box">
-      <div style="font-size:0.85rem; font-weight:800; letter-spacing:1.5px; color:var(--accent-gold); margin-bottom:12px;">DAILY EXP TASKS (1 PER DAY)</div>
+      <div class="section-head">
+        <span>DAILY EXP TASKS (1 PER DAY)</span>
+        <button class="btn-secondary" onclick="syncRealCloud()">Sync Cloud</button>
+      </div>
       <div class="slot-grid" id="daily-grid"></div>
     </main>
   </div>
+
   <script>
     function completeDaily(id) {
-      if (!isLoggedIn()) { showToast('Log in from Main Hub first.'); return; }
+      if (!isLoggedIn()) {
+        showToast('Log in from Main Hub first.');
+        return;
+      }
       const rem = ((state.dailyLastDone[id] || 0) + DAY_MS) - Date.now();
-      if (rem > 0) { showToast(`On cooldown (${formatRemaining(rem)})`); return; }
+      if (rem > 0) {
+        showToast(`On cooldown (${formatRemaining(rem)})`);
+        return;
+      }
       const t = DAILY_EXP_TASKS.find(x => x.id === id);
       state.dailyLastDone[id] = Date.now();
       state.shards += t.shards;
@@ -88,17 +296,38 @@
       saveState(renderReal);
       showToast(`${t.title}: +${t.exp} EXP, +${t.shards} Shards`);
     }
+
+    async function syncRealCloud() {
+      if (!CLOUD_ENABLED || !isLoggedIn()) {
+        showToast('Set Supabase keys & log in first.');
+        return;
+      }
+      await pullCloudAccountIntoState(renderReal);
+      await cloudUpsertAccount(state).catch(() => {});
+      showToast('Cloud synced.');
+    }
+
     function renderReal() {
       renderSharedHud();
       document.getElementById('daily-grid').innerHTML = DAILY_EXP_TASKS.map(t => {
         const rem = ((state.dailyLastDone[t.id] || 0) + DAY_MS) - Date.now();
         const cd = rem > 0;
-        return `<div class="action-tile"><h3>${t.title} (+${t.exp} EXP)</h3><p>${t.desc} +${t.shards} Shards.</p><div class="cd-tag">${cd ? 'COOLDOWN: ' + formatRemaining(rem) : 'AVAILABLE TODAY'}</div><button class="btn-action" ${cd ? 'disabled' : ''} onclick="completeDaily('${t.id}')">${cd ? 'On Cooldown' : 'Complete Daily'}</button></div>`;
+        return `
+          <div class="action-tile">
+            <h3>${t.title} (+${t.exp} EXP)</h3>
+            <p>${t.desc} +${t.shards} Shards.</p>
+            <div class="cd-tag">${cd ? 'COOLDOWN: ' + formatRemaining(rem) : 'AVAILABLE TODAY'}</div>
+            <button class="btn-action" ${cd ? 'disabled' : ''} onclick="completeDaily('${t.id}')">
+              ${cd ? 'On Cooldown' : 'Complete Daily'}
+            </button>
+          </div>
+        `;
       }).join('');
     }
+
     initParticles();
-    if (CLOUD_ENABLED && isLoggedIn()) { pullCloudAccountIntoLocal().then(renderReal).catch(() => {}); }
     renderReal();
+    pullCloudAccountIntoState(renderReal);
     setInterval(renderSharedHud, 1000);
   </script>
 </body>
