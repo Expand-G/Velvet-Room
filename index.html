@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#091235" />
-  <title>Velvet OS — Hub, Stats, Velvet Room & Tag Chat</title>
+  <title>Velvet OS — Cloud Sync, Hub, Stats, Velvet Room & DMs</title>
   <style>
     :root {
       --bg-primary: #0b0e17;
@@ -38,7 +38,6 @@
       position: relative;
     }
 
-    /* --- LOCKED REAL-WORLD SKY THEMES --- */
     body.time-early { background: linear-gradient(135deg, #1b2845 0%, #3a506b 60%, #e09f7d 100%); }
     body.time-morning { background: linear-gradient(135deg, #162238 0%, #274060 65%, #4a7c9b 100%); }
     body.time-lunch { background: linear-gradient(135deg, #1b263b 0%, #415a77 70%, #778da9 100%); }
@@ -73,7 +72,6 @@
       100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
 
-    /* --- ANIMATIONS --- */
     @keyframes cardAwaken {
       0% { transform: scale(0.65) rotateY(130deg); opacity: 0; filter: brightness(2.4); }
       60% { transform: scale(1.05) rotateY(-6deg); opacity: 1; filter: brightness(1.25); }
@@ -112,7 +110,6 @@
     .ritual-banner .r-title { font-size: 1.22rem; font-weight: 900; margin: 4px 0; }
     .ritual-banner .r-sub { font-size: 0.84rem; color: #cbd5e1; }
 
-    /* --- MODALS --- */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -230,11 +227,10 @@
       color: #090b10;
     }
 
-    /* --- APP CONTAINER --- */
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 16px;
       display: flex;
@@ -242,7 +238,6 @@
       min-height: 100vh;
     }
 
-    /* --- TOP CALENDAR & STATUS HUD --- */
     .hud-header {
       display: flex;
       justify-content: space-between;
@@ -300,13 +295,7 @@
       padding-left: 8px;
     }
 
-    .hud-right {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .hud-right { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
     .help-circle-btn {
       width: 34px;
       height: 34px;
@@ -343,7 +332,7 @@
     .status-pill .lv-num { font-size: 1.2rem; font-weight: 900; }
     .xp-meta { font-size: 0.7rem; color: var(--text-muted); }
     .xp-bar-wrap {
-      width: 160px;
+      width: 165px;
       height: 6px;
       background: rgba(255, 255, 255, 0.15);
       margin-top: 4px;
@@ -356,7 +345,6 @@
       transition: width 0.35s ease;
     }
 
-    /* --- IGOR DIALOGUE BOX --- */
     .igor-box {
       background: rgba(7, 13, 36, 0.9);
       border: 1.5px solid rgba(229, 193, 88, 0.55);
@@ -380,10 +368,9 @@
     }
     .igor-quote { font-size: 0.88rem; line-height: 1.45; color: #e2e8f0; font-style: italic; }
 
-    /* --- TOP SCREEN BAR --- */
     .top-nav {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 8px;
       margin-bottom: 14px;
     }
@@ -413,7 +400,6 @@
       box-shadow: 3px 3px 0px #060b19;
     }
 
-    /* --- SCREENS --- */
     .screen-panel { display: none; flex: 1; }
     .screen-panel.active { display: flex; flex-direction: column; gap: 14px; }
 
@@ -442,7 +428,6 @@
     }
     body.in-velvet .section-title { color: var(--accent-gold); }
 
-    /* --- MAIN STARTING HUB --- */
     .hub-clock-banner {
       display: flex;
       justify-content: space-between;
@@ -471,14 +456,10 @@
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .hub-launch-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent-gold);
-    }
+    .hub-launch-card:hover { transform: translateY(-2px); border-color: var(--accent-gold); }
     .hub-launch-card h3 { font-size: 1.05rem; color: var(--accent-gold); margin-bottom: 4px; }
     .hub-launch-card p { font-size: 0.8rem; color: var(--text-muted); }
 
-    /* --- HORIZONTAL BAR GRAPH FOR STATS SCREEN --- */
     .hbar-list { display: flex; flex-direction: column; gap: 10px; }
     .hbar-item { display: flex; flex-direction: column; gap: 4px; }
     .hbar-header { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; }
@@ -495,7 +476,6 @@
       transition: width 0.35s ease;
     }
 
-    /* --- TASKS & VELVET SUBNAV --- */
     .slot-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -536,10 +516,9 @@
     .velvet-screen { display: none; }
     .velvet-screen.active { display: flex; flex-direction: column; gap: 14px; }
 
-    /* --- PERSONA CARD GRID & IMAGE SOURCE NOTE --- */
     .persona-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 10px;
     }
     .persona-card {
@@ -554,8 +533,8 @@
     .persona-card.locked { border-style: dashed; opacity: 0.78; }
     .persona-card-top { display: flex; gap: 10px; align-items: center; }
     .persona-art {
-      width: 52px;
-      height: 68px;
+      width: 50px;
+      height: 66px;
       flex-shrink: 0;
       border: 1.5px solid rgba(229, 193, 88, 0.75);
       background: #07102a;
@@ -564,12 +543,7 @@
       justify-content: center;
       overflow: hidden;
     }
-    .persona-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .persona-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .persona-info { min-width: 0; }
     .persona-card .arcana-tag {
       font-size: 0.68rem;
@@ -581,7 +555,7 @@
       text-overflow: ellipsis;
     }
     .persona-card .p-name {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 900;
       margin: 2px 0;
       white-space: nowrap;
@@ -590,23 +564,33 @@
     }
     .persona-card .p-meta { font-size: 0.72rem; color: var(--accent-gold); }
     .img-source-note {
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       color: var(--text-muted);
       line-height: 1.25;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 4px;
     }
 
-    /* --- DISCORD-STYLE TAG CHAT SYSTEM --- */
-    .chat-layout {
+    .dm-layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: minmax(240px, 320px) 1fr;
       gap: 14px;
     }
-    .chat-log {
-      height: 220px;
+    @media (max-width: 720px) {
+      .dm-layout { grid-template-columns: 1fr; }
+    }
+    .friend-row {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+    .friend-row.selected { border-color: var(--accent-gold); background: rgba(229, 193, 88, 0.14); }
+    .dm-thread {
+      height: 250px;
       overflow-y: auto;
-      background: rgba(4, 8, 20, 0.75);
+      background: rgba(4, 8, 20, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 10px;
       display: flex;
@@ -614,21 +598,14 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .chat-msg {
-      background: rgba(255, 255, 255, 0.05);
+    .dm-bubble {
+      background: rgba(255, 255, 255, 0.06);
       border-left: 3px solid var(--accent-gold);
-      padding: 7px 10px;
-      font-size: 0.82rem;
+      padding: 8px 10px;
+      font-size: 0.83rem;
     }
-    .chat-msg .sender-tag { font-weight: 800; color: var(--accent-gold); font-size: 0.76rem; }
-    .peer-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      font-size: 0.8rem;
-    }
-    .peer-card strong { color: var(--accent-gold); }
+    .dm-bubble.mine { border-left-color: var(--velvet-glow); background: rgba(59, 130, 246, 0.14); }
+    .dm-sender { font-size: 0.74rem; font-weight: 800; color: var(--accent-gold); }
 
     .multi-checkbox-list {
       display: grid;
@@ -681,42 +658,39 @@
   <div id="particles"></div>
   <div class="toast" id="toast"></div>
 
-  <!-- FIRST-TIME AWAKENING / LOGIN MODAL -->
   <div class="modal-overlay" id="awakening-modal">
     <div class="modal-box" id="quiz-step-container"></div>
   </div>
 
-  <!-- LOGIN / ACCOUNT SWITCH MODAL -->
   <div class="modal-overlay" id="login-modal">
     <div class="modal-box">
-      <h2>Velvet Account Login</h2>
-      <p>Sign in with a Username and 4-digit Tag (e.g. <code>Ren#1042</code>) to save and switch profiles in browser storage on GitHub Pages.</p>
-      <input class="input-field" id="login-user-input" type="text" maxlength="18" placeholder="Username" />
-      <input class="input-field" id="login-tag-input" type="text" maxlength="4" placeholder="4-digit Tag (e.g. 1042)" />
-      <button class="btn-primary" onclick="loginOrCreateAccount()">Login / Save Profile</button>
-      <button class="btn-secondary" onclick="closeLoginModal()">Cancel</button>
-      <div style="margin-top:16px;" id="saved-accounts-list"></div>
+      <h2>Account Login &amp; Logout</h2>
+      <p>Sign in with your <code>Username#Tag</code> and password from any device once Supabase is configured, or create a new account.</p>
+      <input class="input-field" id="auth-user-input" type="text" maxlength="18" placeholder="Username (e.g. Ren)" />
+      <input class="input-field" id="auth-tag-input" type="text" maxlength="4" placeholder="4-digit Tag (e.g. 1042)" />
+      <input class="input-field" id="auth-pass-input" type="password" maxlength="40" placeholder="Password" />
+      <button class="btn-primary" onclick="handleLoginSubmit()">Log In</button>
+      <button class="btn-action" style="margin-top:0;" onclick="handleRegisterSubmit()">Create Account</button>
+      <button class="btn-danger" style="margin-top:0;" onclick="handleLogout()">Log Out</button>
+      <button class="btn-secondary" style="margin-top:0;" onclick="closeLoginModal()">Close</button>
     </div>
   </div>
 
-  <!-- HELP GUIDE MODAL (? BUTTON) -->
   <div class="modal-overlay" id="help-modal">
     <div class="modal-box">
       <h2>Velvet OS Field Guide</h2>
-      <p>Quick reference for every screen and mechanic:</p>
+      <p>Quick reference for every mechanic:</p>
       <ul>
-        <li><strong>Main Hub:</strong> Displays the digital clock, date, and day along with direct buttons to Real World, Velvet Room, Stats, and Tag Chat.</li>
-        <li><strong>Stats Screen:</strong> Shows your 5 Social Stats (1–10) as a horizontal bar graph, your currently held Personas, and a digital clock/date/day display.</li>
-        <li><strong>Daily &amp; Weekly Cooldowns:</strong> EXP tasks reset every 24 hours; Persona trials reset every 7 days.</li>
-        <li><strong>Compendium &amp; Fusion:</strong> Register held Personas, summon with Shards, and fuse 2 or 3+ held Personas at or below your level.</li>
-        <li><strong>Tag Chat:</strong> Add players by <code>Username#Tag</code> and share/view only Username, Level, Held Personas, and Social Stats.</li>
+        <li><strong>Cross-Device Login / Logout:</strong> Sign in with <code>Username#Tag</code> and password to sync progress and DMs across devices (with local cache fallback).</li>
+        <li><strong>Friends &amp; DMs:</strong> Add friends by <code>Username#Tag</code>, chat in DMs, and inspect only Username, Level, Held Personas, and Social Stats.</li>
+        <li><strong>Main Hub &amp; Stats:</strong> View digital time/date/day, navigate screens, inspect horizontal Social Stat bars, and view held Personas.</li>
+        <li><strong>Velvet Room:</strong> Weekly trials, Compendium summon/register, Dyad/Multiple fusion (up to your current level), and Gallows (+1 Power).</li>
       </ul>
       <button class="btn-primary" onclick="closeHelpModal()">Close Guide</button>
     </div>
   </div>
 
   <div class="app-shell">
-    <!-- TOP CALENDAR & STATUS HUD -->
     <header class="hud-header">
       <div class="calendar-widget">
         <div class="date-box">
@@ -732,19 +706,18 @@
       <div class="hud-right">
         <button class="help-circle-btn" onclick="openHelpModal()" title="Guide" aria-label="Open Help Guide">?</button>
         <div class="status-pill">
-          <div class="player-name" id="hud-username">GUEST#0000</div>
+          <div class="player-name" id="hud-username">LOGGED OUT</div>
           <div class="arcana-title" id="hud-arcana">0 • THE FOOL</div>
-          <div class="lv-num">LV. <span id="player-lv">1</span> • HOLD <span id="hud-hold">1/4</span></div>
-          <div class="xp-meta"><span id="hud-shards">25</span> SHARDS • <span id="player-xp">0</span>/<span id="player-xp-next">150</span> EXP</div>
+          <div class="lv-num">LV. <span id="player-lv">1</span> • HOLD <span id="hud-hold">0/4</span></div>
+          <div class="xp-meta"><span id="hud-shards">0</span> SHARDS • <span id="player-xp">0</span>/<span id="player-xp-next">150</span> EXP</div>
           <div class="xp-bar-wrap">
             <div class="xp-bar-fill" id="xp-bar"></div>
           </div>
-          <button class="btn-secondary" style="margin-top:6px;" onclick="openLoginModal()">Login / Account</button>
+          <button class="btn-secondary" style="margin-top:6px;" onclick="openLoginModal()">Login / Logout</button>
         </div>
       </div>
     </header>
 
-    <!-- IGOR DIALOGUE BOX -->
     <section class="igor-box" aria-live="polite">
       <span class="igor-badge">IGOR</span>
       <p class="igor-quote" id="igor-dialogue">
@@ -752,28 +725,25 @@
       </p>
     </section>
 
-    <!-- RITUAL ANIMATION BANNER -->
     <section class="ritual-banner" id="ritual-banner">
       <div class="r-type" id="ritual-type">RITUAL</div>
       <div class="r-title" id="ritual-title">PERSONA AWAKENED</div>
       <div class="r-sub" id="ritual-sub">Updated</div>
     </section>
 
-    <!-- MAIN TOP NAVIGATION -->
     <nav class="top-nav" id="top-nav">
       <button class="top-nav-btn active" data-screen="hub" onclick="switchScreen('hub')">Main Hub</button>
       <button class="top-nav-btn" data-screen="real" onclick="switchScreen('real')">Real World</button>
       <button class="top-nav-btn" data-screen="velvet" onclick="switchScreen('velvet')">Velvet Room</button>
       <button class="top-nav-btn" data-screen="stats" onclick="switchScreen('stats')">Stats</button>
-      <button class="top-nav-btn" data-screen="chat" onclick="switchScreen('chat')">Tag Chat</button>
+      <button class="top-nav-btn" data-screen="chat" onclick="switchScreen('chat')">Friends &amp; DMs</button>
     </nav>
 
-    <!-- 1. MAIN STARTING SCREEN (HUB) -->
     <main class="screen-panel active" id="screen-hub">
       <div class="card-box">
         <div class="section-title">
           <span>Main Starting Screen</span>
-          <span id="hub-account-tag">GUEST#0000</span>
+          <span id="hub-account-tag">LOGGED OUT</span>
         </div>
 
         <div class="hub-clock-banner">
@@ -783,14 +753,14 @@
           </div>
           <div style="text-align:right;">
             <div style="font-weight:800; color:var(--accent-gold);" id="hub-arcana-label">0 • THE FOOL</div>
-            <div style="font-size:0.82rem; color:var(--text-muted);">LV. <span id="hub-lv-label">1</span> • Held: <span id="hub-hold-label">1/4</span></div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">LV. <span id="hub-lv-label">1</span> • Held: <span id="hub-hold-label">0/4</span></div>
           </div>
         </div>
 
         <div class="hub-buttons-grid">
           <button class="hub-launch-card" onclick="switchScreen('real')">
             <h3>Real World</h3>
-            <p>Complete daily tasks for EXP, Shards, and Social Stat progress.</p>
+            <p>Daily tasks for EXP, Shards, and Social Stat progress.</p>
           </button>
           <button class="hub-launch-card" onclick="switchScreen('velvet')">
             <h3>Velvet Room</h3>
@@ -798,17 +768,16 @@
           </button>
           <button class="hub-launch-card" onclick="switchScreen('stats')">
             <h3>Stats</h3>
-            <p>View horizontal Social Stat bars, held Personas, and digital clock.</p>
+            <p>Horizontal Social Stat bars, held Personas, and digital clock.</p>
           </button>
           <button class="hub-launch-card" onclick="switchScreen('chat')">
-            <h3>Tag Chat</h3>
-            <p>Add players by Username#Tag and view Level, Personas &amp; Stats.</p>
+            <h3>Friends &amp; DMs</h3>
+            <p>Add friends by Tag, chat in DMs, and inspect Level, Personas &amp; Stats.</p>
           </button>
         </div>
       </div>
     </main>
 
-    <!-- 2. REAL WORLD SCREEN -->
     <main class="screen-panel" id="screen-real">
       <div class="card-box">
         <div class="section-title">
@@ -819,7 +788,6 @@
       </div>
     </main>
 
-    <!-- 3. VELVET ROOM SCREEN -->
     <main class="screen-panel" id="screen-velvet">
       <nav class="subnav-bar" id="velvet-subnav">
         <button class="subnav-btn active" data-vscreen="tasks" onclick="switchVelvetScreen('tasks')">Tasks (Weekly)</button>
@@ -844,7 +812,7 @@
         <div class="card-box">
           <div class="section-title">
             <span>Compendium Summon</span>
-            <span id="summon-shard-label">25 SHARDS</span>
+            <span id="summon-shard-label">0 SHARDS</span>
           </div>
           <div class="persona-grid" id="summon-list"></div>
         </div>
@@ -911,7 +879,6 @@
         </div>
       </section>
 
-      <!-- GAINED & UNCLAIMED PERSONAS -->
       <div class="card-box">
         <div class="section-title">
           <span>Gained Personas</span>
@@ -929,7 +896,6 @@
       </div>
     </main>
 
-    <!-- 4. STATS SCREEN (HORIZONTAL BAR GRAPH + HELD PERSONAS + DIGITAL CLOCK) -->
     <main class="screen-panel" id="screen-stats">
       <div class="card-box">
         <div class="section-title">
@@ -957,35 +923,32 @@
       </div>
     </main>
 
-    <!-- 5. DISCORD-STYLE TAG CHAT SYSTEM -->
     <main class="screen-panel" id="screen-chat">
       <div class="card-box">
         <div class="section-title">
-          <span>Tag Chat &amp; Player Cards</span>
-          <span id="my-full-tag">GUEST#0000</span>
+          <span>Friends &amp; Direct Messages</span>
+          <span id="my-full-tag">LOGGED OUT</span>
         </div>
 
-        <div class="chat-layout">
+        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+          <input class="input-field" style="margin-bottom:0; max-width:260px;" id="friend-tag-input" type="text" maxlength="24" placeholder="Add Friend by Tag (Name#1234)" />
+          <button class="btn-action" style="margin-top:0;" onclick="addFriendByTag()">Add Friend</button>
+          <button class="btn-secondary" style="margin-top:0;" onclick="syncCloudNow()">Refresh Sync</button>
+        </div>
+
+        <div class="dm-layout">
           <div>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
-              Channel: <strong>#velvet-lounge</strong> (shows Username#Tag, Level, Held Personas &amp; Stats)
-            </p>
-            <div class="chat-log" id="chat-log"></div>
-            <div style="display:flex; gap:8px;">
-              <input class="input-field" style="margin-bottom:0;" id="chat-input" type="text" maxlength="160" placeholder="Send a message with your Tag..." />
-              <button class="btn-primary" onclick="sendChatMessage()">Send</button>
-            </div>
+            <p style="font-size:0.8rem; color:var(--accent-gold); font-weight:800; margin-bottom:8px;">FRIENDS LIST</p>
+            <div id="friends-list-container"></div>
           </div>
 
           <div>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
-              Add Player by Tag (e.g. <code>Akira#1001</code>)
-            </p>
+            <div id="selected-friend-profile" class="friend-row" style="margin-bottom:10px;">Select a friend to view their DM thread and profile.</div>
+            <div class="dm-thread" id="dm-thread"></div>
             <div style="display:flex; gap:8px;">
-              <input class="input-field" style="margin-bottom:0;" id="add-tag-input" type="text" maxlength="24" placeholder="Username#1234" />
-              <button class="btn-action" style="margin-top:0;" onclick="addPlayerByTag()">Add Tag</button>
+              <input class="input-field" style="margin-bottom:0;" id="dm-message-input" type="text" maxlength="240" placeholder="Write a direct message..." />
+              <button class="btn-primary" onclick="sendDirectMessage()">Send DM</button>
             </div>
-            <div style="margin-top:12px;" id="peer-profiles-list"></div>
           </div>
         </div>
       </div>
@@ -993,14 +956,25 @@
 
     <footer class="hud-footer">
       <span>REAL-TIME CLOCK LOCKED</span>
-      <span id="storage-mode-label">GITHUB PAGES LOCAL STORAGE</span>
+      <span id="sync-status-label">LOCAL CACHE MODE (ADD SUPABASE KEYS FOR CLOUD)</span>
     </footer>
   </div>
 
   <script>
-    const ACCOUNTS_KEY = 'velvet_os_accounts_v6';
-    const ACTIVE_ACCOUNT_KEY = 'velvet_os_active_tag_v6';
-    const CHAT_KEY = 'velvet_os_chat_v6';
+    // =========================================================================
+    // SUPABASE CLOUD CONFIG (Replace with your free Supabase Project URL & Key)
+    // =========================================================================
+    const SUPABASE_URL = 'https://hgujjhrnlofmshqbojfb.supabase.co/rest/v1/';
+    const SUPABASE_ANON_KEY = 'sb_secret_vt-WnEpC6GeFE3omHe16OA_2kXF1eXX';
+    const CLOUD_ENABLED = (
+      SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('https://hgujjhrnlofmshqbojfb.supabase.co/rest/v1/') &&
+      SUPABASE_ANON_KEY !== 'sb_secret_vt-WnEpC6GeFE3omHe16OA_2kXF1eXX'
+    );
+
+    const ACCOUNTS_KEY = 'velvet_os_accounts_v8';
+    const SESSION_KEY = 'velvet_os_session_v8';
+    const DMS_KEY = 'velvet_os_dms_v8';
     const DAY_MS = 24 * 60 * 60 * 1000;
     const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -1012,7 +986,7 @@
         display: 'standalone',
         background_color: '#091235',
         theme_color: '#091235',
-        description: 'Velvet Room progression, stats, fusions & tag chat.'
+        description: 'Velvet Room progression, stats, fusions & friend DMs.'
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
       const link = document.createElement('link');
@@ -1083,35 +1057,259 @@
       }
     ];
 
-    // Cross-game Personas with web/wiki artwork URL + source caption + fallback SVG
-    const PERSONAS = [
-      { id: 'arsene',         name: 'Arsène',         arcana: '0 • THE FOOL',      level: 1,  color: '#e62e4d', glyph: '♠', img: 'https://static.wikia.nocookie.net/megamitensei/images/2/26/Arsene_P5_render.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'seimen_kongou',  name: 'Seimen Kongou',  arcana: '0 • THE FOOL',      level: 1,  color: '#f59e0b', glyph: '◈', img: 'https://static.wikia.nocookie.net/megamitensei/images/8/8b/Seimen_Kongou.jpg', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'orpheus',        name: 'Orpheus',        arcana: '0 • THE FOOL',      level: 1,  color: '#38bdf8', glyph: '♪', img: 'https://static.wikia.nocookie.net/megamitensei/images/6/6d/Orpheus_P3R_render.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'izanagi',        name: 'Izanagi',        arcana: '0 • THE FOOL',      level: 1,  color: '#facc15', glyph: '⚡', img: 'https://static.wikia.nocookie.net/megamitensei/images/0/0a/Izanagi_P4_render.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'jack_o_lantern', name: 'Jack-o\'-Lantern',arcana: 'I • THE MAGICIAN',  level: 2,  color: '#fb923c', glyph: '✦', img: 'https://static.wikia.nocookie.net/megamitensei/images/5/59/Jack-o%27-Lantern_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'pixie',          name: 'Pixie',          arcana: 'VI • THE LOVERS',   level: 2,  color: '#4ade80', glyph: '♥', img: 'https://static.wikia.nocookie.net/megamitensei/images/1/19/Pixie_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'agathion',       name: 'Agathion',       arcana: 'VII • THE CHARIOT', level: 3,  color: '#60a5fa', glyph: '⚔', img: 'https://static.wikia.nocookie.net/megamitensei/images/4/45/Agathion_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'mandrake',       name: 'Mandrake',       arcana: 'XIII • DEATH',      level: 3,  color: '#a855f7', glyph: '☠', img: 'https://static.wikia.nocookie.net/megamitensei/images/7/7e/Mandrake_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'bicorn',         name: 'Bicorn',         arcana: 'IX • THE HERMIT',   level: 4,  color: '#c084fc', glyph: '☽', img: 'https://static.wikia.nocookie.net/megamitensei/images/3/3c/Bicorn_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'cait_sith',      name: 'Cait Sith',      arcana: 'I • THE MAGICIAN',  level: 5,  color: '#fbbf24', glyph: '❖', img: 'https://static.wikia.nocookie.net/megamitensei/images/9/95/Cait_Sith_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'incubus',        name: 'Incubus',        arcana: 'XV • THE DEVIL',    level: 5,  color: '#f43f5e', glyph: '▼', img: 'https://static.wikia.nocookie.net/megamitensei/images/b/b7/Incubus_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'kelpie',         name: 'Kelpie',         arcana: 'VIII • JUSTICE',    level: 6,  color: '#2dd4bf', glyph: '▲', img: 'https://static.wikia.nocookie.net/megamitensei/images/2/22/Kelpie_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'silky',          name: 'Silky',          arcana: 'II • THE PRIESTESS',level: 6,  color: '#93c5fd', glyph: '❀', img: 'https://static.wikia.nocookie.net/megamitensei/images/8/80/Silky_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'succubus',       name: 'Succubus',       arcana: 'XVIII • THE MOON',  level: 7,  color: '#e879f9', glyph: '☾', img: 'https://static.wikia.nocookie.net/megamitensei/images/0/02/Succubus_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'obariyon',       name: 'Obariyon',       arcana: '0 • THE FOOL',      level: 8,  color: '#fb7185', glyph: '◎', img: 'https://static.wikia.nocookie.net/megamitensei/images/5/50/Obariyon_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'berith',         name: 'Berith',         arcana: 'IV • THE EMPEROR',  level: 9,  color: '#f87171', glyph: '⚔', img: 'https://static.wikia.nocookie.net/megamitensei/images/1/14/Berith_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'jack_frost',     name: 'Jack Frost',     arcana: 'I • THE MAGICIAN',  level: 11, color: '#38bdf8', glyph: '❄', img: 'https://static.wikia.nocookie.net/megamitensei/images/7/73/Jack_Frost_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'apsaras',        name: 'Apsaras',        arcana: 'II • THE PRIESTESS',level: 11, color: '#67e8f9', glyph: '✧', img: 'https://static.wikia.nocookie.net/megamitensei/images/3/3e/Apsaras_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'ame_no_uzume',   name: 'Ame-no-Uzume',   arcana: 'VI • THE LOVERS',   level: 13, color: '#fda4af', glyph: '☀', img: 'https://static.wikia.nocookie.net/megamitensei/images/6/64/Ame-no-Uzume_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'shiki_ouji',     name: 'Shiki-Ouji',     arcana: 'VII • THE CHARIOT', level: 18, color: '#cbd5e1', glyph: '⚔', img: 'https://static.wikia.nocookie.net/megamitensei/images/4/49/Shiki-Ouji_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'orthrus',        name: 'Orthrus',        arcana: 'XII • HANGED MAN',  level: 21, color: '#fb923c', glyph: '❖', img: 'https://static.wikia.nocookie.net/megamitensei/images/1/12/Orthrus_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'neko_shogun',    name: 'Neko Shogun',    arcana: 'XVII • THE STAR',   level: 30, color: '#fde047', glyph: '★', img: 'https://static.wikia.nocookie.net/megamitensei/images/a/a2/Neko_Shogun_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'thanatos',       name: 'Thanatos',       arcana: 'XIII • DEATH',      level: 65, color: '#c084fc', glyph: '☠', img: 'https://static.wikia.nocookie.net/megamitensei/images/0/0f/Thanatos_P3R_render.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'black_frost',    name: 'Black Frost',    arcana: '0 • THE FOOL',      level: 67, color: '#818cf8', glyph: '❄', img: 'https://static.wikia.nocookie.net/megamitensei/images/9/91/Black_Frost_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'yoshitsune',     name: 'Yoshitsune',     arcana: 'XVI • THE TOWER',   level: 87, color: '#fbbf24', glyph: '⚔', img: 'https://static.wikia.nocookie.net/megamitensei/images/2/2b/Yoshitsune_P5.png', source: 'Megami Tensei Wiki (Fandom)' },
-      { id: 'satanael',       name: 'Satanael',       arcana: '0 • THE FOOL',      level: 95, color: '#e62e4d', glyph: '♠', img: 'https://static.wikia.nocookie.net/megamitensei/images/8/87/Satanael_P5_render.png', source: 'Megami Tensei Wiki (Fandom)' }
+    const RAW_PERSONA_CATALOG = [
+      ['arsene', 'Arsène', '0 • THE FOOL', 1, '#e62e4d', '♠'],
+      ['seimen_kongou', 'Seimen Kongou', '0 • THE FOOL', 1, '#f59e0b', '◈'],
+      ['orpheus', 'Orpheus', '0 • THE FOOL', 1, '#38bdf8', '♪'],
+      ['izanagi', 'Izanagi', '0 • THE FOOL', 1, '#facc15', '⚡'],
+      ['maia', 'Maia', '0 • THE FOOL', 1, '#f472b6', '✦'],
+      ['vulcanus', 'Vulcanus', '0 • THE FOOL', 2, '#fb923c', '⚔'],
+      ['obariyon', 'Obariyon', '0 • THE FOOL', 8, '#fb7185', '◎'],
+      ['orpheus_f', 'Orpheus F', '0 • THE FOOL', 11, '#93c5fd', '♪'],
+      ['high_pixie', 'High Pixie', '0 • THE FOOL', 16, '#86efac', '✦'],
+      ['izanagi_picaro', 'Izanagi Picaro', '0 • THE FOOL', 23, '#e62e4d', '⚡'],
+      ['orpheus_picaro', 'Orpheus Picaro', '0 • THE FOOL', 29, '#f43f5e', '♪'],
+      ['decarabia', 'Decarabia', '0 • THE FOOL', 32, '#c084fc', '★'],
+      ['legion', 'Legion', '0 • THE FOOL', 38, '#ef4444', '▲'],
+      ['ose', 'Ose', '0 • THE FOOL', 42, '#fb7185', '✦'],
+      ['bugs', 'Bugs', '0 • THE FOOL', 49, '#fde047', '◎'],
+      ['crystal_skull', 'Crystal Skull', '0 • THE FOOL', 50, '#e2e8f0', '❖'],
+      ['dionysus', 'Dionysus', '0 • THE FOOL', 61, '#c084fc', '🍷'],
+      ['black_frost', 'Black Frost', '0 • THE FOOL', 67, '#818cf8', '❄'],
+      ['raoul', 'Raoul', '0 • THE FOOL', 76, '#f43f5e', '🎩'],
+      ['vishnu', 'Vishnu', '0 • THE FOOL', 83, '#38bdf8', '☸'],
+      ['satanael', 'Satanael', '0 • THE FOOL', 95, '#e62e4d', '♠'],
+
+      ['jack_o_lantern', 'Jack-o\'-Lantern', 'I • THE MAGICIAN', 2, '#fb923c', '✦'],
+      ['zorro', 'Zorro', 'I • THE MAGICIAN', 2, '#38bdf8', '⚔'],
+      ['magatsu_izanagi_picaro', 'Magatsu-Izanagi Picaro', 'XVI • THE TOWER', 48, '#e11d48', '⚡'],
+      ['cait_sith', 'Cait Sith', 'I • THE MAGICIAN', 5, '#fbbf24', '❖'],
+      ['jack_frost', 'Jack Frost', 'I • THE MAGICIAN', 11, '#38bdf8', '❄'],
+      ['nekomata', 'Nekomata', 'I • THE MAGICIAN', 17, '#fdba74', '☽'],
+      ['sandman', 'Sandman', 'I • THE MAGICIAN', 23, '#a5b4fc', '✧'],
+      ['choronzon', 'Choronzon', 'I • THE MAGICIAN', 28, '#f87171', '▼'],
+      ['queen_mab', 'Queen Mab', 'I • THE MAGICIAN', 43, '#e879f9', '♛'],
+      ['rangda', 'Rangda', 'I • THE MAGICIAN', 48, '#e11d48', '❖'],
+      ['surt', 'Surt', 'I • THE MAGICIAN', 59, '#ef4444', '🔥'],
+      ['forneus', 'Forneus', 'I • THE MAGICIAN', 63, '#2dd4bf', '◈'],
+      ['futsunushi', 'Futsunushi', 'I • THE MAGICIAN', 86, '#facc15', '⚔'],
+
+      ['silky', 'Silky', 'II • THE PRIESTESS', 6, '#93c5fd', '❀'],
+      ['apsaras', 'Apsaras', 'II • THE PRIESTESS', 11, '#67e8f9', '✧'],
+      ['koh_i_noor', 'Koh-i-Noor', 'II • THE PRIESTESS', 25, '#e2e8f0', '♦'],
+      ['isis', 'Isis', 'II • THE PRIESTESS', 26, '#fde047', '☽'],
+      ['kikuri_hime', 'Kikuri-Hime', 'II • THE PRIESTESS', 40, '#c4b5fd', '❀'],
+      ['scathach', 'Scathach', 'II • THE PRIESTESS', 45, '#f472b6', '⚔'],
+      ['sarasvati', 'Sarasvati', 'II • THE PRIESTESS', 50, '#67e8f9', '♪'],
+      ['skadi', 'Skadi', 'II • THE PRIESTESS', 53, '#bae6fd', '❄'],
+      ['cybele', 'Cybele', 'II • THE PRIESTESS', 73, '#f5d0fe', '☀'],
+
+      ['queens_necklace', 'Queen\'s Necklace', 'III • THE EMPRESS', 15, '#f5d0fe', '♦'],
+      ['yaksini', 'Yaksini', 'III • THE EMPRESS', 20, '#f43f5e', '▲'],
+      ['lamia', 'Lamia', 'III • THE EMPRESS', 26, '#fb7185', '▼'],
+      ['hariti', 'Hariti', 'III • THE EMPRESS', 40, '#a78bfa', '❀'],
+      ['dakini', 'Dakini', 'III • THE EMPRESS', 50, '#e879f9', '⚔'],
+      ['titania', 'Titania', 'III • THE EMPRESS', 56, '#f9a8d4', '♛'],
+      ['kali', 'Kali', 'III • THE EMPRESS', 63, '#ef4444', '❖'],
+      ['alilat', 'Alilat', 'III • THE EMPRESS', 81, '#fef08a', '◈'],
+      ['mother_harlot', 'Mother Harlot', 'III • THE EMPRESS', 85, '#be123c', '☾'],
+
+      ['berith', 'Berith', 'IV • THE EMPEROR', 9, '#f87171', '⚔'],
+      ['regent', 'Regent', 'IV • THE EMPEROR', 10, '#fde047', '♦'],
+      ['eligor', 'Eligor', 'IV • THE EMPEROR', 16, '#fb923c', '⚔'],
+      ['setanta', 'Setanta', 'IV • THE EMPEROR', 25, '#f87171', '✦'],
+      ['thoth', 'Thoth', 'IV • THE EMPEROR', 36, '#22d3ee', '☾'],
+      ['barong', 'Barong', 'IV • THE EMPEROR', 52, '#facc15', '◈'],
+      ['king_frost', 'King Frost', 'IV • THE EMPEROR', 61, '#38bdf8', '♛'],
+      ['oberon', 'Oberon', 'IV • THE EMPEROR', 66, '#4ade80', '★'],
+      ['baal', 'Baal', 'IV • THE EMPEROR', 82, '#fbbf24', '⚡'],
+      ['odin', 'Odin', 'IV • THE EMPEROR', 84, '#38bdf8', '⚔'],
+
+      ['orobas', 'Orobas', 'V • THE HIEROPHANT', 17, '#fb923c', '◈'],
+      ['anzu', 'Anzu', 'V • THE HIEROPHANT', 25, '#a3e635', '▲'],
+      ['daisoujou', 'Daisoujou', 'V • THE HIEROPHANT', 40, '#fde047', '◎'],
+      ['mishaguji', 'Mishaguji', 'V • THE HIEROPHANT', 52, '#94a3b8', '❖'],
+      ['bishamonten', 'Bishamonten', 'V • THE HIEROPHANT', 67, '#f97316', '⚔'],
+      ['kohryu', 'Kohryu', 'V • THE HIEROPHANT', 76, '#facc15', '★'],
+
+      ['pixie', 'Pixie', 'VI • THE LOVERS', 2, '#4ade80', '♥'],
+      ['saki_mitama', 'Saki Mitama', 'VI • THE LOVERS', 6, '#86efac', '❀'],
+      ['ame_no_uzume', 'Ame-no-Uzume', 'VI • THE LOVERS', 13, '#fda4af', '☀'],
+      ['leanan_sidhe', 'Leanan Sidhe', 'VI • THE LOVERS', 19, '#f472b6', '♥'],
+      ['kushinada', 'Kushinada', 'VI • THE LOVERS', 42, '#fecdd3', '✧'],
+      ['narcissus', 'Narcissus', 'VI • THE LOVERS', 48, '#c4b5fd', '❖'],
+      ['parvati', 'Parvati', 'VI • THE LOVERS', 56, '#f9a8d4', '❀'],
+      ['raphael', 'Raphael', 'VI • THE LOVERS', 78, '#67e8f9', '✦'],
+      ['ishtar', 'Ishtar', 'VI • THE LOVERS', 85, '#fde047', '★'],
+
+      ['agathion', 'Agathion', 'VII • THE CHARIOT', 3, '#60a5fa', '⚔'],
+      ['slime', 'Slime', 'VII • THE CHARIOT', 10, '#34d399', '◎'],
+      ['shiki_ouji', 'Shiki-Ouji', 'VII • THE CHARIOT', 18, '#cbd5e1', '⚔'],
+      ['kin_ki', 'Kin-Ki', 'VII • THE CHARIOT', 25, '#f87171', '▼'],
+      ['ara_mitama', 'Ara Mitama', 'VII • THE CHARIOT', 30, '#ef4444', '▲'],
+      ['white_rider', 'White Rider', 'VII • THE CHARIOT', 38, '#f8fafc', '✦'],
+      ['athena', 'Athena', 'VII • THE CHARIOT', 46, '#fbbf24', '⚔'],
+      ['cerberus', 'Cerberus', 'VII • THE CHARIOT', 55, '#fb7185', '❖'],
+      ['thor', 'Thor', 'VII • THE CHARIOT', 64, '#60a5fa', '⚡'],
+      ['chi_you', 'Chi You', 'VII • THE CHARIOT', 88, '#e62e4d', '◈'],
+
+      ['angel', 'Angel', 'VIII • JUSTICE', 9, '#fef08a', '✦'],
+      ['archangel', 'Archangel', 'VIII • JUSTICE', 14, '#fde047', '⚖'],
+      ['principality', 'Principality', 'VIII • JUSTICE', 29, '#facc15', '✧'],
+      ['power', 'Power', 'VIII • JUSTICE', 41, '#eab308', '⚔'],
+      ['melchizedek', 'Melchizedek', 'VIII • JUSTICE', 58, '#fef9c3', '◈'],
+      ['dominion', 'Dominion', 'VIII • JUSTICE', 68, '#fde047', '★'],
+      ['throne', 'Throne', 'VIII • JUSTICE', 72, '#facc15', '❖'],
+      ['uriel', 'Uriel', 'VIII • JUSTICE', 81, '#fb923c', '☀'],
+      ['metatron', 'Metatron', 'VIII • JUSTICE', 89, '#fef08a', '✧'],
+
+      ['bicorn', 'Bicorn', 'IX • THE HERMIT', 4, '#c084fc', '☽'],
+      ['koropokkuru', 'Koropokkuru', 'IX • THE HERMIT', 9, '#a3e635', '❀'],
+      ['ippon_datara', 'Ippon-Datara', 'IX • THE HERMIT', 13, '#fb923c', '▲'],
+      ['sudama', 'Sudama', 'IX • THE HERMIT', 17, '#86efac', '◎'],
+      ['naga', 'Naga', 'IX • THE HERMIT', 24, '#38bdf8', '◈'],
+      ['kurama_tengu', 'Kurama Tengu', 'IX • THE HERMIT', 31, '#ef4444', '❖'],
+      ['arahabaki', 'Arahabaki', 'IX • THE HERMIT', 35, '#a78bfa', '◈'],
+      ['kumbhanda', 'Kumbhanda', 'IX • THE HERMIT', 42, '#c084fc', '▼'],
+      ['fafnir', 'Fafnir', 'IX • THE HERMIT', 86, '#ef4444', '✦'],
+      ['ongyo_ki', 'Ongyo-Ki', 'IX • THE HERMIT', 89, '#fde047', '⚔'],
+
+      ['stone_of_scone', 'Stone of Scone', 'X • FORTUNE', 20, '#cbd5e1', '♦'],
+      ['clotho', 'Clotho', 'X • FORTUNE', 27, '#f472b6', '✦'],
+      ['ariadne', 'Ariadne', 'X • FORTUNE', 30, '#c084fc', '❖'],
+      ['lachesis', 'Lachesis', 'X • FORTUNE', 35, '#60a5fa', '✧'],
+      ['atropos', 'Atropos', 'X • FORTUNE', 39, '#f87171', '☾'],
+      ['fortuna', 'Fortuna', 'X • FORTUNE', 46, '#fde047', '★'],
+      ['norn', 'Norn', 'X • FORTUNE', 52, '#67e8f9', '◈'],
+      ['asterius', 'Asterius', 'X • FORTUNE', 56, '#fb923c', '⚔'],
+      ['lakshmi', 'Lakshmi', 'X • FORTUNE', 69, '#f9a8d4', '❀'],
+
+      ['kelpie', 'Kelpie', 'XI • STRENGTH', 6, '#2dd4bf', '▲'],
+      ['shiisaa', 'Shiisaa', 'XI • STRENGTH', 15, '#fbbf24', '❖'],
+      ['oni', 'Oni', 'XI • STRENGTH', 20, '#ef4444', '⚔'],
+      ['rakshasa', 'Rakshasa', 'XI • STRENGTH', 24, '#f43f5e', '▼'],
+      ['zouchouten', 'Zouchouten', 'XI • STRENGTH', 31, '#60a5fa', '◈'],
+      ['valkyrie', 'Valkyrie', 'XI • STRENGTH', 44, '#fde047', '✦'],
+      ['hanuman', 'Hanuman', 'XI • STRENGTH', 64, '#fb923c', '★'],
+      ['chimera', 'Chimera', 'XI • STRENGTH', 74, '#c084fc', '❖'],
+      ['zaou_gongen', 'Zaou-Gongen', 'XI • STRENGTH', 80, '#e62e4d', '⚔'],
+
+      ['hua_po', 'Hua Po', 'XII • HANGED MAN', 9, '#fb7185', '❀'],
+      ['inugami', 'Inugami', 'XII • HANGED MAN', 14, '#fb923c', '▲'],
+      ['orthrus', 'Orthrus', 'XII • HANGED MAN', 21, '#ef4444', '❖'],
+      ['take_minakata', 'Take-Minakata', 'XII • HANGED MAN', 26, '#38bdf8', '⚡'],
+      ['emperors_amulet', 'Emperor\'s Amulet', 'XII • HANGED MAN', 35, '#fde047', '♦'],
+      ['hecatoncheires', 'Hecatoncheires', 'XII • HANGED MAN', 42, '#f87171', '⚔'],
+      ['jatayu', 'Jatayu', 'XII • HANGED MAN', 51, '#fbbf24', '✧'],
+      ['moloch', 'Moloch', 'XII • HANGED MAN', 60, '#e11d48', '▼'],
+      ['attis', 'Attis', 'XII • HANGED MAN', 82, '#c084fc', '◈'],
+
+      ['mandrake', 'Mandrake', 'XIII • DEATH', 3, '#a855f7', '☠'],
+      ['mokoi', 'Mokoi', 'XIII • DEATH', 9, '#9333ea', '☽'],
+      ['matador', 'Matador', 'XIII • DEATH', 17, '#f87171', '❖'],
+      ['pisaca', 'Pisaca', 'XIII • DEATH', 28, '#a855f7', '▼'],
+      ['hell_biker', 'Hell Biker', 'XIII • DEATH', 37, '#fb923c', '⚡'],
+      ['pale_rider', 'Pale Rider', 'XIII • DEATH', 54, '#cbd5e1', '☠'],
+      ['chernobog', 'Chernobog', 'XIII • DEATH', 62, '#7e22ce', '◈'],
+      ['thanatos', 'Thanatos', 'XIII • DEATH', 65, '#c084fc', '☠'],
+      ['mot', 'Mot', 'XIII • DEATH', 72, '#a855f7', '❖'],
+      ['alice', 'Alice', 'XIII • DEATH', 79, '#f472b6', '☠'],
+
+      ['genbu', 'Genbu', 'XIV • TEMPERANCE', 7, '#34d399', '◈'],
+      ['koppa_tengu', 'Koppa Tengu', 'XIV • TEMPERANCE', 11, '#86efac', '✧'],
+      ['makami', 'Makami', 'XIV • TEMPERANCE', 15, '#bae6fd', '❖'],
+      ['jikokuten', 'Jikokuten', 'XIV • TEMPERANCE', 22, '#4ade80', '⚔'],
+      ['mithra', 'Mithra', 'XIV • TEMPERANCE', 33, '#fde047', '☀'],
+      ['byakko', 'Byakko', 'XIV • TEMPERANCE', 45, '#f8fafc', '★'],
+      ['raja_naga', 'Raja Naga', 'XIV • TEMPERANCE', 55, '#2dd4bf', '◈'],
+      ['gabriel', 'Gabriel', 'XIV • TEMPERANCE', 77, '#93c5fd', '♪'],
+      ['ardha', 'Ardha', 'XIV • TEMPERANCE', 84, '#e879f9', '✦'],
+
+      ['incubus', 'Incubus', 'XV • THE DEVIL', 5, '#f43f5e', '▼'],
+      ['flauros', 'Flauros', 'XV • THE DEVIL', 19, '#fb923c', '❖'],
+      ['andras', 'Andras', 'XV • THE DEVIL', 27, '#e11d48', '▲'],
+      ['lilim', 'Lilim', 'XV • THE DEVIL', 32, '#f472b6', '☾'],
+      ['pazuzu', 'Pazuzu', 'XV • THE DEVIL', 45, '#a855f7', '▼'],
+      ['baphomet', 'Baphomet', 'XV • THE DEVIL', 58, '#ef4444', '◈'],
+      ['nebiros', 'Nebiros', 'XV • THE DEVIL', 74, '#9333ea', '❖'],
+      ['belial', 'Belial', 'XV • THE DEVIL', 82, '#dc2626', '★'],
+      ['beelzebub', 'Beelzebub', 'XV • THE DEVIL', 87, '#be123c', '▼'],
+
+      ['belphegor', 'Belphegor', 'XVI • THE TOWER', 37, '#94a3b8', '▲'],
+      ['red_rider', 'Red Rider', 'XVI • THE TOWER', 41, '#ef4444', '⚔'],
+      ['magatsu_izanagi', 'Magatsu-Izanagi', 'XVI • THE TOWER', 44, '#e11d48', '⚡'],
+      ['seth', 'Seth', 'XVI • THE TOWER', 51, '#fb923c', '◈'],
+      ['black_rider', 'Black Rider', 'XVI • THE TOWER', 59, '#64748b', '❖'],
+      ['mara', 'Mara', 'XVI • THE TOWER', 73, '#10b981', '▲'],
+      ['yoshitsune', 'Yoshitsune', 'XVI • THE TOWER', 87, '#fbbf24', '⚔'],
+      ['mada', 'Mada', 'XVI • THE TOWER', 90, '#f97316', '◎'],
+
+      ['kodama', 'Kodama', 'XVII • THE STAR', 11, '#86efac', '★'],
+      ['fuu_ki', 'Fuu-Ki', 'XVII • THE STAR', 23, '#4ade80', '✧'],
+      ['neko_shogun', 'Neko Shogun', 'XVII • THE STAR', 30, '#fde047', '★'],
+      ['kaiwan', 'Kaiwan', 'XVII • THE STAR', 36, '#38bdf8', '◈'],
+      ['garuda', 'Garuda', 'XVII • THE STAR', 52, '#60a5fa', '▲'],
+      ['vasuki', 'Vasuki', 'XVII • THE STAR', 68, '#2dd4bf', '❖'],
+      ['sraosha', 'Sraosha', 'XVII • THE STAR', 80, '#fef08a', '☀'],
+      ['hastur', 'Hastur', 'XVII • THE STAR', 84, '#818cf8', '☾'],
+      ['lucifer', 'Lucifer', 'XVII • THE STAR', 93, '#f43f5e', '★'],
+
+      ['succubus', 'Succubus', 'XVIII • THE MOON', 7, '#e879f9', '☾'],
+      ['onmoraki', 'Onmoraki', 'XVIII • THE MOON', 12, '#fb7185', '▼'],
+      ['kaguya', 'Kaguya', 'XVIII • THE MOON', 16, '#f8fafc', '☾'],
+      ['black_ooze', 'Black Ooze', 'XVIII • THE MOON', 18, '#64748b', '◎'],
+      ['sui_ki', 'Sui-Ki', 'XVIII • THE MOON', 24, '#38bdf8', '☽'],
+      ['kaguya_picaro', 'Kaguya Picaro', 'XVIII • THE MOON', 25, '#f43f5e', '☾'],
+      ['girimehkala', 'Girimehkala', 'XVIII • THE MOON', 43, '#c084fc', '◈'],
+      ['tsukiyomi', 'Tsukiyomi', 'XVIII • THE MOON', 50, '#a855f7', '☾'],
+      ['sandalphon', 'Sandalphon', 'XVIII • THE MOON', 75, '#93c5fd', '✧'],
+
+      ['suzaku', 'Suzaku', 'XIX • THE SUN', 16, '#fb923c', '☀'],
+      ['thunderbird', 'Thunderbird', 'XIX • THE SUN', 34, '#38bdf8', '⚡'],
+      ['mithras_sun', 'Mithras', 'XIX • THE SUN', 39, '#fde047', '☀'],
+      ['yurlungur', 'Yurlungur', 'XIX • THE SUN', 43, '#facc15', '◈'],
+      ['horus', 'Horus', 'XIX • THE SUN', 47, '#fbbf24', '☀'],
+      ['ganesha', 'Ganesha', 'XIX • THE SUN', 53, '#fb7185', '◈'],
+      ['quetzalcoatl', 'Quetzalcoatl', 'XIX • THE SUN', 66, '#4ade80', '★'],
+      ['asura', 'Asura', 'XIX • THE SUN', 76, '#ef4444', '⚔'],
+
+      ['anubis', 'Anubis', 'XX • JUDGEMENT', 34, '#fbbf24', '⚖'],
+      ['trumpeter', 'Trumpeter', 'XX • JUDGEMENT', 59, '#fde047', '♪'],
+      ['yamata_no_orochi', 'Yamata-no-Orochi', 'XX • JUDGEMENT', 64, '#a855f7', '◈'],
+      ['abaddon', 'Abaddon', 'XX • JUDGEMENT', 75, '#dc2626', '▼'],
+      ['messiah', 'Messiah', 'XX • JUDGEMENT', 81, '#fde047', '✦'],
+      ['messiah_picaro', 'Messiah Picaro', 'XX • JUDGEMENT', 90, '#e62e4d', '✦'],
+      ['satan', 'Satan', 'XX • JUDGEMENT', 92, '#f43f5e', '❖'],
+
+      ['phoenix', 'Phoenix', 'FAITH', 21, '#fb923c', '☀'],
+      ['tam_lin', 'Tam Lin', 'FAITH', 27, '#60a5fa', '⚔'],
+      ['okuninushi', 'Okuninushi', 'FAITH', 54, '#facc15', '◈'],
+      ['orichalcum', 'Orichalcum', 'FAITH', 60, '#fde047', '♦'],
+      ['atavaka', 'Atavaka', 'FAITH', 65, '#ef4444', '▲'],
+      ['cu_chulainn', 'Cu Chulainn', 'FAITH', 76, '#60a5fa', '⚔'],
+      ['siegfried', 'Siegfried', 'FAITH', 84, '#cbd5e1', '⚔'],
+      ['maria', 'Maria', 'FAITH', 93, '#f9a8d4', '❀'],
+
+      ['kushi_mitama', 'Kushi Mitama', 'COUNCILLOR', 12, '#fde047', '◎'],
+      ['nigi_mitama', 'Nigi Mitama', 'COUNCILLOR', 22, '#67e8f9', '◎'],
+      ['ananta', 'Ananta', 'COUNCILLOR', 44, '#38bdf8', '◈'],
+      ['seiryu', 'Seiryu', 'COUNCILLOR', 62, '#34d399', '◈'],
+      ['vohu_manah', 'Vohu Manah', 'COUNCILLOR', 80, '#fef08a', '✧'],
+
+      ['izanagi_no_okami', 'Izanagi-no-Okami', 'XXI • THE WORLD', 90, '#fde047', '⚡'],
+      ['izanagi_no_okami_picaro', 'Izanagi-no-Okami Picaro', 'XXI • THE WORLD', 91, '#e62e4d', '⚡']
     ];
+
+    const PERSONAS = RAW_PERSONA_CATALOG.map(([id, name, arcana, level, color, glyph]) => ({
+      id,
+      name,
+      arcana,
+      level,
+      color,
+      glyph,
+      img: `https://static.wikia.nocookie.net/megamitensei/images/thumb/${encodeURIComponent(name.replace(/\s+/g, '_'))}.png/120px-${encodeURIComponent(name.replace(/\s+/g, '_'))}.png`,
+      source: 'Megami Tensei Wiki (Fandom) / Fallback Emblem'
+    }));
 
     const STAT_KEYS = ['guts', 'charm', 'knowledge', 'kindness', 'proficiency'];
     const STAT_LABELS = {
@@ -1122,31 +1320,12 @@
       proficiency: 'Proficiency'
     };
 
-    const SAMPLE_PEERS = {
-      'Akira#1001': {
-        fullTag: 'Akira#1001',
-        username: 'Akira',
-        tag: '1001',
-        level: 4,
-        ownedIds: ['arsene', 'pixie', 'jack_frost'],
-        stats: { guts: 3, charm: 3, knowledge: 2, kindness: 2, proficiency: 3 }
-      },
-      'Yu#2004': {
-        fullTag: 'Yu#2004',
-        username: 'Yu',
-        tag: '2004',
-        level: 6,
-        ownedIds: ['izanagi', 'shiki_ouji'],
-        stats: { guts: 4, charm: 3, knowledge: 4, kindness: 3, proficiency: 3 }
-      }
-    };
-
-    function createDefaultAccount(username = 'GUEST', tag = '0000', arcana = '0 • THE FOOL', starterId = 'arsene') {
+    function createDefaultProfile(username, tag, passwordHash, arcana = '0 • THE FOOL', starterId = 'arsene') {
       return {
-        initialized: true,
         username,
         tag,
         fullTag: `${username}#${tag}`,
+        passwordHash,
         assignedArcana: arcana,
         level: 1,
         xp: 0,
@@ -1158,27 +1337,141 @@
         personaPower: { [starterId]: 0 },
         dailyLastDone: {},
         weeklyLastDone: {},
-        addedPeers: ['Akira#1001']
+        friends: []
       };
     }
 
     let accounts = loadAccounts();
-    let activeTag = localStorage.getItem(ACTIVE_ACCOUNT_KEY) || null;
-    let state = activeTag && accounts[activeTag] ? accounts[activeTag] : createDefaultAccount();
+    let currentSessionTag = localStorage.getItem(SESSION_KEY) || null;
+    let state = (currentSessionTag && accounts[currentSessionTag])
+      ? accounts[currentSessionTag]
+      : createDefaultProfile('GUEST', '0000', '');
 
+    let selectedFriendTag = null;
     let quizIndex = 0;
     let quizScores = {};
-    let draftUsername = '';
+    let draftUser = '';
     let draftTag = '';
+    let draftPassHash = '';
 
     let breathInterval = null;
     let breathElapsed = 0;
     let breathRunning = false;
     let activeBreathTrialId = null;
 
-    const chatChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('velvet_os_tag_chat') : null;
-    if (chatChannel) {
-      chatChannel.onmessage = () => renderChat();
+    async function sbFetch(path, options = {}) {
+      if (!CLOUD_ENABLED) return null;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) throw new Error(`Cloud request failed (${res.status})`);
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    async function cloudFetchAccount(fullTag) {
+      if (!CLOUD_ENABLED) return null;
+      const rows = await sbFetch(`velvet_accounts?full_tag=eq.${encodeURIComponent(fullTag)}&select=*`);
+      if (!rows || !rows.length) return null;
+      const r = rows[0];
+      return {
+        ...createDefaultProfile(r.username, r.tag, r.password_hash),
+        ...(r.profile_json || {}),
+        username: r.username,
+        tag: r.tag,
+        fullTag: r.full_tag,
+        passwordHash: r.password_hash
+      };
+    }
+
+    async function cloudUpsertAccount(profile) {
+      if (!CLOUD_ENABLED || !profile.fullTag || profile.fullTag === 'GUEST#0000') return;
+      await sbFetch('velvet_accounts?on_conflict=full_tag', {
+        method: 'POST',
+        body: JSON.stringify([{
+          full_tag: profile.fullTag,
+          username: profile.username,
+          tag: profile.tag,
+          password_hash: profile.passwordHash || '',
+          profile_json: profile,
+          updated_at: new Date().toISOString()
+        }])
+      });
+    }
+
+    async function cloudFetchThread(threadKey) {
+      if (!CLOUD_ENABLED) return null;
+      const rows = await sbFetch(
+        `velvet_dms?thread_key=eq.${encodeURIComponent(threadKey)}&order=created_at.asc&select=*`
+      );
+      return (rows || []).map(r => ({
+        from: r.sender_tag,
+        to: r.recipient_tag,
+        text: r.message_text,
+        ts: Date.parse(r.created_at) || Date.now()
+      }));
+    }
+
+    async function cloudInsertDM(threadKey, fromTag, toTag, text) {
+      if (!CLOUD_ENABLED) return;
+      await sbFetch('velvet_dms', {
+        method: 'POST',
+        body: JSON.stringify([{
+          thread_key: threadKey,
+          sender_tag: fromTag,
+          recipient_tag: toTag,
+          message_text: text
+        }])
+      });
+    }
+
+    async function syncCloudNow() {
+      if (!CLOUD_ENABLED) {
+        showToast('Add Supabase URL & Key in script to enable cloud sync.');
+        return;
+      }
+      try {
+        if (isLoggedIn()) {
+          const fresh = await cloudFetchAccount(currentSessionTag);
+          if (fresh) {
+            state = fresh;
+            accounts[currentSessionTag] = state;
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+          }
+          for (const fTag of (state.friends || [])) {
+            const peer = await cloudFetchAccount(fTag);
+            if (peer) {
+              accounts[fTag] = peer;
+              localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+            }
+          }
+          if (selectedFriendTag) {
+            const msgs = await cloudFetchThread(getThreadKey(state.fullTag, selectedFriendTag));
+            if (msgs) {
+              const store = loadDMs();
+              store[getThreadKey(state.fullTag, selectedFriendTag)] = msgs;
+              saveLocalDMs(store);
+            }
+          }
+        }
+        renderAll();
+        showToast('Synced with cloud.');
+      } catch (e) {
+        showToast('Cloud sync failed; using local cache.');
+      }
+    }
+
+    async function hashPassword(plain) {
+      const data = new TextEncoder().encode(plain || '');
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
     function loadAccounts() {
@@ -1191,36 +1484,313 @@
     }
 
     function saveState() {
-      if (state.fullTag) {
-        accounts[state.fullTag] = state;
+      if (currentSessionTag && accounts[currentSessionTag]) {
+        accounts[currentSessionTag] = state;
         localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
-        localStorage.setItem(ACTIVE_ACCOUNT_KEY, state.fullTag);
+        if (CLOUD_ENABLED) {
+          cloudUpsertAccount(state).catch(() => {});
+        }
       }
       renderAll();
     }
 
-    function loadChatMessages() {
+    function loadLocalDMs() {
       try {
-        const raw = localStorage.getItem(CHAT_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch {}
-      return [
-        { sender: 'Akira#1001', text: 'Velvet lounge open. Check our levels, held Personas, and stats.' }
-      ];
+        const raw = localStorage.getItem(DMS_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
     }
 
-    function saveChatMessages(msgs) {
-      localStorage.setItem(CHAT_KEY, JSON.stringify(msgs.slice(-60)));
-      if (chatChannel) chatChannel.postMessage({ type: 'chat_update' });
-      renderChat();
+    function saveLocalDMs(dmStore) {
+      localStorage.setItem(DMS_KEY, JSON.stringify(dmStore));
+    }
+
+    function getThreadKey(tagA, tagB) {
+      return [tagA, tagB].sort().join('__');
+    }
+
+    function sanitizeTag(rawTag) {
+      const digits = (rawTag || '').replace(/\D/g, '').slice(0, 4);
+      if (digits.length === 4) return digits;
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function isLoggedIn() {
+      return Boolean(currentSessionTag && accounts[currentSessionTag]);
+    }
+
+    function openLoginModal() {
+      document.getElementById('auth-user-input').value = isLoggedIn() ? state.username : '';
+      document.getElementById('auth-tag-input').value = isLoggedIn() ? state.tag : '';
+      document.getElementById('auth-pass-input').value = '';
+      document.getElementById('login-modal').classList.add('open');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.remove('open');
+    }
+
+    async function handleLoginSubmit() {
+      const uname = (document.getElementById('auth-user-input').value.trim() || '').slice(0, 18);
+      const tag = sanitizeTag(document.getElementById('auth-tag-input').value);
+      const pass = document.getElementById('auth-pass-input').value;
+      if (!uname || !pass) {
+        showToast('Enter both Username and Password.');
+        return;
+      }
+      const fullTag = `${uname}#${tag}`;
+      const passHash = await hashPassword(pass);
+
+      let targetAcc = accounts[fullTag] || null;
+      if (CLOUD_ENABLED) {
+        try {
+          const remoteAcc = await cloudFetchAccount(fullTag);
+          if (remoteAcc) targetAcc = remoteAcc;
+        } catch {}
+      }
+
+      if (!targetAcc) {
+        showToast('Account not found. Click Create Account first.');
+        return;
+      }
+      if (targetAcc.passwordHash && targetAcc.passwordHash !== passHash) {
+        showToast('Incorrect password.');
+        return;
+      }
+
+      currentSessionTag = fullTag;
+      localStorage.setItem(SESSION_KEY, fullTag);
+      state = { ...createDefaultProfile(uname, tag, passHash), ...targetAcc };
+      accounts[fullTag] = state;
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      closeLoginModal();
+      renderAll();
+      showToast(`Logged in as ${fullTag}`);
+      setIgorDialogue(`Welcome back, ${fullTag}.`);
+      if (CLOUD_ENABLED) syncCloudNow();
+    }
+
+    async function handleRegisterSubmit() {
+      const uname = (document.getElementById('auth-user-input').value.trim() || '').slice(0, 18);
+      const tag = sanitizeTag(document.getElementById('auth-tag-input').value);
+      const pass = document.getElementById('auth-pass-input').value;
+      if (!uname || pass.length < 3) {
+        showToast('Enter a Username and a password (3+ chars).');
+        return;
+      }
+      const fullTag = `${uname}#${tag}`;
+      if (accounts[fullTag]) {
+        showToast('That Tag already exists on this device. Use Log In instead.');
+        return;
+      }
+      if (CLOUD_ENABLED) {
+        try {
+          const remoteAcc = await cloudFetchAccount(fullTag);
+          if (remoteAcc) {
+            showToast('That Tag already exists in cloud. Use Log In instead.');
+            return;
+          }
+        } catch {}
+      }
+
+      draftUser = uname;
+      draftTag = tag;
+      draftPassHash = await hashPassword(pass);
+      closeLoginModal();
+      startAwakeningQuiz();
+    }
+
+    function handleLogout() {
+      if (!isLoggedIn()) {
+        showToast('Already logged out.');
+        return;
+      }
+      currentSessionTag = null;
+      selectedFriendTag = null;
+      localStorage.removeItem(SESSION_KEY);
+      state = createDefaultProfile('GUEST', '0000', '');
+      closeLoginModal();
+      renderAll();
+      showToast('Logged out.');
+      setIgorDialogue('You have stepped out of your session. Log in anytime to resume.');
+    }
+
+    async function addFriendByTag() {
+      if (!isLoggedIn()) {
+        showToast('Log in first to add friends.');
+        return;
+      }
+      const raw = document.getElementById('friend-tag-input').value.trim();
+      if (!raw.includes('#')) {
+        showToast('Enter a friend tag like Name#1234');
+        return;
+      }
+      if (raw === state.fullTag) {
+        showToast('You cannot add your own tag as a friend.');
+        return;
+      }
+      if (CLOUD_ENABLED) {
+        try {
+          const peer = await cloudFetchAccount(raw);
+          if (peer) {
+            accounts[raw] = peer;
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+          }
+        } catch {}
+      }
+      if (!state.friends.includes(raw)) {
+        state.friends.push(raw);
+        if (!selectedFriendTag) selectedFriendTag = raw;
+        saveState();
+        showToast(`Added ${raw} to friends`);
+      }
+      document.getElementById('friend-tag-input').value = '';
+      renderFriendsAndDMs();
+    }
+
+    function removeFriend(tag) {
+      state.friends = state.friends.filter(f => f !== tag);
+      if (selectedFriendTag === tag) selectedFriendTag = state.friends[0] || null;
+      saveState();
+      showToast(`Removed ${tag}`);
+    }
+
+    async function selectFriend(tag) {
+      selectedFriendTag = tag;
+      if (CLOUD_ENABLED && isLoggedIn()) {
+        try {
+          const peer = await cloudFetchAccount(tag);
+          if (peer) {
+            accounts[tag] = peer;
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+          }
+          const msgs = await cloudFetchThread(getThreadKey(state.fullTag, tag));
+          if (msgs) {
+            const store = loadLocalDMs();
+            store[getThreadKey(state.fullTag, tag)] = msgs;
+            saveLocalDMs(store);
+          }
+        } catch {}
+      }
+      renderFriendsAndDMs();
+    }
+
+    async function sendDirectMessage() {
+      if (!isLoggedIn()) {
+        showToast('Log in first to send DMs.');
+        return;
+      }
+      if (!selectedFriendTag) {
+        showToast('Select a friend first.');
+        return;
+      }
+      const input = document.getElementById('dm-message-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const key = getThreadKey(state.fullTag, selectedFriendTag);
+      const store = loadLocalDMs();
+      if (!store[key]) store[key] = [];
+      store[key].push({
+        from: state.fullTag,
+        to: selectedFriendTag,
+        text,
+        ts: Date.now()
+      });
+      input.value = '';
+      saveLocalDMs(store);
+      renderFriendsAndDMs();
+
+      if (CLOUD_ENABLED) {
+        try {
+          await cloudInsertDM(key, state.fullTag, selectedFriendTag, text);
+        } catch {
+          showToast('Saved DM locally; cloud send failed.');
+        }
+      }
+    }
+
+    function getFriendSummary(tag) {
+      if (accounts[tag]) {
+        const acc = accounts[tag];
+        return {
+          fullTag: tag,
+          username: acc.username,
+          level: acc.level,
+          ownedIds: acc.ownedIds || [],
+          stats: acc.stats || { guts: 1, charm: 1, knowledge: 1, kindness: 1, proficiency: 1 }
+        };
+      }
+      const [uName] = tag.split('#');
+      return {
+        fullTag: tag,
+        username: uName || 'Player',
+        level: 1,
+        ownedIds: ['arsene'],
+        stats: { guts: 1, charm: 1, knowledge: 1, kindness: 1, proficiency: 1 }
+      };
+    }
+
+    function renderFriendsAndDMs() {
+      document.getElementById('my-full-tag').textContent = isLoggedIn() ? state.fullTag : 'LOGGED OUT';
+      const friends = state.friends || [];
+      if (selectedFriendTag && !friends.includes(selectedFriendTag)) {
+        selectedFriendTag = friends[0] || null;
+      } else if (!selectedFriendTag && friends.length > 0) {
+        selectedFriendTag = friends[0];
+      }
+
+      const listEl = document.getElementById('friends-list-container');
+      listEl.innerHTML = friends.length
+        ? friends.map(tag => {
+            const prof = getFriendSummary(tag);
+            const active = tag === selectedFriendTag ? 'selected' : '';
+            return `
+              <div class="friend-row ${active}" onclick="selectFriend('${tag}')" style="cursor:pointer;">
+                <div><strong>${prof.username}</strong> (${prof.fullTag}) • <strong>LV. ${prof.level}</strong></div>
+                <button class="btn-danger" onclick="event.stopPropagation(); removeFriend('${tag}')">Remove</button>
+              </div>
+            `;
+          }).join('')
+        : '<p style="font-size:0.82rem; color:var(--text-muted);">No friends added yet. Add someone by Username#Tag.</p>';
+
+      const profileEl = document.getElementById('selected-friend-profile');
+      const threadEl = document.getElementById('dm-thread');
+
+      if (!selectedFriendTag) {
+        profileEl.textContent = 'Add and select a friend to open DMs and view their Level, Held Personas, and Social Stats.';
+        threadEl.innerHTML = '';
+        return;
+      }
+
+      const prof = getFriendSummary(selectedFriendTag);
+      const heldNames = prof.ownedIds.map(id => PERSONAS.find(p => p.id === id)?.name).filter(Boolean).join(', ') || 'None';
+      const st = prof.stats;
+      profileEl.innerHTML = `
+        <div><strong>${prof.username}</strong> (${prof.fullTag}) • <strong>LV. ${prof.level}</strong></div>
+        <div style="margin-top:4px; color:#cbd5e1;">Held Personas: ${heldNames}</div>
+        <div style="margin-top:3px; color:var(--text-muted);">
+          Stats: Guts ${st.guts} • Charm ${st.charm} • Knowledge ${st.knowledge} • Kindness ${st.kindness} • Proficiency ${st.proficiency}
+        </div>
+      `;
+
+      const store = loadLocalDMs();
+      const msgs = store[getThreadKey(state.fullTag, selectedFriendTag)] || [];
+      threadEl.innerHTML = msgs.length
+        ? msgs.map(m => `
+            <div class="dm-bubble ${m.from === state.fullTag ? 'mine' : ''}">
+              <div class="dm-sender">${m.from}</div>
+              <div>${m.text}</div>
+            </div>
+          `).join('')
+        : '<p style="font-size:0.82rem; color:var(--text-muted);">No messages yet. Say hello!</p>';
     }
 
     function getLowestTierStarterForArcana(arcanaName) {
-      const matching = PERSONAS
-        .filter(p => p.arcana === arcanaName)
-        .sort((a, b) => a.level - b.level);
-      if (matching.length > 0) return matching[0];
-      return PERSONAS.slice().sort((a, b) => a.level - b.level)[0];
+      const matching = PERSONAS.filter(p => p.arcana === arcanaName).sort((a, b) => a.level - b.level);
+      return matching[0] || PERSONAS.slice().sort((a, b) => a.level - b.level)[0];
     }
 
     function getHoldCap(lv = state.level) {
@@ -1231,68 +1801,16 @@
 
     function fallbackSvg(persona, unlocked) {
       if (!unlocked) {
-        return `<svg width="52" height="68" viewBox="0 0 52 68" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="48" height="64" rx="3" fill="#0d1324" stroke="#334155" stroke-width="1.5"/><text x="26" y="40" text-anchor="middle" fill="#64748b" font-size="22" font-weight="900">?</text></svg>`;
+        return `<svg width="50" height="66" viewBox="0 0 50 66" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="46" height="62" rx="3" fill="#0d1324" stroke="#334155" stroke-width="1.5"/><text x="25" y="39" text-anchor="middle" fill="#64748b" font-size="22" font-weight="900">?</text></svg>`;
       }
       const c = persona.color || '#e5c158';
-      return `<svg width="52" height="68" viewBox="0 0 52 68" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="48" height="64" rx="3" fill="#081336" stroke="${c}" stroke-width="1.8"/><text x="26" y="40" text-anchor="middle" fill="${c}" font-size="20" font-weight="900">${persona.glyph || '✦'}</text></svg>`;
+      return `<svg width="50" height="66" viewBox="0 0 50 66" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="46" height="62" rx="3" fill="#081336" stroke="${c}" stroke-width="1.8"/><text x="25" y="39" text-anchor="middle" fill="${c}" font-size="20" font-weight="900">${persona.glyph || '✦'}</text></svg>`;
     }
 
     function renderPersonaArtwork(persona, unlocked) {
-      if (!unlocked || !persona.img) {
-        return fallbackSvg(persona, unlocked);
-      }
+      if (!unlocked || !persona.img) return fallbackSvg(persona, unlocked);
       const safeFallback = fallbackSvg(persona, true).replace(/"/g, '&quot;');
       return `<img src="${persona.img}" alt="${persona.name}" loading="lazy" onerror="this.outerHTML='${safeFallback}'" />`;
-    }
-
-    // --- ACCOUNT LOGIN MODAL ---
-    function openLoginModal() {
-      document.getElementById('login-user-input').value = state.username || '';
-      document.getElementById('login-tag-input').value = state.tag || '';
-      const listEl = document.getElementById('saved-accounts-list');
-      const allTags = Object.keys(accounts);
-      listEl.innerHTML = allTags.length
-        ? `<p style="font-size:0.8rem; color:var(--accent-gold); margin-bottom:6px;">Saved Browser Profiles:</p>` +
-          allTags.map(t => `
-            <button class="btn-secondary" onclick="switchAccount('${t}')">${t} (LV. ${accounts[t].level})</button>
-          `).join('')
-        : '';
-      document.getElementById('login-modal').classList.add('open');
-    }
-
-    function closeLoginModal() {
-      document.getElementById('login-modal').classList.remove('open');
-    }
-
-    function sanitizeTag(rawTag) {
-      const digits = (rawTag || '').replace(/\D/g, '').slice(0, 4);
-      if (digits.length === 4) return digits;
-      return String(Math.floor(1000 + Math.random() * 9000));
-    }
-
-    function loginOrCreateAccount() {
-      const uname = (document.getElementById('login-user-input').value.trim() || 'GUEST').slice(0, 18);
-      const tag = sanitizeTag(document.getElementById('login-tag-input').value);
-      const fullTag = `${uname}#${tag}`;
-
-      if (accounts[fullTag]) {
-        state = { ...createDefaultAccount(uname, tag), ...accounts[fullTag] };
-      } else {
-        state = createDefaultAccount(uname, tag, state.assignedArcana, state.ownedIds[0] || 'arsene');
-      }
-      saveState();
-      closeLoginModal();
-      showToast(`Logged in as ${fullTag}`);
-      setIgorDialogue(`Welcome back, ${fullTag}. Your progress is saved under this tag.`);
-    }
-
-    function switchAccount(fullTag) {
-      if (!accounts[fullTag]) return;
-      state = { ...createDefaultAccount(), ...accounts[fullTag] };
-      localStorage.setItem(ACTIVE_ACCOUNT_KEY, fullTag);
-      saveState();
-      closeLoginModal();
-      showToast(`Switched profile to ${fullTag}`);
     }
 
     function openHelpModal() { document.getElementById('help-modal').classList.add('open'); }
@@ -1404,41 +1922,31 @@
     }
 
     function completeDailyExpTask(taskId) {
+      if (!isLoggedIn()) { showToast('Log in first to save progress.'); return; }
       const rem = getDailyRemaining(taskId);
-      if (rem > 0) {
-        showToast(`On daily cooldown (${formatRemaining(rem)}).`);
-        return;
-      }
+      if (rem > 0) { showToast(`On daily cooldown (${formatRemaining(rem)}).`); return; }
       const task = DAILY_EXP_TASKS.find(t => t.id === taskId);
       if (!task) return;
-
       state.dailyLastDone[taskId] = Date.now();
       state.shards += task.shards;
       applyStatProgress(task.statGain);
       const leveledUp = addPlayerExp(task.exp);
-
       saveState();
-      setIgorDialogue(leveledUp
-        ? `You have reached LV. ${state.level}. Your potential expands.`
-        : `Daily discipline recorded. Even modest efforts compound over time.`);
+      setIgorDialogue(leveledUp ? `You have reached LV. ${state.level}.` : `Daily discipline recorded.`);
       showToast(`${task.title}: +${task.exp} EXP, +${task.shards} Shards`);
     }
 
     function toggleWeeklyBreathTrial(trialId) {
+      if (!isLoggedIn()) { showToast('Log in first to save progress.'); return; }
       const rem = getWeeklyRemaining(trialId);
-      if (rem > 0) {
-        showToast(`Weekly trial on cooldown (${formatRemaining(rem)}).`);
-        return;
-      }
+      if (rem > 0) { showToast(`Weekly trial on cooldown (${formatRemaining(rem)}).`); return; }
       const display = document.getElementById(`breath-timer-${trialId}`);
       const btn = document.getElementById(`breath-btn-${trialId}`);
-
       if (!breathRunning) {
         breathRunning = true;
         activeBreathTrialId = trialId;
         breathElapsed = 0;
         btn.textContent = 'Finish & Claim';
-        setIgorDialogue('Hold your breath calmly... never exceed the 60-second safety limit.');
         breathInterval = setInterval(() => {
           breathElapsed += 0.1;
           if (display) display.textContent = `${breathElapsed.toFixed(1)}s`;
@@ -1454,34 +1962,25 @@
       clearInterval(breathInterval);
       breathRunning = false;
       activeBreathTrialId = null;
-
-      if (hitSafetyCap) showToast('60s safety cap reached — breathing resumed.');
+      if (hitSafetyCap) showToast('60s safety cap reached.');
       if (breathElapsed >= 15.0) completeWeeklyTrial(trialId);
-      else showToast('Hold for at least 15.0s to complete this weekly trial.');
+      else showToast('Hold for at least 15.0s.');
       breathElapsed = 0;
       renderWeeklyTrials();
     }
 
     function completeWeeklyTrial(trialId) {
+      if (!isLoggedIn()) { showToast('Log in first to save progress.'); return; }
       const rem = getWeeklyRemaining(trialId);
-      if (rem > 0) {
-        showToast(`Weekly trial on cooldown (${formatRemaining(rem)}).`);
-        return;
-      }
+      if (rem > 0) { showToast(`Weekly trial on cooldown (${formatRemaining(rem)}).`); return; }
       const cap = getHoldCap();
-      if (state.ownedIds.length >= cap) {
-        showToast(`Roster full (${state.ownedIds.length}/${cap}). Delete or fuse a Persona first.`);
-        return;
-      }
-
+      if (state.ownedIds.length >= cap) { showToast(`Roster full (${state.ownedIds.length}/${cap}).`); return; }
       const trial = WEEKLY_TRIALS.find(t => t.id === trialId);
       if (!trial) return;
-
       state.weeklyLastDone[trialId] = Date.now();
       state.shards += 15;
       applyStatProgress(trial.statGain);
       addPlayerExp(35);
-
       const unclaimed = PERSONAS.filter(p => !state.ownedIds.includes(p.id) && p.level <= Math.max(state.level + 2, 3));
       if (unclaimed.length > 0) {
         const drawn = unclaimed[0];
@@ -1489,19 +1988,16 @@
         if (!state.compendiumIds.includes(drawn.id)) state.compendiumIds.push(drawn.id);
         state.personaPower[drawn.id] = state.personaPower[drawn.id] || 0;
         triggerRitualBanner('WEEKLY TRIAL UNLOCK', `${drawn.name} AWAKENED`, `${drawn.arcana} • Lv.${drawn.level}`, 'anim-reveal');
-        setIgorDialogue(`A new Persona answers your call: ${drawn.name} (${drawn.arcana}).`);
       } else {
         state.shards += 25;
-        triggerRitualBanner('WEEKLY TRIAL COMPLETE', 'SHARDS GRANTED', 'Received +25 Bonus Velvet Shards', 'anim-reveal');
+        triggerRitualBanner('WEEKLY TRIAL COMPLETE', 'SHARDS GRANTED', '+25 Bonus Shards', 'anim-reveal');
       }
       saveState();
     }
 
     function deleteHeldPersona(id) {
-      if (!state.ownedIds.includes(id) || state.ownedIds.length <= 1) {
-        showToast('Must keep at least 1 held Persona.');
-        return;
-      }
+      if (!isLoggedIn()) { showToast('Log in first.'); return; }
+      if (!state.ownedIds.includes(id) || state.ownedIds.length <= 1) { showToast('Keep at least 1 held Persona.'); return; }
       const p = PERSONAS.find(x => x.id === id);
       state.ownedIds = state.ownedIds.filter(x => x !== id);
       saveState();
@@ -1509,34 +2005,27 @@
     }
 
     function registerPersona(id) {
-      if (!state.ownedIds.includes(id)) return;
+      if (!isLoggedIn() || !state.ownedIds.includes(id) || state.compendiumIds.includes(id)) return;
       const p = PERSONAS.find(x => x.id === id);
-      if (!p || state.compendiumIds.includes(id)) return;
       state.compendiumIds.push(id);
       saveState();
-      triggerRitualBanner('COMPENDIUM REGISTRATION', `${p.name} INSCRIBED`, `Registered in ${p.arcana}`, 'anim-reveal');
+      triggerRitualBanner('COMPENDIUM REGISTRATION', `${p.name} INSCRIBED`, p.arcana, 'anim-reveal');
     }
 
     function getSummonCost(persona) { return Math.max(15, persona.level * 5); }
 
     function summonPersona(id) {
+      if (!isLoggedIn()) { showToast('Log in first.'); return; }
       const p = PERSONAS.find(x => x.id === id);
       if (!p || !state.compendiumIds.includes(id) || state.ownedIds.includes(id)) return;
-      const cap = getHoldCap();
-      if (state.ownedIds.length >= cap) {
-        showToast(`Roster full (${state.ownedIds.length}/${cap}).`);
-        return;
-      }
+      if (state.ownedIds.length >= getHoldCap()) { showToast('Roster full.'); return; }
       const cost = getSummonCost(p);
-      if (state.shards < cost) {
-        showToast(`Need ${cost} Shards.`);
-        return;
-      }
+      if (state.shards < cost) { showToast(`Need ${cost} Shards.`); return; }
       state.shards -= cost;
       state.ownedIds.push(id);
       state.personaPower[id] = state.personaPower[id] || 0;
       saveState();
-      triggerRitualBanner('COMPENDIUM SUMMON', `${p.name} SUMMONED`, `Spent ${cost} Shards • ${p.arcana}`, 'anim-reveal');
+      triggerRitualBanner('COMPENDIUM SUMMON', `${p.name} SUMMONED`, `${cost} Shards`, 'anim-reveal');
     }
 
     function pickFusionResult(consumedIds) {
@@ -1548,18 +2037,13 @@
     }
 
     function executeDyadFusion() {
+      if (!isLoggedIn()) { showToast('Log in first.'); return; }
       const id1 = document.getElementById('dyad-1').value;
       const id2 = document.getElementById('dyad-2').value;
-      if (!id1 || !id2 || id1 === id2) {
-        showToast('Select two distinct held Personas.');
-        return;
-      }
+      if (!id1 || !id2 || id1 === id2) { showToast('Select two distinct held Personas.'); return; }
       const consumed = [id1, id2];
       const result = pickFusionResult(consumed);
-      if (!result) {
-        showToast(`No fuse result at or below Player Lv. ${state.level}.`);
-        return;
-      }
+      if (!result) { showToast(`No fuse result at or below Lv. ${state.level}.`); return; }
       const p1 = PERSONAS.find(x => x.id === id1);
       const p2 = PERSONAS.find(x => x.id === id2);
       state.ownedIds = state.ownedIds.filter(id => !consumed.includes(id));
@@ -1567,126 +2051,35 @@
       if (!state.compendiumIds.includes(result.id)) state.compendiumIds.push(result.id);
       state.personaPower[result.id] = state.personaPower[result.id] || 0;
       saveState();
-      triggerRitualBanner('DYAD FUSION', `${result.name} FUSED`, `${p1.name} + ${p2.name} fused`, 'anim-reveal');
+      triggerRitualBanner('DYAD FUSION', `${result.name} FUSED`, `${p1.name} + ${p2.name}`, 'anim-reveal');
     }
 
     function executeMultiFusion() {
+      if (!isLoggedIn()) { showToast('Log in first.'); return; }
       const checked = Array.from(document.querySelectorAll('#multi-select-list input[type="checkbox"]:checked')).map(cb => cb.value);
-      if (checked.length < 3) {
-        showToast('Select at least 3 held Personas.');
-        return;
-      }
+      if (checked.length < 3) { showToast('Select at least 3 held Personas.'); return; }
       const result = pickFusionResult(checked);
-      if (!result) {
-        showToast(`No fuse result at or below Player Lv. ${state.level}.`);
-        return;
-      }
+      if (!result) { showToast(`No fuse result at or below Lv. ${state.level}.`); return; }
       state.ownedIds = state.ownedIds.filter(id => !checked.includes(id));
       if (!state.ownedIds.includes(result.id) && state.ownedIds.length < getHoldCap()) state.ownedIds.push(result.id);
       if (!state.compendiumIds.includes(result.id)) state.compendiumIds.push(result.id);
       state.personaPower[result.id] = state.personaPower[result.id] || 0;
       saveState();
-      triggerRitualBanner('MULTIPLE FUSION', `${result.name} FUSED`, `${checked.length} Personas fused`, 'anim-reveal');
+      triggerRitualBanner('MULTIPLE FUSION', `${result.name} FUSED`, `${checked.length} fused`, 'anim-reveal');
     }
 
     function executeGallows() {
+      if (!isLoggedIn()) { showToast('Log in first.'); return; }
       const targetId = document.getElementById('gallows-target').value;
       const sacId = document.getElementById('gallows-sacrifice').value;
-      if (!targetId || !sacId || targetId === sacId) {
-        showToast('Select a recipient and a different sacrifice Persona.');
-        return;
-      }
+      if (!targetId || !sacId || targetId === sacId) { showToast('Select distinct target and sacrifice.'); return; }
       const target = PERSONAS.find(p => p.id === targetId);
       const sac = PERSONAS.find(p => p.id === sacId);
       state.ownedIds = state.ownedIds.filter(id => id !== sacId);
       state.personaPower[targetId] = (state.personaPower[targetId] || 0) + 1;
       addPlayerExp(30);
       saveState();
-      triggerRitualBanner('VELVET GALLOWS', `${target.name} EMPOWERED`, `${sac.name} sacrificed • Power +1`, 'anim-gallows');
-    }
-
-    // --- TAG CHAT FUNCTIONS ---
-    function sendChatMessage() {
-      const input = document.getElementById('chat-input');
-      const text = input.value.trim();
-      if (!text) return;
-      const msgs = loadChatMessages();
-      msgs.push({ sender: state.fullTag, text });
-      input.value = '';
-      saveChatMessages(msgs);
-    }
-
-    function addPlayerByTag() {
-      const raw = document.getElementById('add-tag-input').value.trim();
-      if (!raw.includes('#')) {
-        showToast('Enter tag as Username#1234');
-        return;
-      }
-      if (!state.addedPeers.includes(raw)) {
-        state.addedPeers.push(raw);
-        saveState();
-        showToast(`Added ${raw}`);
-      }
-      document.getElementById('add-tag-input').value = '';
-      renderChat();
-    }
-
-    function renderChat() {
-      document.getElementById('my-full-tag').textContent = state.fullTag;
-      const msgs = loadChatMessages();
-      document.getElementById('chat-log').innerHTML = msgs.map(m => `
-        <div class="chat-msg">
-          <div class="sender-tag">${m.sender}</div>
-          <div>${m.text}</div>
-        </div>
-      `).join('');
-
-      const peerEntries = [
-        {
-          fullTag: state.fullTag,
-          username: state.username,
-          level: state.level,
-          ownedIds: state.ownedIds,
-          stats: state.stats
-        },
-        ...(state.addedPeers || []).map(tag => {
-          if (accounts[tag]) {
-            return {
-              fullTag: tag,
-              username: accounts[tag].username,
-              level: accounts[tag].level,
-              ownedIds: accounts[tag].ownedIds,
-              stats: accounts[tag].stats
-            };
-          }
-          if (SAMPLE_PEERS[tag]) return SAMPLE_PEERS[tag];
-          const [uName] = tag.split('#');
-          return {
-            fullTag: tag,
-            username: uName || 'Player',
-            level: 1,
-            ownedIds: ['arsene'],
-            stats: { guts: 1, charm: 1, knowledge: 1, kindness: 1, proficiency: 1 }
-          };
-        })
-      ];
-
-      document.getElementById('peer-profiles-list').innerHTML = peerEntries.map(p => {
-        const personaNames = (p.ownedIds || [])
-          .map(id => PERSONAS.find(x => x.id === id)?.name)
-          .filter(Boolean)
-          .join(', ') || 'None';
-        const st = p.stats || {};
-        return `
-          <div class="peer-card">
-            <div><strong>${p.username}</strong> (${p.fullTag}) • <strong>LV. ${p.level}</strong></div>
-            <div style="margin-top:4px; color:#cbd5e1;">Held Personas: ${personaNames}</div>
-            <div style="margin-top:3px; color:var(--text-muted);">
-              Stats: Guts ${st.guts || 1} • Charm ${st.charm || 1} • Knowledge ${st.knowledge || 1} • Kindness ${st.kindness || 1} • Proficiency ${st.proficiency || 1}
-            </div>
-          </div>
-        `;
-      }).join('');
+      triggerRitualBanner('VELVET GALLOWS', `${target.name} EMPOWERED`, `${sac.name} sacrificed • +1 Power`, 'anim-gallows');
     }
 
     function renderDailyExpTasks() {
@@ -1738,7 +2131,7 @@
 
     function renderStatsScreen() {
       const cap = getHoldCap();
-      const held = PERSONAS.filter(p => state.ownedIds.includes(p.id));
+      const held = isLoggedIn() ? PERSONAS.filter(p => state.ownedIds.includes(p.id)) : [];
       document.getElementById('stats-held-count').textContent = `${held.length} / ${cap}`;
 
       document.getElementById('stats-hbar-list').innerHTML = STAT_KEYS.map(k => {
@@ -1774,9 +2167,9 @@
 
     function renderVelvetScreensAndLists() {
       const cap = getHoldCap();
-      const held = PERSONAS.filter(p => state.ownedIds.includes(p.id));
-      const unclaimed = PERSONAS.filter(p => !state.ownedIds.includes(p.id));
-      const registered = PERSONAS.filter(p => state.compendiumIds.includes(p.id));
+      const held = isLoggedIn() ? PERSONAS.filter(p => state.ownedIds.includes(p.id)) : [];
+      const unclaimed = PERSONAS.filter(p => !held.some(h => h.id === p.id));
+      const registered = isLoggedIn() ? PERSONAS.filter(p => state.compendiumIds.includes(p.id)) : [];
 
       document.getElementById('dyad-lv-cap').textContent = `MAX LV. ${state.level}`;
       document.getElementById('multi-lv-cap').textContent = `MAX LV. ${state.level}`;
@@ -1803,9 +2196,9 @@
               </div>
             `;
           }).join('')
-        : '<p style="font-size:0.85rem; color:var(--text-muted);">No Personas registered yet.</p>';
+        : '<p style="font-size:0.85rem; color:var(--text-muted);">Log in to view registered Personas.</p>';
 
-      document.getElementById('register-count-label').textContent = `${state.compendiumIds.length} / ${PERSONAS.length} REGISTERED`;
+      document.getElementById('register-count-label').textContent = `${registered.length} / ${PERSONAS.length} REGISTERED`;
       document.getElementById('register-list').innerHTML = held.length
         ? held.map(p => {
             const isReg = state.compendiumIds.includes(p.id);
@@ -1864,7 +2257,7 @@
               <button class="btn-danger" onclick="deleteHeldPersona('${p.id}')">Delete</button>
             </div>
           `).join('')
-        : '<p style="font-size:0.85rem; color:var(--text-muted);">No Personas currently held.</p>';
+        : '<p style="font-size:0.85rem; color:var(--text-muted);">No held Personas.</p>';
 
       document.getElementById('unclaimed-count-label').textContent = `${unclaimed.length} UNCLAIMED`;
       document.getElementById('unclaimed-personas-grid').innerHTML = unclaimed.map(p => `
@@ -1884,10 +2277,11 @@
 
     function renderHud() {
       const cap = getHoldCap();
-      document.getElementById('hud-username').textContent = state.fullTag;
+      const heldCount = isLoggedIn() ? state.ownedIds.length : 0;
+      document.getElementById('hud-username').textContent = isLoggedIn() ? state.fullTag : 'LOGGED OUT';
       document.getElementById('hud-arcana').textContent = state.assignedArcana;
       document.getElementById('player-lv').textContent = state.level;
-      document.getElementById('hud-hold').textContent = `${state.ownedIds.length}/${cap}`;
+      document.getElementById('hud-hold').textContent = `${heldCount}/${cap}`;
       document.getElementById('hud-shards').textContent = state.shards;
       const needed = xpNeededForLevel(state.level);
       document.getElementById('player-xp').textContent = state.xp;
@@ -1895,10 +2289,13 @@
       const pct = Math.min(100, Math.round((state.xp / needed) * 100));
       document.getElementById('xp-bar').style.width = `${pct}%`;
 
-      document.getElementById('hub-account-tag').textContent = state.fullTag;
+      document.getElementById('hub-account-tag').textContent = isLoggedIn() ? state.fullTag : 'LOGGED OUT';
       document.getElementById('hub-arcana-label').textContent = state.assignedArcana;
       document.getElementById('hub-lv-label').textContent = state.level;
-      document.getElementById('hub-hold-label').textContent = `${state.ownedIds.length}/${cap}`;
+      document.getElementById('hub-hold-label').textContent = `${heldCount}/${cap}`;
+      document.getElementById('sync-status-label').textContent = CLOUD_ENABLED
+        ? 'SUPABASE CLOUD SYNC ACTIVE'
+        : 'LOCAL CACHE MODE (ADD SUPABASE KEYS FOR CLOUD)';
     }
 
     function renderAll() {
@@ -1907,7 +2304,7 @@
       renderWeeklyTrials();
       renderStatsScreen();
       renderVelvetScreensAndLists();
-      renderChat();
+      renderFriendsAndDMs();
     }
 
     function switchScreen(screenName) {
@@ -1922,13 +2319,14 @@
       });
 
       const quotes = {
-        hub: `Welcome to the Velvet Room, ${state.fullTag}. Choose your next destination.`,
+        hub: 'Choose your destination from the main hub.',
         real: 'Step into the waking world and build your stats day by day.',
         velvet: 'Trials, fusions, the gallows, and the compendium await.',
-        stats: 'Observe your growth across all five Social Stats and your held Personas.',
-        chat: 'Connect with other players by Tag and compare your progress.'
+        stats: 'Inspect your horizontal Social Stat bars and held Personas.',
+        chat: 'Manage your friends list and direct messages by Tag.'
       };
       if (quotes[screenName]) setIgorDialogue(quotes[screenName]);
+      if (screenName === 'chat' && CLOUD_ENABLED) syncCloudNow();
     }
 
     function switchVelvetScreen(vscreenName) {
@@ -1940,37 +2338,18 @@
       });
     }
 
-    // --- FIRST-TIME QUIZ FLOW ---
-    function openAwakeningIfNeeded() {
-      if (activeTag && accounts[activeTag]) return;
+    function startAwakeningQuiz() {
       quizIndex = 0;
       quizScores = {};
-      renderNameStep();
-      document.getElementById('awakening-modal').classList.add('open');
-    }
-
-    function renderNameStep() {
-      const box = document.getElementById('quiz-step-container');
-      box.innerHTML = `
-        <h2>Welcome to the Velvet Room</h2>
-        <p>Create your login Tag and answer 4 questions to receive your Arcana and lowest-tier starter Persona.</p>
-        <input class="input-field" id="username-input" type="text" maxlength="18" placeholder="Username (e.g. Joker)" value="${draftUsername}" />
-        <input class="input-field" id="tag-input" type="text" maxlength="4" placeholder="4-digit Tag (e.g. 1001)" value="${draftTag}" />
-        <button class="btn-primary" onclick="submitUsername()">Begin Arcana Reading</button>
-      `;
-    }
-
-    function submitUsername() {
-      draftUsername = (document.getElementById('username-input').value.trim() || 'GUEST').slice(0, 18);
-      draftTag = sanitizeTag(document.getElementById('tag-input').value);
       renderQuizQuestion();
+      document.getElementById('awakening-modal').classList.add('open');
     }
 
     function renderQuizQuestion() {
       const box = document.getElementById('quiz-step-container');
       const item = QUIZ_QUESTIONS[quizIndex];
       box.innerHTML = `
-        <h2>Question ${quizIndex + 1} of ${QUIZ_QUESTIONS.length}</h2>
+        <h2>Arcana Reading (${quizIndex + 1}/${QUIZ_QUESTIONS.length})</h2>
         <p>${item.q}</p>
         ${item.options.map((opt, idx) => `
           <button class="quiz-option" onclick="selectQuizOption(${idx})">${opt.text}</button>
@@ -1982,28 +2361,27 @@
       const chosen = QUIZ_QUESTIONS[quizIndex].options[idx].arcana;
       quizScores[chosen] = (quizScores[chosen] || 0) + 1;
       quizIndex += 1;
-
       if (quizIndex < QUIZ_QUESTIONS.length) renderQuizQuestion();
-      else finalizeArcana();
+      else finalizeRegistrationQuiz();
     }
 
-    function finalizeArcana() {
+    function finalizeRegistrationQuiz() {
       let bestArcana = '0 • THE FOOL';
       let bestCount = -1;
       for (const [arc, count] of Object.entries(quizScores)) {
-        if (count > bestCount) {
-          bestCount = count;
-          bestArcana = arc;
-        }
+        if (count > bestCount) { bestCount = count; bestArcana = arc; }
       }
-
-      const starterPersona = getLowestTierStarterForArcana(bestArcana);
-      state = createDefaultAccount(draftUsername, draftTag, bestArcana, starterPersona.id);
+      const starter = getLowestTierStarterForArcana(bestArcana);
+      const profile = createDefaultProfile(draftUser, draftTag, draftPassHash, bestArcana, starter.id);
+      accounts[profile.fullTag] = profile;
+      currentSessionTag = profile.fullTag;
+      localStorage.setItem(SESSION_KEY, profile.fullTag);
+      state = profile;
       saveState();
 
       document.getElementById('awakening-modal').classList.remove('open');
-      triggerRitualBanner('INITIAL AWAKENING', `${starterPersona.name} ANSWERS`, `${state.fullTag} • ${bestArcana} • Lv.${starterPersona.level}`, 'anim-reveal');
-      setIgorDialogue(`Welcome to the Velvet Room, ${state.fullTag}. Your starter is ${starterPersona.name} (Lv.${starterPersona.level}).`);
+      triggerRitualBanner('ACCOUNT CREATED', `${starter.name} ANSWERS`, `${profile.fullTag} • ${bestArcana} • Lv.${starter.level}`, 'anim-reveal');
+      setIgorDialogue(`Welcome, ${profile.fullTag}. ${starter.name} (Lv.${starter.level}) is now yours.`);
     }
 
     function initParticles() {
@@ -2021,12 +2399,17 @@
     initParticles();
     renderAll();
     updateCalendarHUD();
-    openAwakeningIfNeeded();
+    if (CLOUD_ENABLED && isLoggedIn()) syncCloudNow();
     setInterval(updateCalendarHUD, 1000);
     setInterval(() => {
       renderDailyExpTasks();
       renderWeeklyTrials();
     }, 30000);
+    setInterval(() => {
+      if (CLOUD_ENABLED && isLoggedIn() && document.getElementById('screen-chat').classList.contains('active')) {
+        syncCloudNow();
+      }
+    }, 15000);
   </script>
 </body>
 </html>
