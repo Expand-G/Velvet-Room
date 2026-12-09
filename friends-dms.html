@@ -5,62 +5,289 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Velvet OS — Friends &amp; DMs</title>
   <style>
-    :root { --card-bg: rgba(14,19,34,0.9); --text-main: #f4f6fb; --text-muted: #94a3b8; --accent-gold: #e5c158; --accent-crimson: #e62e4d; --velvet-glow: #3b82f6; --skew: -10deg; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background: #0b0e17; color: var(--text-main); min-height: 100vh; position: relative; }
+    :root {
+      --card-bg: rgba(14, 19, 34, 0.9);
+      --text-main: #f4f6fb;
+      --text-muted: #94a3b8;
+      --accent-gold: #e5c158;
+      --accent-crimson: #e62e4d;
+      --velvet-glow: #3b82f6;
+      --skew: -10deg;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #0b0e17;
+      color: var(--text-main);
+      min-height: 100vh;
+      position: relative;
+    }
+
     body.time-early { background: linear-gradient(135deg, #1b2845, #3a506b 60%, #e09f7d); }
     body.time-morning { background: linear-gradient(135deg, #162238, #274060 65%, #4a7c9b); }
     body.time-lunch { background: linear-gradient(135deg, #1b263b, #415a77 70%, #778da9); }
     body.time-afternoon { background: linear-gradient(135deg, #2b192e, #6b2d47 60%, #d97254); }
     body.time-evening { background: linear-gradient(135deg, #141226, #2b1e4a 65%, #73386b); }
     body.time-night { background: linear-gradient(135deg, #070913, #0f172a 70%, #1e1b4b); }
-    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .particle { position: absolute; width: 4px; height: 4px; background: rgba(147,197,253,0.5); border-radius: 50%; animation: floatUp linear infinite; }
-    @keyframes floatUp { 0% { transform: translateY(105vh); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.8; } 100% { transform: translateY(-10vh); opacity: 0; } }
-    .app-shell { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .hud-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .date-box { background: #090b10; border: 2px solid #fff; padding: 6px 16px; transform: skewX(var(--skew)); box-shadow: 5px 5px 0 var(--accent-crimson); display: flex; align-items: baseline; gap: 10px; }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(147, 197, 253, 0.5);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.8; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .date-box {
+      background: #090b10;
+      border: 2px solid #fff;
+      padding: 6px 16px;
+      transform: skewX(var(--skew));
+      box-shadow: 5px 5px 0 var(--accent-crimson);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
     .date-num { font-size: 1.7rem; font-weight: 900; }
     .day-badge { font-size: 0.85rem; font-weight: 800; padding: 2px 8px; background: #fff; color: #090b10; }
     .day-badge.weekend { background: var(--accent-crimson); color: #fff; }
-    .time-slot-bar { margin-top: 8px; margin-left: 8px; background: #fff; color: #090b10; padding: 4px 14px; transform: skewX(var(--skew)); font-weight: 900; font-size: 0.9rem; letter-spacing: 1.2px; }
-    .status-pill { background: rgba(9,11,16,0.9); border: 1.5px solid rgba(255,255,255,0.25); padding: 8px 14px; transform: skewX(var(--skew)); text-align: right; }
+
+    .time-slot-bar {
+      margin-top: 8px;
+      margin-left: 8px;
+      background: #fff;
+      color: #090b10;
+      padding: 4px 14px;
+      transform: skewX(var(--skew));
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 1.2px;
+    }
+
+    .status-pill {
+      background: rgba(9, 11, 16, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      transform: skewX(var(--skew));
+      text-align: right;
+    }
+
     .status-pill .player-name { font-size: 0.75rem; color: var(--accent-gold); font-weight: 800; }
     .status-pill .arcana-title { font-size: 0.72rem; color: #e2e8f0; font-weight: 700; }
     .status-pill .lv-num { font-size: 1.15rem; font-weight: 900; }
     .xp-meta { font-size: 0.7rem; color: var(--text-muted); }
-    .xp-bar-wrap { width: 165px; height: 6px; background: rgba(255,255,255,0.15); margin-top: 4px; }
+    .xp-bar-wrap { width: 165px; height: 6px; background: rgba(255, 255, 255, 0.15); margin-top: 4px; }
     .xp-bar-fill { height: 100%; width: 0%; background: var(--accent-gold); }
-    .top-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
-    .nav-link { display: block; text-align: center; text-decoration: none; padding: 10px; border: 2px solid rgba(255,255,255,0.22); background: rgba(10,14,24,0.82); color: var(--text-muted); font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; transform: skewX(var(--skew)); }
-    .nav-link.active { background: #fff; color: #090b10; border-color: #fff; box-shadow: 3px 3px 0 var(--accent-crimson); }
-    .card-box { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.14); padding: 16px; }
-    .dm-layout { display: grid; grid-template-columns: minmax(230px, 310px) 1fr; gap: 14px; }
-    @media (max-width: 720px) { .dm-layout { grid-template-columns: 1fr; } }
-    .friend-row { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); padding: 10px; margin-bottom: 8px; font-size: 0.8rem; cursor: pointer; }
-    .friend-row.selected { border-color: var(--accent-gold); background: rgba(229,193,88,0.14); }
-    .dm-thread { height: 250px; overflow-y: auto; background: rgba(4,8,20,0.78); border: 1px solid rgba(255,255,255,0.14); padding: 10px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .dm-bubble { background: rgba(255,255,255,0.06); border-left: 3px solid var(--accent-gold); padding: 8px 10px; font-size: 0.83rem; }
-    .dm-bubble.mine { border-left-color: var(--velvet-glow); background: rgba(59,130,246,0.14); }
-    .input-field { padding: 10px 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.25); color: #fff; }
-    .btn-primary { background: var(--accent-gold); color: #090b10; border: none; padding: 10px 15px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
-    .btn-action { background: var(--accent-crimson); color: #fff; border: none; padding: 10px 14px; font-weight: 800; font-size: 0.76rem; text-transform: uppercase; cursor: pointer; }
-    .btn-secondary { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 10px 12px; font-weight: 800; font-size: 0.76rem; text-transform: uppercase; cursor: pointer; }
-    .btn-danger { background: rgba(230,46,77,0.22); color: #fecdd3; border: 1px solid rgba(230,46,77,0.65); padding: 5px 9px; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; cursor: pointer; margin-top: 6px; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #090b10; border: 1.5px solid var(--accent-gold); color: #fff; padding: 10px 18px; font-size: 0.84rem; font-weight: 700; z-index: 200; display: none; }
+
+    .top-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 14, 24, 0.82);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transform: skewX(var(--skew));
+    }
+
+    .nav-link.active {
+      background: #fff;
+      color: #090b10;
+      border-color: #fff;
+      box-shadow: 3px 3px 0 var(--accent-crimson);
+    }
+
+    .card-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px;
+    }
+
+    .dm-layout {
+      display: grid;
+      grid-template-columns: minmax(230px, 310px) 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .dm-layout { grid-template-columns: 1fr; }
+    }
+
+    .friend-row {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .friend-row.selected {
+      border-color: var(--accent-gold);
+      background: rgba(229, 193, 88, 0.14);
+    }
+
+    .dm-thread {
+      height: 250px;
+      overflow-y: auto;
+      background: rgba(4, 8, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dm-bubble {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--accent-gold);
+      padding: 8px 10px;
+      font-size: 0.83rem;
+    }
+
+    .dm-bubble.mine {
+      border-left-color: var(--velvet-glow);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .input-field {
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: var(--accent-gold);
+      color: #090b10;
+      border: none;
+      padding: 10px 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-action {
+      background: var(--accent-crimson);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: rgba(230, 46, 77, 0.22);
+      color: #fecdd3;
+      border: 1px solid rgba(230, 46, 77, 0.65);
+      padding: 5px 9px;
+      font-weight: 800;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #090b10;
+      border: 1.5px solid var(--accent-gold);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+    }
   </style>
-  <script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="velvet-core.js"></script>
 </head>
 <body class="time-night">
   <div id="particles"></div>
   <div class="toast" id="toast"></div>
+
   <div class="app-shell">
     <header class="hud-header">
       <div>
-        <div class="date-box"><span class="date-num" id="hud-date">--/--</span><span class="day-badge" id="hud-day">---</span></div>
-        <div class="time-slot-bar"><span id="hud-period">LOADING</span> • <span id="hud-clock">--:--</span></div>
+        <div class="date-box">
+          <span class="date-num" id="hud-date">--/--</span>
+          <span class="day-badge" id="hud-day">---</span>
+        </div>
+        <div class="time-slot-bar">
+          <span id="hud-period">LOADING</span> • <span id="hud-clock">--:--</span>
+        </div>
       </div>
+
       <div class="status-pill">
         <div class="player-name" id="hud-username">LOGGED OUT</div>
         <div class="arcana-title" id="hud-arcana">0 • THE FOOL</div>
@@ -69,6 +296,7 @@
         <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-bar"></div></div>
       </div>
     </header>
+
     <nav class="top-nav">
       <a class="nav-link" href="index.html">Main Hub</a>
       <a class="nav-link" href="real-world.html">Real World</a>
@@ -76,102 +304,242 @@
       <a class="nav-link" href="stats.html">Stats</a>
       <a class="nav-link active" href="friends-dms.html">Friends &amp; DMs</a>
     </nav>
+
     <main class="card-box">
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
-        <input class="input-field" style="max-width:250px;" id="ftag" type="text" maxlength="24" placeholder="Add Friend (Name#1234)" />
+        <input
+          class="input-field"
+          style="max-width:250px;"
+          id="ftag"
+          type="text"
+          maxlength="24"
+          placeholder="Add Friend (Name#1234)"
+        />
         <button class="btn-action" onclick="addF()">Add Friend</button>
         <button class="btn-secondary" onclick="syncDMs()">Refresh Sync</button>
-        <span style="font-size:0.75rem; font-weight:800; color:var(--accent-gold);" id="rt-badge">REALTIME: STANDBY</span>
+        <span style="font-size:0.75rem; font-weight:800; color:var(--accent-gold);" id="rt-badge">
+          REALTIME: STANDBY
+        </span>
       </div>
+
       <div class="dm-layout">
         <div id="flist"></div>
         <div>
           <div class="friend-row" id="fprof">Select a friend to open live DMs.</div>
           <div class="dm-thread" id="dthread"></div>
           <div style="display:flex; gap:8px;">
-            <input class="input-field" style="flex:1;" id="dmsg" type="text" maxlength="240" placeholder="Write a DM..." onkeydown="if(event.key==='Enter') sendDM()" />
+            <input
+              class="input-field"
+              style="flex:1;"
+              id="dmsg"
+              type="text"
+              maxlength="240"
+              placeholder="Write a DM..."
+              onkeydown="if(event.key==='Enter') sendDM()"
+            />
             <button class="btn-primary" onclick="sendDM()">Send DM</button>
           </div>
         </div>
       </div>
     </main>
   </div>
+
   <script>
     let selTag = null, rtCh = null;
+
     function setupRT() {
-      if (sbClient && rtCh) { sbClient.removeChannel(rtCh); rtCh = null; }
-      if (!sbClient || !isLoggedIn()) { document.getElementById('rt-badge').textContent = 'REALTIME: STANDBY'; return; }
+      if (sbClient && rtCh) {
+        sbClient.removeChannel(rtCh);
+        rtCh = null;
+      }
+      if (!sbClient || !isLoggedIn()) {
+        document.getElementById('rt-badge').textContent = 'REALTIME: STANDBY';
+        return;
+      }
       rtCh = sbClient.channel('velvet-dms-' + state.fullTag)
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'velvet_dms' }, payload => {
           const r = payload && payload.new;
           if (!r || (r.sender_tag !== state.fullTag && r.recipient_tag !== state.fullTag)) return;
           const peer = r.sender_tag === state.fullTag ? r.recipient_tag : r.sender_tag;
-          const key = getThreadKey(state.fullTag, peer), store = loadLocalDMs();
+          const key = getThreadKey(state.fullTag, peer);
+          const store = loadLocalDMs();
           if (!store[key]) store[key] = [];
-          if (!store[key].some(m => m.from === r.sender_tag && m.text === r.message_text && Math.abs((m.ts||0) - (Date.parse(r.created_at)||Date.now())) < 2000)) {
-            store[key].push({ from: r.sender_tag, to: r.recipient_tag, text: r.message_text, ts: Date.parse(r.created_at)||Date.now() });
-            saveLocalDMs(store); renderDMs();
+          if (!store[key].some(m => m.from === r.sender_tag && m.text === r.message_text && Math.abs((m.ts || 0) - (Date.parse(r.created_at) || Date.now())) < 2000)) {
+            store[key].push({
+              from: r.sender_tag,
+              to: r.recipient_tag,
+              text: r.message_text,
+              ts: Date.parse(r.created_at) || Date.now()
+            });
+            saveLocalDMs(store);
+            renderDMs();
           }
         })
-        .subscribe(s => { document.getElementById('rt-badge').textContent = s === 'SUBSCRIBED' ? 'REALTIME: LIVE' : 'REALTIME: STANDBY'; });
+        .subscribe(s => {
+          document.getElementById('rt-badge').textContent =
+            s === 'SUBSCRIBED' ? 'REALTIME: LIVE' : 'REALTIME: STANDBY';
+        });
     }
+
     async function addF() {
       if (!isLoggedIn()) { showToast('Log in from Main Hub first.'); return; }
       const tag = document.getElementById('ftag').value.trim();
-      if (!tag.includes('#') || tag === state.fullTag) { showToast('Enter a valid friend Name#1234'); return; }
-      if (CLOUD_ENABLED) { try { const p = await cloudFetchAccount(tag); if (p) { accounts[tag] = p; localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); } } catch {} }
-      if (!state.friends.includes(tag)) { state.friends.push(tag); selTag = tag; saveState(renderDMs); }
+      if (!tag.includes('#') || tag === state.fullTag) {
+        showToast('Enter a valid friend Name#1234');
+        return;
+      }
+      if (CLOUD_ENABLED) {
+        try {
+          const p = await cloudFetchAccount(tag);
+          if (p) {
+            accounts[tag] = p;
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+          }
+        } catch {}
+      }
+      if (!state.friends.includes(tag)) {
+        state.friends.push(tag);
+        selTag = tag;
+        saveState(renderDMs);
+      }
       document.getElementById('ftag').value = '';
     }
-    function remF(tag) { state.friends = state.friends.filter(f => f !== tag); if (selTag === tag) selTag = state.friends[0] || null; saveState(renderDMs); }
+
+    function remF(tag) {
+      state.friends = state.friends.filter(f => f !== tag);
+      if (selTag === tag) selTag = state.friends[0] || null;
+      saveState(renderDMs);
+    }
+
     async function pickF(tag) {
       selTag = tag;
       if (CLOUD_ENABLED && isLoggedIn()) {
         try {
-          const p = await cloudFetchAccount(tag); if (p) { accounts[tag] = p; localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); }
+          const p = await cloudFetchAccount(tag);
+          if (p) {
+            accounts[tag] = p;
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+          }
           const msgs = await cloudFetchThread(getThreadKey(state.fullTag, tag));
-          if (msgs) { const s = loadLocalDMs(); s[getThreadKey(state.fullTag, tag)] = msgs; saveLocalDMs(s); }
+          if (msgs) {
+            const s = loadLocalDMs();
+            s[getThreadKey(state.fullTag, tag)] = msgs;
+            saveLocalDMs(s);
+          }
         } catch {}
       }
       renderDMs();
     }
+
     async function sendDM() {
       if (!isLoggedIn() || !selTag) { showToast('Log in and select a friend.'); return; }
-      const inp = document.getElementById('dmsg'), txt = inp.value.trim(); if (!txt) return;
-      const key = getThreadKey(state.fullTag, selTag), store = loadLocalDMs();
+      const inp = document.getElementById('dmsg');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const key = getThreadKey(state.fullTag, selTag);
+      const store = loadLocalDMs();
       if (!store[key]) store[key] = [];
       store[key].push({ from: state.fullTag, to: selTag, text: txt, ts: Date.now() });
-      inp.value = ''; saveLocalDMs(store); renderDMs();
-      if (CLOUD_ENABLED) { try { await cloudInsertDM(key, state.fullTag, selTag, txt); } catch { showToast('Saved locally; cloud send failed.'); } }
+      inp.value = '';
+      saveLocalDMs(store);
+      renderDMs();
+
+      if (CLOUD_ENABLED) {
+        try {
+          await cloudInsertDM(key, state.fullTag, selTag, txt);
+        } catch {
+          showToast('Saved locally; cloud send failed.');
+        }
+      }
     }
+
     async function syncDMs() {
-      if (!CLOUD_ENABLED || !isLoggedIn()) { showToast('Connect Supabase & log in to sync.'); return; }
+      if (!CLOUD_ENABLED || !isLoggedIn()) {
+        showToast('Connect Supabase & log in to sync.');
+        return;
+      }
       try {
-        const fresh = await cloudFetchAccount(currentSessionTag);
-        if (fresh) { state = fresh; accounts[currentSessionTag] = state; localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); }
-        if (selTag) { const msgs = await cloudFetchThread(getThreadKey(state.fullTag, selTag)); if (msgs) { const s = loadLocalDMs(); s[getThreadKey(state.fullTag, selTag)] = msgs; saveLocalDMs(s); } }
-        renderDMs(); showToast('Synced.');
-      } catch { showToast('Sync failed.'); }
+        await pullCloudAccountIntoState(null);
+        for (const fTag of (state.friends || [])) {
+          const peer = await cloudFetchAccount(fTag);
+          if (peer) {
+            accounts[fTag] = peer;
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+          }
+        }
+        if (selTag) {
+          const msgs = await cloudFetchThread(getThreadKey(state.fullTag, selTag));
+          if (msgs) {
+            const s = loadLocalDMs();
+            s[getThreadKey(state.fullTag, selTag)] = msgs;
+            saveLocalDMs(s);
+          }
+        }
+        renderDMs();
+        showToast('Synced.');
+      } catch {
+        showToast('Sync failed.');
+      }
     }
+
     function renderDMs() {
       renderSharedHud();
       const fs = state.friends || [];
       if (!selTag && fs.length) selTag = fs[0];
-      document.getElementById('flist').innerHTML = fs.length ? fs.map(t => {
-        const p = accounts[t] || { username: t.split('#')[0], level: 1 };
-        return `<div class="friend-row ${t===selTag?'selected':''}" onclick="pickF('${t}')"><div><strong>${p.username}</strong> (${t}) • LV.${p.level}</div><button class="btn-danger" onclick="event.stopPropagation();remF('${t}')">Remove</button></div>`;
-      }).join('') : '<p style="font-size:0.82rem;color:var(--text-muted);">No friends yet.</p>';
-      if (!selTag) { document.getElementById('fprof').textContent = 'Select a friend to open live DMs.'; document.getElementById('dthread').innerHTML = ''; return; }
-      const p = accounts[selTag] || { username: selTag.split('#')[0], level: 1, ownedIds: ['arsene'], stats: { guts:1,charm:1,knowledge:1,kindness:1,proficiency:1 } };
+
+      document.getElementById('flist').innerHTML = fs.length
+        ? fs.map(t => {
+            const p = accounts[t] || { username: t.split('#')[0], level: 1 };
+            return `
+              <div class="friend-row ${t === selTag ? 'selected' : ''}" onclick="pickF('${t}')">
+                <div><strong>${p.username}</strong> (${t}) • LV.${p.level}</div>
+                <button class="btn-danger" onclick="event.stopPropagation();remF('${t}')">Remove</button>
+              </div>
+            `;
+          }).join('')
+        : '<p style="font-size:0.82rem;color:var(--text-muted);">No friends yet.</p>';
+
+      if (!selTag) {
+        document.getElementById('fprof').textContent = 'Select a friend to open live DMs.';
+        document.getElementById('dthread').innerHTML = '';
+        return;
+      }
+
+      const p = accounts[selTag] || {
+        username: selTag.split('#')[0],
+        level: 1,
+        ownedIds: ['arsene'],
+        stats: { guts: 1, charm: 1, knowledge: 1, kindness: 1, proficiency: 1 }
+      };
       const names = (p.ownedIds || []).map(id => PERSONAS.find(x => x.id === id)?.name).filter(Boolean).join(', ') || 'None';
       const st = p.stats || {};
-      document.getElementById('fprof').innerHTML = `<div><strong>${p.username}</strong> (${selTag}) • LV.${p.level}</div><div style="margin-top:3px;color:#cbd5e1;">Held: ${names}</div><div style="margin-top:2px;color:var(--text-muted);">Guts ${st.guts||1} • Charm ${st.charm||1} • Know ${st.knowledge||1} • Kind ${st.kindness||1} • Prof ${st.proficiency||1}</div>`;
+
+      document.getElementById('fprof').innerHTML = `
+        <div><strong>${p.username}</strong> (${selTag}) • LV.${p.level}</div>
+        <div style="margin-top:3px;color:#cbd5e1;">Held: ${names}</div>
+        <div style="margin-top:2px;color:var(--text-muted);">
+          Guts ${st.guts || 1} • Charm ${st.charm || 1} • Know ${st.knowledge || 1} • Kind ${st.kindness || 1} • Prof ${st.proficiency || 1}
+        </div>
+      `;
+
       const msgs = (loadLocalDMs()[getThreadKey(state.fullTag, selTag)] || []);
       const th = document.getElementById('dthread');
-      th.innerHTML = msgs.length ? msgs.map(m => `<div class="dm-bubble ${m.from===state.fullTag?'mine':''}"><div style="font-size:0.72rem;font-weight:800;color:var(--accent-gold);">${m.from}</div><div>${m.text}</div></div>`).join('') : '<p style="font-size:0.82rem;color:var(--text-muted);">No messages yet.</p>';
+      th.innerHTML = msgs.length
+        ? msgs.map(m => `
+            <div class="dm-bubble ${m.from === state.fullTag ? 'mine' : ''}">
+              <div style="font-size:0.72rem;font-weight:800;color:var(--accent-gold);">${m.from}</div>
+              <div>${m.text}</div>
+            </div>
+          `).join('')
+        : '<p style="font-size:0.82rem;color:var(--text-muted);">No messages yet.</p>';
       th.scrollTop = th.scrollHeight;
     }
-    initParticles(); renderDMs(); setupRT(); if (CLOUD_ENABLED && isLoggedIn()) syncDMs(); setInterval(renderSharedHud, 1000);
+
+    initParticles();
+    renderDMs();
+    setupRT();
+    if (CLOUD_ENABLED && isLoggedIn()) syncDMs();
+    setInterval(renderSharedHud, 1000);
   </script>
 </body>
 </html>
