@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet OS — Velvet Room</title>
+  <style>
+    :root { --card-bg: rgba(8,16,44,0.88); --text-main: #f4f6fb; --text-muted: #94a3b8; --accent-gold: #e5c158; --accent-crimson: #e62e4d; --velvet-blue: #1434a4; --velvet-glow: #3b82f6; --skew: -10deg; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: radial-gradient(circle at 50% 30%, #1e40af, #091235 65%, #030614); color: var(--text-main); min-height: 100vh; position: relative; }
+    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .particle { position: absolute; width: 4px; height: 4px; background: rgba(147,197,253,0.5); border-radius: 50%; animation: floatUp linear infinite; }
+    @keyframes floatUp { 0% { transform: translateY(105vh); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.8; } 100% { transform: translateY(-10vh); opacity: 0; } }
+    .app-shell { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .hud-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .date-box { background: #090b10; border: 2px solid var(--accent-gold); padding: 6px 16px; transform: skewX(var(--skew)); box-shadow: 5px 5px 0 var(--velvet-glow); display: flex; align-items: baseline; gap: 10px; }
+    .date-num { font-size: 1.7rem; font-weight: 900; }
+    .day-badge { font-size: 0.85rem; font-weight: 800; padding: 2px 8px; background: #fff; color: #090b10; }
+    .day-badge.weekend { background: var(--accent-crimson); color: #fff; }
+    .time-slot-bar { margin-top: 8px; margin-left: 8px; background: #fff; color: #090b10; padding: 4px 14px; transform: skewX(var(--skew)); font-weight: 900; font-size: 0.9rem; letter-spacing: 1.2px; }
+    .status-pill { background: rgba(9,11,16,0.9); border: 1.5px solid rgba(255,255,255,0.25); padding: 8px 14px; transform: skewX(var(--skew)); text-align: right; }
+    .status-pill .player-name { font-size: 0.75rem; color: var(--accent-gold); font-weight: 800; }
+    .status-pill .arcana-title { font-size: 0.72rem; color: #e2e8f0; font-weight: 700; }
+    .status-pill .lv-num { font-size: 1.15rem; font-weight: 900; }
+    .xp-meta { font-size: 0.7rem; color: var(--text-muted); }
+    .xp-bar-wrap { width: 165px; height: 6px; background: rgba(255,255,255,0.15); margin-top: 4px; }
+    .xp-bar-fill { height: 100%; width: 0%; background: var(--accent-gold); }
+    .top-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
+    .nav-link { display: block; text-align: center; text-decoration: none; padding: 10px; border: 2px solid rgba(255,255,255,0.22); background: rgba(10,14,24,0.82); color: var(--text-muted); font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; transform: skewX(var(--skew)); }
+    .nav-link.active { background: var(--velvet-blue); color: var(--accent-gold); border-color: var(--accent-gold); }
+    .subnav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .subnav-btn { background: rgba(10,18,46,0.85); border: 1px solid rgba(229,193,88,0.35); color: #cbd5e1; padding: 7px 11px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+    .subnav-btn.active { background: var(--accent-gold); color: #070d24; }
+    .vsec { display: none; }
+    .vsec.active { display: block; }
+    .card-box { background: var(--card-bg); border: 1px solid rgba(229,193,88,0.35); padding: 16px; margin-bottom: 12px; }
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .action-tile { background: rgba(59,130,246,0.12); border-left: 4px solid var(--accent-gold); padding: 13px; }
+    .action-tile p { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+    .cd-tag { margin-top: 6px; font-size: 0.72rem; font-weight: 800; color: var(--accent-gold); }
+    .btn-action { background: var(--accent-gold); color: #090b10; border: none; padding: 7px 11px; font-weight: 800; font-size: 0.74rem; text-transform: uppercase; cursor: pointer; margin-top: 8px; margin-right: 6px; }
+    .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-danger { background: rgba(230,46,77,0.22); color: #fecdd3; border: 1px solid rgba(230,46,77,0.65); padding: 6px 10px; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; cursor: pointer; margin-top: 6px; }
+    .select-field { width: 100%; padding: 9px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); color: #fff; margin-top: 6px; }
+    .select-field option { background: #0b132b; }
+    .persona-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .persona-card { border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); padding: 11px; display: flex; flex-direction: column; gap: 6px; }
+    .persona-card.owned { border-color: var(--accent-gold); background: rgba(229,193,88,0.12); }
+    .persona-card-top { display: flex; gap: 10px; align-items: center; }
+    .persona-art { width: 50px; height: 66px; flex-shrink: 0; border: 1.5px solid rgba(229,193,88,0.75); overflow: hidden; }
+    .persona-art img { width: 100%; height: 100%; object-fit: cover; }
+    .img-source-note { font-size: 0.63rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 4px; }
+    .multi-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .multi-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); padding: 8px; font-size: 0.8rem; display: flex; gap: 8px; align-items: center; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #090b10; border: 1.5px solid var(--accent-gold); color: #fff; padding: 10px 18px; font-size: 0.84rem; font-weight: 700; z-index: 200; display: none; }
+  </style>
+  <script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)"></script>
+  <script src="velvet-core.js"></script>
+</head>
+<body>
+  <div id="particles"></div>
+  <div class="toast" id="toast"></div>
+  <div class="app-shell">
+    <header class="hud-header">
+      <div>
+        <div class="date-box"><span class="date-num" id="hud-date">--/--</span><span class="day-badge" id="hud-day">---</span></div>
+        <div class="time-slot-bar"><span id="hud-period">LOADING</span> • <span id="hud-clock">--:--</span></div>
+      </div>
+      <div class="status-pill">
+        <div class="player-name" id="hud-username">LOGGED OUT</div>
+        <div class="arcana-title" id="hud-arcana">0 • THE FOOL</div>
+        <div class="lv-num">LV. <span id="player-lv">1</span> • HOLD <span id="hud-hold">0/4</span></div>
+        <div class="xp-meta"><span id="hud-shards">0</span> SHARDS • <span id="player-xp">0</span>/<span id="player-xp-next">150</span> EXP</div>
+        <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-bar"></div></div>
+      </div>
+    </header>
+    <nav class="top-nav">
+      <a class="nav-link" href="index.html">Main Hub</a>
+      <a class="nav-link" href="real-world.html">Real World</a>
+      <a class="nav-link active" href="velvet-room.html">Velvet Room</a>
+      <a class="nav-link" href="stats.html">Stats</a>
+      <a class="nav-link" href="friends-dms.html">Friends &amp; DMs</a>
+    </nav>
+    <nav class="subnav">
+      <button class="subnav-btn active" onclick="showV('tasks', this)">Tasks (Weekly)</button>
+      <button class="subnav-btn" onclick="showV('summon', this)">Compendium Summon</button>
+      <button class="subnav-btn" onclick="showV('register', this)">Compendium Register</button>
+      <button class="subnav-btn" onclick="showV('dyad', this)">Dyad Fusion</button>
+      <button class="subnav-btn" onclick="showV('multi', this)">Multiple Fusion</button>
+      <button class="subnav-btn" onclick="showV('gallows', this)">Gallows</button>
+    </nav>
+
+    <section class="vsec active" id="v-tasks"><div class="card-box"><div class="slot-grid" id="weekly-grid"></div></div></section>
+    <section class="vsec" id="v-summon"><div class="card-box"><div class="persona-grid" id="summon-grid"></div></div></section>
+    <section class="vsec" id="v-register"><div class="card-box"><div class="persona-grid" id="register-grid"></div></div></section>
+    <section class="vsec" id="v-dyad">
+      <div class="card-box">
+        <div class="slot-grid">
+          <div><label>Persona A</label><select class="select-field" id="d1"></select></div>
+          <div><label>Persona B</label><select class="select-field" id="d2"></select></div>
+        </div>
+        <button class="btn-action" onclick="doDyad()">Fuse Dyad</button>
+      </div>
+    </section>
+    <section class="vsec" id="v-multi">
+      <div class="card-box">
+        <div class="multi-list" id="multi-grid"></div>
+        <button class="btn-action" onclick="doMulti()">Fuse Multiple (3+)</button>
+      </div>
+    </section>
+    <section class="vsec" id="v-gallows">
+      <div class="card-box">
+        <div class="slot-grid">
+          <div><label>Recipient</label><select class="select-field" id="gt"></select></div>
+          <div><label>Sacrifice</label><select class="select-field" id="gs"></select></div>
+        </div>
+        <button class="btn-action" onclick="doGallows()">Sacrifice (+1 Power)</button>
+      </div>
+    </section>
+
+    <section class="card-box">
+      <div style="font-size:0.8rem; font-weight:800; color:var(--accent-gold); margin-bottom:10px;">GAINED PERSONAS</div>
+      <div class="persona-grid" id="gained-grid"></div>
+    </section>
+    <section class="card-box">
+      <div style="font-size:0.8rem; font-weight:800; color:var(--text-muted); margin-bottom:10px;">UNCLAIMED PERSONAS</div>
+      <div class="persona-grid" id="unclaimed-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    let bInt = null, bSec = 0, bRun = false, bId = null;
+    function showV(id, btn) {
+      document.querySelectorAll('.vsec').forEach(s => s.classList.toggle('active', s.id === 'v-' + id));
+      document.querySelectorAll('.subnav-btn').forEach(b => b.classList.toggle('active', b === btn));
+    }
+    function toggleBreath(id) {
+      if (!isLoggedIn()) { showToast('Log in first.'); return; }
+      if (!bRun) {
+        bRun = true; bId = id; bSec = 0;
+        document.getElementById('bb-' + id).textContent = 'Finish & Claim';
+        bInt = setInterval(() => {
+          bSec += 0.1;
+          document.getElementById('bt-' + id).textContent = bSec.toFixed(1) + 's';
+          if (bSec >= 60) finishBreath(true);
+        }, 100);
+      } else if (bId === id) finishBreath(false);
+    }
+    function finishBreath(capHit) {
+      const id = bId; clearInterval(bInt); bRun = false; bId = null;
+      if (capHit) showToast('60s safety cap.');
+      if (bSec >= 15) completeWeekly(id); else showToast('Hold at least 15.0s.');
+      bSec = 0; renderVelvet();
+    }
+    function completeWeekly(id) {
+      if (!isLoggedIn()) { showToast('Log in first.'); return; }
+      const rem = ((state.weeklyLastDone[id] || 0) + WEEK_MS) - Date.now();
+      if (rem > 0) { showToast(`Cooldown: ${formatRemaining(rem)}`); return; }
+      if (state.ownedIds.length >= getHoldCap()) { showToast('Roster full.'); return; }
+      const tr = WEEKLY_TRIALS.find(x => x.id === id);
+      state.weeklyLastDone[id] = Date.now(); state.shards += 15; applyStatProgress(tr.statGain); addPlayerExp(35);
+      const nextP = PERSONAS.find(p => !state.ownedIds.includes(p.id) && p.level <= Math.max(state.level + 2, 3));
+      if (nextP) { state.ownedIds.push(nextP.id); if (!state.compendiumIds.includes(nextP.id)) state.compendiumIds.push(nextP.id); state.personaPower[nextP.id] = 0; showToast(`Awakened ${nextP.name}!`); }
+      else { state.shards += 25; showToast('+25 Bonus Shards'); }
+      saveState(renderVelvet);
+    }
+    function summonP(id) {
+      const p = PERSONAS.find(x => x.id === id); const cost = Math.max(15, p.level * 5);
+      if (!isLoggedIn() || state.ownedIds.includes(id) || state.ownedIds.length >= getHoldCap() || state.shards < cost) return;
+      state.shards -= cost; state.ownedIds.push(id); state.personaPower[id] = state.personaPower[id] || 0;
+      saveState(renderVelvet); showToast(`Summoned ${p.name}`);
+    }
+    function regP(id) {
+      if (!isLoggedIn() || !state.ownedIds.includes(id) || state.compendiumIds.includes(id)) return;
+      state.compendiumIds.push(id); saveState(renderVelvet); showToast('Registered in Compendium');
+    }
+    function delP(id) {
+      if (!isLoggedIn() || state.ownedIds.length <= 1) { showToast('Keep at least 1 Persona.'); return; }
+      state.ownedIds = state.ownedIds.filter(x => x !== id); saveState(renderVelvet);
+    }
+    function fusePool(skipIds) {
+      const elig = PERSONAS.filter(p => !skipIds.includes(p.id) && p.level <= state.level);
+      if (!elig.length) return null;
+      const un = elig.filter(p => !state.ownedIds.includes(p.id));
+      const arr = un.length ? un : elig;
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+    function doDyad() {
+      const a = document.getElementById('d1').value, b = document.getElementById('d2').value;
+      if (!a || !b || a === b) { showToast('Pick two distinct Personas.'); return; }
+      const r = fusePool([a, b]); if (!r) { showToast(`No fuse result at/below Lv.${state.level}.`); return; }
+      state.ownedIds = state.ownedIds.filter(x => x !== a && x !== b);
+      if (!state.ownedIds.includes(r.id) && state.ownedIds.length < getHoldCap()) state.ownedIds.push(r.id);
+      if (!state.compendiumIds.includes(r.id)) state.compendiumIds.push(r.id);
+      state.personaPower[r.id] = state.personaPower[r.id] || 0;
+      saveState(renderVelvet); showToast(`Fused ${r.name}!`);
+    }
+    function doMulti() {
+      const ids = Array.from(document.querySelectorAll('#multi-grid input:checked')).map(c => c.value);
+      if (ids.length < 3) { showToast('Select 3+ held Personas.'); return; }
+      const r = fusePool(ids); if (!r) { showToast(`No fuse result at/below Lv.${state.level}.`); return; }
+      state.ownedIds = state.ownedIds.filter(x => !ids.includes(x));
+      if (!state.ownedIds.includes(r.id) && state.ownedIds.length < getHoldCap()) state.ownedIds.push(r.id);
+      if (!state.compendiumIds.includes(r.id)) state.compendiumIds.push(r.id);
+      state.personaPower[r.id] = state.personaPower[r.id] || 0;
+      saveState(renderVelvet); showToast(`Fused ${r.name}!`);
+    }
+    function doGallows() {
+      const t = document.getElementById('gt').value, s = document.getElementById('gs').value;
+      if (!t || !s || t === s) { showToast('Pick distinct target and sacrifice.'); return; }
+      state.ownedIds = state.ownedIds.filter(x => x !== s);
+      state.personaPower[t] = (state.personaPower[t] || 0) + 1;
+      addPlayerExp(30); saveState(renderVelvet); showToast('+1 Power via Gallows');
+    }
+    function renderVelvet() {
+      renderSharedHud();
+      const cap = getHoldCap();
+      const held = isLoggedIn() ? PERSONAS.filter(p => state.ownedIds.includes(p.id)) : [];
+      const un = PERSONAS.filter(p => !held.some(h => h.id === p.id));
+      const reg = isLoggedIn() ? PERSONAS.filter(p => state.compendiumIds.includes(p.id)) : [];
+
+      document.getElementById('weekly-grid').innerHTML = WEEKLY_TRIALS.map(tr => {
+        const rem = ((state.weeklyLastDone[tr.id] || 0) + WEEK_MS) - Date.now(), cd = rem > 0;
+        if (tr.type === 'breath') return `<div class="action-tile"><h3>${tr.title}</h3><p>${tr.desc}</p><div style="font-size:1.3rem;font-weight:900;color:var(--accent-gold);margin:6px 0;" id="bt-${tr.id}">0.0s</div><div class="cd-tag">${cd ? formatRemaining(rem) : 'AVAILABLE'}</div><button class="btn-action" id="bb-${tr.id}" ${cd ? 'disabled' : ''} onclick="toggleBreath('${tr.id}')">${cd ? 'Cooldown' : 'Start Hold'}</button></div>`;
+        return `<div class="action-tile"><h3>${tr.title}</h3><p>${tr.desc}</p><div class="cd-tag">${cd ? formatRemaining(rem) : 'AVAILABLE'}</div><button class="btn-action" ${cd ? 'disabled' : ''} onclick="completeWeekly('${tr.id}')">${cd ? 'Cooldown' : 'Complete'}</button></div>`;
+      }).join('');
+
+      document.getElementById('summon-grid').innerHTML = reg.map(p => {
+        const cost = Math.max(15, p.level * 5), has = state.ownedIds.includes(p.id);
+        return `<div class="persona-card ${has?'owned':''}"><div class="persona-card-top"><div class="persona-art">${renderPersonaArtwork(p,true)}</div><div><div style="font-size:0.68rem;color:var(--text-muted);">${p.arcana}</div><div style="font-weight:900;">${p.name}</div><div style="font-size:0.72rem;color:var(--accent-gold);">Lv.${p.level} • ${cost} Shards</div></div></div><div class="img-source-note">Source: ${p.source}</div><button class="btn-action" ${has||held.length>=cap||state.shards<cost?'disabled':''} onclick="summonP('${p.id}')">${has?'Held':'Summon'}</button></div>`;
+      }).join('');
+
+      document.getElementById('register-grid').innerHTML = held.map(p => {
+        const isR = state.compendiumIds.includes(p.id);
+        return `<div class="persona-card owned"><div class="persona-card-top"><div class="persona-art">${renderPersonaArtwork(p,true)}</div><div><div style="font-size:0.68rem;color:var(--text-muted);">${p.arcana}</div><div style="font-weight:900;">${p.name}</div><div style="font-size:0.72rem;color:var(--accent-gold);">${isR?'REGISTERED':'UNREGISTERED'}</div></div></div><div class="img-source-note">Source: ${p.source}</div><button class="btn-action" ${isR?'disabled':''} onclick="regP('${p.id}')">${isR?'Registered':'Register'}</button></div>`;
+      }).join('');
+
+      const opts = held.map(p => `<option value="${p.id}">${p.name} (Lv.${p.level})</option>`).join('');
+      document.getElementById('d1').innerHTML = opts; document.getElementById('d2').innerHTML = opts;
+      if (held.length > 1) document.getElementById('d2').selectedIndex = 1;
+      document.getElementById('gt').innerHTML = opts; document.getElementById('gs').innerHTML = opts;
+      if (held.length > 1) document.getElementById('gs').selectedIndex = 1;
+
+      document.getElementById('multi-grid').innerHTML = held.map(p => `<label class="multi-item"><input type="checkbox" value="${p.id}"/><span>${p.name} (Lv.${p.level})</span></label>`).join('');
+
+      document.getElementById('gained-grid').innerHTML = held.map(p => `<div class="persona-card owned"><div class="persona-card-top"><div class="persona-art">${renderPersonaArtwork(p,true)}</div><div><div style="font-size:0.68rem;color:var(--text-muted);">${p.arcana}</div><div style="font-weight:900;">${p.name}</div><div style="font-size:0.72rem;color:var(--accent-gold);">Lv.${p.level} • Pwr +${state.personaPower[p.id]||0}</div></div></div><div class="img-source-note">Source: ${p.source}</div><button class="btn-danger" onclick="delP('${p.id}')">Delete</button></div>`).join('');
+
+      document.getElementById('unclaimed-grid').innerHTML = un.map(p => `<div class="persona-card"><div class="persona-card-top"><div class="persona-art">${renderPersonaArtwork(p,false)}</div><div><div style="font-size:0.68rem;color:var(--text-muted);">Arcana: ?</div><div style="font-weight:900;">?</div><div style="font-size:0.72rem;color:var(--accent-gold);">Unclaimed • Lv.${p.level}</div></div></div><div class="img-source-note">Source: Hidden until claimed</div></div>`).join('');
+    }
+    initParticles(); renderVelvet(); setInterval(renderSharedHud, 1000);
+  </script>
+</body>
+</html>
